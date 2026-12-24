@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>單向集氣鞋墊｜步態與閥片剖面</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff2ef;color:#14343b;font:16px/1.65 system-ui,"PingFang TC",sans-serif}main{max-width:1320px;margin:auto;padding:28px 4%}header,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}small{font:600 13px monospace;letter-spacing:1.6px;color:#167868}h1,h2,p{margin:5px 0}h1{font-size:clamp(26px,4vw,45px);letter-spacing:-1px}h2{font-size:20px}button{border:1px solid #b6c9c8;border-radius:9px;padding:9px 15px;background:white;color:inherit;font:inherit;cursor:pointer}button.active,#play{background:#125a52;color:white}button:hover{outline:2px solid #79cec0}input{accent-color:#126859;width:100%}.bar{margin:20px 0 14px}.bar div{display:flex;gap:5px;flex-wrap:wrap}.track{flex:1;min-width:160px}.card{padding:18px 22px;background:white;border:1px solid #d8e2df;border-radius:18px;overflow:hidden}.dark{background:#102d37;color:#fff;border:0}.dark small{color:#84ded2}.lower{display:grid;grid-template-columns:2.25fr 1fr;gap:14px;margin:14px 0}svg{width:100%;display:block;font:18px system-ui}text{fill:currentColor;text-anchor:middle}.dark svg{max-height:360px}.pill{background:#def4eb;padding:4px 12px;border-radius:7px;color:#126458;font-weight:600}.desc{min-height:96px}dl{margin:16px 0}dl div{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #d9e6e4}dd{margin:0;font-weight:bold}.hint{font-size:14px;color:#536b70}.legend{color:#c4dcdd;font-size:14px}footer{padding:12px 0 30px}#top g[data-n]{cursor:pointer}#top g[data-n]:hover rect{stroke:white}.scroll{overflow:auto}#phase{font-size:25px;margin:8px 0}.dot{color:#ffb35b}.mint{color:#53dfcc}@media(max-width:850px){.lower{grid-template-columns:1fr}.card{padding:14px}#top{min-width:700px}#cross{min-width:530px}.desc{min-height:0}button{padding:7px 10px;font-size:15px}}
+</style>
+<main><header><div><small>MEMS　/　LOCAL CONCEPT　　01</small><h1>分布式單向集氣鞋墊</h1></div><span class="pill">三個氣腔・一條排氣主管</span></header>
+<p>抬腳時從腳底向下吸氣，踩下時把空氣推進鞋側主管。每一區都有自己的進、排氣閥，彼此並聯。</p>
+<a href="#valve">02　V1 結構與製程</a>　　 <a href="#flex">03　可撓基板與走線</a><div class="bar"><div><button id="play">暫停</button><button id="lift">抬腳吸氣</button><button id="press">踩下送氣</button></div><label class="track"><input id="seek" type="range" min="0" max="999" value="0" aria-label="拖曳步態週期"></label><button id="speed">慢速 × 1</button></div>
+<div class="card dark"><div class="row"><h2>俯視圖 · 鞋跟到鞋頭</h2><div class="legend"><span class="dot">●</span> 足底進氣　 <span class="mint">●</span> 主管送氣　 <span style="color:#d8b1ff">■</span> 催化匣</div></div>
+<div class="scroll"><svg id="top" viewBox="0 0 1120 340" role="img" aria-label="三區集氣鞋墊，點選氣腔切換剖面位置">
+<defs><pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.3" fill="#547581"/></pattern></defs>
+<path id="sole" d="M35 181C24 65 115 38 238 64Q411 79 544 67C724 6 969 17 1012 117C1052 225 939 311 750 304L356 263C203 268 49 314 35 181Z" fill="#203e49" stroke="#8aa8ad" stroke-width="3"/>
+<g id="zones"></g>
+<path id="mainPipe" d="M185 239L424 230 695 265Q944 290 931 184" stroke="#071e26" stroke-width="25" fill="none"/><use href="#mainPipe" style="stroke:#347e80;stroke-width:17"/>
+<path d="M931 183V114Q940 83 1049 82" stroke="#88dee3" stroke-width="12" fill="none"/><path d="M1070 82l-25-14v28Z" fill="#88dee3"/>
+<rect x="865" y="114" width="132" height="70" rx="10" fill="#514376" stroke="#d3b6ff" stroke-width="2"/><text x="931" y="143">UV-A / TiO₂</text><text x="931" y="167">鞋頭反應匣</text><text x="1040" y="58">排出鞋外</text>
+<text x="110" y="308">鞋跟</text><text x="478" y="304" fill="#aee">支撐肋保護的排氣主管 →</text>
+<g id="cut"></g><g id="particles"></g></svg></div>
+<div class="row"><small>選擇剖切位置</small><div id="switch"></div><span class="legend">A 在內側，A′ 在主管側</span></div></div>
+<div class="lower"><div class="card"><div class="row"><h2 id="label">A–A′ 橫剖面</h2><small>總圖開度誇張顯示，尺寸見下圖</small></div>
+<div class="scroll"><svg id="cross" viewBox="0 0 760 375" role="img" aria-label="進氣膜向下開，側排閥向主管開，踩下氣腔變薄">
+<defs><pattern id="foam" width="24" height="22" patternUnits="userSpaceOnUse"><path d="M0 11L6 2 18 20 24 11" stroke="#8cb6b6" fill="none" stroke-width="2"/></pattern></defs>
+<text x="25" y="38">A</text><text x="727" y="38">A′</text><text x="230" y="33" id="force"></text>
+<path d="M45 310H718" stroke="#294958" stroke-width="20"/><rect x="510" y="205" width="193" height="95" rx="6" fill="#def6f1"/><path d="M480 205H708V300" stroke="#527485" stroke-width="13" fill="none"/>
+<path id="bell" fill="#fcf0d9" stroke="#507280" stroke-width="10"/>
+<g id="roof"><rect x="45" y="-33" width="426" height="17" rx="7" fill="#b4cbcc"/><path d="M45 -10H471" stroke="#7bbbc8" stroke-width="6" stroke-dasharray="4 3"/>
+<path d="M45 0H170M242 0H470" stroke="#294958" stroke-width="14"/>
+<path d="M157 8H255" id="v1" stroke="#df7d1d" stroke-linecap="round" stroke-width="8"/><circle cx="157" cy="8" r="7" fill="#9e5119"/>
+<text x="350" y="-48">織物＋疏水透氣膜</text><text x="87" y="34">V1</text></g>
+<path d="M475 202V227M475 279V302" stroke="#294958" stroke-width="14"/>
+<path id="v2" d="M484 219V289" stroke="#038979" stroke-width="8" stroke-linecap="round"/><circle cx="484" cy="219" r="7" fill="#075753"/>
+<text x="510" y="185">V2</text><text x="620" y="185">支撐肋</text><path d="M620 191V202" stroke="#123640"/>
+<g id="spring"></g><text x="324" y="282">回彈結構</text>
+<circle cx="626" cy="254" r="30" fill="none" stroke="#158b80" stroke-width="3"/><path id="toward" d="M610 238L642 270M642 238L610 270" stroke="#128578" stroke-width="6"/>
+<text x="200" y="351">可壓縮集氣腔</text><text x="606" y="351">⊗ 朝鞋頭，入紙面</text>
+<g id="dust"></g></svg></div></div>
+<div class="card"><small>SELECTED CHAMBER</small><h2 id="phase"></h2><p id="explain" class="desc"></p><dl><div><dt>V1　進氣薄膜</dt><dd id="inlet"></dd></div><div><dt>V2　排氣薄膜</dt><dd id="outlet"></dd></div><div><dt>氣腔動作</dt><dd id="status"></dd></div></dl><p class="hint">薄膜只固定一端。正向壓差使自由端離開閥座，逆向壓差把它壓回閥座。疏水膜用來擋液滴，單向性由閥片提供。</p></div></div>
+<style>
+.unit{border-top:1px solid #baccc9;margin:32px 0;padding-top:28px}.unit h2{font-size:clamp(23px,3vw,34px)}.duo{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin:18px 0}.unit svg{font-size:17px}.unit article{margin:16px 0}.unit button{margin:3px}.unit a,main>a{color:#11685e}.unit h3{margin:4px 0}.unit aside{padding:15px 20px;border-left:4px solid #188573;background:#dcebe6}.unit label{display:block}.unit .dark text{fill:#fff}.unit input{max-width:300px;vertical-align:middle}.unit .card p{margin:10px 0}#fabRow{margin:15px 0}.unit details{margin-top:16px}.unit summary{cursor:pointer;font-weight:bold}#fine g,#flexMap g{transition:opacity .2s}@media(max-width:800px){.duo{grid-template-columns:1fr}.unit svg{min-width:425px}.unit .card{overflow:auto}}
+</style>
+<section class="unit" id="valve"><small>02　/　INLET VALVE</small><h2>V1 放大圖 ｜ 只讓根部彎曲</h2>
+<p>一體成型的矽膠拍片由三段組成。左側夾持固定，中段局部減薄，右側 0.50 mm 厚的閥片覆蓋進氣孔。下圖跟隨上方選取的氣腔。</p>
+<div class="row"><div><button id="goV">暫停</button><button id="suckV">抬腳 · 打開</button><button id="closeV">踩下 · 關閉</button></div><b class="pill" id="vstate"></b></div>
+<div class="duo"><div class="card"><h3>Top view　／　透視閥座</h3>
+<svg viewBox="0 0 450 330"><defs><pattern id="hatchV" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 8L8 0" stroke="#90572b" stroke-width="3"/></pattern></defs>
+<rect x="36" y="58" width="378" height="234" rx="25" fill="#deebe9"/>
+<rect x="75" y="75" width="300" height="200" rx="10" fill="#ffbc70"/><rect x="75" y="75" width="50" height="200" fill="url(#hatchV)"/><rect x="125" y="75" width="40" height="200" fill="#ffe0b1"/>
+<circle cx="265" cy="175" r="62" fill="none" stroke="#84502b" stroke-width="3" stroke-dasharray="5 5"/><circle id="portV" cx="265" cy="175" r="50" fill="#fff" stroke="#193f46" stroke-width="3"/>
+<path d="M75 56V30H375V56M75 41H375M382 75H399V275H382" fill="none" stroke="#21404b"/>
+<text x="225" y="23">6.0 mm</text><text transform="translate(422 175) rotate(90)">4.0 mm</text>
+<path d="M30 175H416" stroke="#183841" stroke-width="2" stroke-dasharray="11 5 2 5"/>
+<text x="17" y="181">A</text><text x="434" y="181">A′</text><text x="265" y="156">Ø 2.0</text><text x="265" y="255">環形密封面</text>
+<path d="M100 278V295H62M145 278V295H175" stroke="#16343b" fill="none"/><text x="64" y="316">夾持 1.0</text><text x="181" y="316">鉸鏈 0.8</text><text x="333" y="316">自由端 4.2</text></svg>
+<p class="hint">尺寸單位 mm。虛線圓是密封接觸區，水平虛線是局部 A–A′ 切線。進氣孔中心距左端 3.8 mm，兩側各留 1 mm 覆蓋量。</p></div>
+<div class="card dark"><h3>局部 A–A′　／　沿閥片長度剖開</h3>
+<svg id="fine" viewBox="0 0 520 330">
+<path d="M26 54H494" stroke="#82c6cf" stroke-width="8" stroke-dasharray="5 3"/>
+<text x="260" y="32">透氣層與疏水膜</text>
+<path d="M26 77H248V125H26ZM368 77H494V125H368Z" fill="#668b98"/>
+<text x="120" y="106">TPU 閥座 0.8</text>
+<path d="M233 125H248V131H233ZM368 125H383V131H368Z" fill="#d5e5df"/>
+<path d="M80 125H140V161H80Z" fill="#cb793e"/><path d="M44 161H140V192H44Z" fill="#7996a0"/>
+<path id="hingeV" fill="#ffe0ac"/><path id="leafV" d="M188 131H438Q440 131 440 133V159Q440 161 438 161H188Z" fill="#ffac58"/>
+<path d="M415 191H456V214H415Z" fill="#89abae"/><path d="M436 215V244H475M95 192V220M163 169V252" fill="none" stroke="#acd2d2"/>
+<text x="90" y="240">根部壓條</text><text x="168" y="273" id="hingeT"></text><text x="425" y="264">限位 0.5</text>
+<text x="303" y="236" id="forceV"></text><g id="gasV"></g><text x="260" y="312">集氣腔　／　橘色閥片厚 0.50 mm</text>
+</svg><p id="vwhy"></p></div></div>
+<div class="card"><label>試調鉸鏈厚度　<b id="htV"></b> mm　<input id="thickV" type="range" min="0.1" max="0.3" value="0.15" step="0.01"></label><p id="ratioV"></p><p class="hint">同材、同寬、同長的矩形截面以 t³ 比較。動畫固定最大行程，無法由此推算開閥壓力。0.15 mm 是試模起點，需量測濕態回彈負壓及疲勞壽命。</p></div>
+<article><h3>單向閥陣列怎麼做？</h3><div id="fabRow"></div>
+<div class="duo"><div class="card dark"><svg id="vfab" viewBox="0 0 460 240"></svg></div><div class="card"><small id="vnum"></small><h3 id="vtitle"></h3><p id="vnote"></p><p id="vcheck" class="hint"></p></div></div></article>
+<aside>閥座、夾條和限位凸台一起隨上層移動。載重由外圍支撐肋承擔，腔底另設防壓死結構。V2 裝在側面的出氣支管，需另行驗證主管背壓，不能把 V1 的開啟條件直接套用。</aside></section>
+<section id="flex" class="unit"><small>03　/　FLEXIBLE REACTOR</small><h2>鞋墊負責集氣，鞋面承載可彎的光催化匣</h2><p>讓鞋側的軟管與軟排線順著鞋型走，將原本整片矽晶片改為能隨鞋頭弧度微彎的鈦箔。鞋底彎折最頻繁的地方只留軟管和連續銅線。</p>
+<div id="flexBtns"></div>
+<div class="card dark"><svg id="flexMap" viewBox="0 0 970 400">
+<path d="M50 115Q45 51 142 80L260 46Q408 142 610 142Q846 137 898 230L901 293Q721 346 451 310L64 310Z" fill="#214755" stroke="#7ba3ae" stroke-width="3"/>
+<path d="M65 291Q480 276 880 290" fill="none" stroke="#a5bbc4" stroke-width="13"/>
+<g id="gasLayer"><path d="M138 268H858V224" stroke="#45dbc5" stroke-width="13" fill="none"/><path d="M137 240V268M387 240V268M655 240V268" stroke="#45dbc5" stroke-width="10"/>
+<g fill="#cc8147"><rect x="83" y="219" width="108" height="29" rx="10"/><rect x="325" y="219" width="124" height="29" rx="10"/><rect x="573" y="219" width="164" height="29" rx="10"/></g>
+<path d="M240 258l15 10-15 10M497 258l15 10-15 10M780 258l15 10-15 10" fill="none" stroke="#123741" stroke-width="4"/><text x="375" y="242">氣腔</text><text x="358" y="348">主管沿鞋側向前，在鞋頭轉向上方</text></g>
+<g id="wireLayer"><rect x="69" y="109" width="136" height="69" rx="11" fill="#536b87"/><text x="137" y="137">後跟外側</text><text x="137" y="162">電池＋驅動板</text>
+<path d="M205 147C270 141 300 189 410 185S504 154 557 170S607 205 655 150" stroke="#dd953e" stroke-width="23" fill="none"/>
+<path d="M205 147C270 141 300 189 410 185S504 154 557 170S607 205 655 150" stroke="#ffe8a9" stroke-width="3" fill="none"/><text x="398" y="146">PI / Cu 軟排線</text><text x="530" y="65">動態彎折區</text><path d="M530 76V149" stroke="white" stroke-dasharray="4 4"/></g>
+<g id="chipLayer"><path d="M630 204Q738 139 863 215" fill="none" stroke="#64dec4" stroke-width="12"/><path d="M627 162Q740 85 878 171" fill="none" stroke="#efb952" stroke-width="13"/>
+<path d="M628 204V148Q740 67 884 161V220" stroke="#a3bdd4" stroke-width="6" fill="none"/><path d="M652 154l32 38 2-56M730 121l-20 58 49-1M807 139l-13 51 54 17" fill="#b495ff80"/>
+<text x="754" y="51">軟板 LED ＋遮光背層</text><path d="M754 64V104" stroke="white"/><text x="738" y="323">薄鈦箔 / TiO₂</text><path d="M745 302V188" stroke="#a5dbde" stroke-dasharray="4 4"/><path d="M853 209Q740 139 636 193L602 193" stroke="white" stroke-dasharray="5 7" stroke-width="3" fill="none"/><text x="734" y="379">排氣口轉向鞋外，圖中省略折流段</text></g></svg></div>
+<aside id="flexText"></aside>
+<div class="duo"><div class="card"><h3>可撓反應區 B–B′</h3><svg viewBox="0 0 480 308" id="bendSvg"></svg><label>調整鞋頭弧度 <input type="range" min="0" max="54" value="28" id="curveV"></label><p class="hint">剖面為分層示意。裝配時預成形，避免日常反覆大幅折彎。上下層需靠兩側間隔框維持光距。</p></div>
+<div class="card"><h3>軟排線如何製作</h3><p>① 選 PI 覆銅基材。第一版以 25 µm PI、18 µm 壓延銅為試算起點，另計膠層與覆蓋膜。</p><p>② 光阻曝光顯影、蝕刻銅箔、去光阻。排一條 +5 V 共陽線及 K1–K6 六條獨立回線，鞋頭再分成兩排。彎折區採平順圓弧，避開焊點與導通孔。</p><p>③ 壓合 PI 覆蓋膜，焊盤開窗。六顆封裝 LED 下方局部補強並預留散熱路徑，回焊後量測導通、壓降及溫升。</p><p>④ 用軟性護套固定端部，預留鬆弛量。測試濕熱與反覆彎折後的電阻、絕緣和焊點。</p></div></div>
+<div class="card"><h3>催化基板與遮光外殼分開設計</h3>
+<p><b>TiO₂ / Ti</b>　先將薄鈦箔壓成淺波紋並預彎，再陽極氧化形成 TiO₂ 奈米管，依試片結果熱處理。完成晶相、掉粉與彎曲檢查後才同軟板組裝。這條路線取代原來的矽蝕刻 V 槽，不能沿用原片的幾何面積或效率。</p>
+<p><b>PI / PMMA</b>　PI 承載可彎走線。吸收 UV 的 PMMA 可留給局部硬式端蓋。弧形主體先試不透光薄金屬背層與絕緣隔離，邊緣做重疊遮光。LED 與催化面間改採經透射率與耐候測試的薄型 UV 透光隔膜，材料待選。</p>
+<p><b>設計取捨</b>　這是可隨鞋型彎曲的反應基板，封裝燈珠、電池和接頭仍有局部剛性。須先確認彎折時不漏光、不掉粒、管道不塌陷，並測試副產物與足底壓力。尚不能作為通電穿戴依據。</p>
+<p class="hint">材料參考　<a href="https://www.dupont.com/content/dam/dupont/amer/us/en/ei-transformation/public/documents/en/EI-10124-Pyralux-AP-Data-Sheet.pdf">DuPont Pyralux AP</a>　·　<a href="https://iopscience.iop.org/article/10.1088/2632-959X/ad1694">柔性鈦箔上的 TiO₂ 奈米管研究</a>。該研究用於光電化學分解水，鞋內氣相除味與疲勞性能仍待驗證。</p></div></section>
+<footer><h2>為什麼其他氣腔不會一起被灌氣？</h2><p>各區 V2 隔開主管與氣腔。當後跟送氣、前掌回彈時，主管壓力會把前掌的 V2 推回閥座。主管出口另設止回閥，限制外氣倒灌。鞋頭模組位於鞋面上方，圖中省略上行接管。</p>
+<p class="hint">設計示意，未做流體模擬。三區以簡化相位差表示受力順序，粒子只顯示流向。實際開啟取決於壓差與閥片剛度。原型需檢查汗水黏閥、受壓堵孔、逆漏、主管塌陷及反應匣背壓。未驗證漏光與足底受力前，僅供台架研究。</p></footer></main>
+<script>
+const $=id=>document.getElementById(id),names=['後跟','足弓','前掌'],X=[185,424,695],Y=[239,230,265],offset=[0,.135,.27],gold='#ffb45e',mint='#68f2da';
+let selected=2,time=.5,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1;
+const dot=(x,y,c,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+X.forEach((x,i)=>{
+let h=Y[i]-120,w=[170,158,218][i],y=Y[i]-42-h;
+$('zones').insertAdjacentHTML('beforeend','<g data-n="'+i+'"><rect id="cell'+i+'" x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="32" stroke-width="2"/>'+txt(x,y+30,names[i])+[-40,0,40].map(k=>dot(x+k,y+54,'#0e2831',10)).join('')+'<g id="holes'+i+'"></g><text x="'+x+'" y="'+(y+h-14)+'" id="state'+i+'"></text><path d="M'+x+' '+(Y[i]-42)+'V'+Y[i]+'" stroke="#338e88" stroke-width="14"/><path d="M'+(x-9)+' '+(Y[i]-32)+'l9 12 9-12" fill="none" stroke="white" stroke-width="3"/></g>');
+let b=document.createElement('button');b.textContent=names[i];b.onclick=()=>{selected=i;render()};$('switch').append(b);$('zones').lastElementChild.onclick=b.onclick})
+const pipe=$('mainPipe'),L=pipe.getTotalLength(),start=[0,Math.hypot(239,9),Math.hypot(239,9)+Math.hypot(271,35)];
+function model(i){let u=(time-offset[i]+1)%1,q=u<.44?u/.44:u<.5?1:u<.94?1-(u-.5)/.44:0;let v=u<.44?Math.sin(Math.PI*u/.44):u>.5&&u<.94?-Math.sin(Math.PI*(u-.5)/.44):0;return {u,q:(1-Math.cos(Math.PI*q))/2,v,a:v>.08,b:v<-.08}}
+function render(){
+let parts='',active=3;
+X.forEach((x,i)=>{let {q,v,a,b,u}=model(i);if(b)active=Math.min(active,i);
+$('cell'+i).setAttribute('fill',a?'#624833':b?'#12655f':'#35515c');$('cell'+i).setAttribute('stroke',selected===i?'white':'#7195a2');
+$('state'+i).textContent=a?'吸入 ↓':b?'送氣 →':'閉合';$('holes'+i).innerHTML=[-40,0,40].map(k=>dot(x+k,132,a?gold:'#839aa4',a?9-7*(u*7%1):3)).join('');
+if(b)for(let k=0;k<3;k++)parts+=dot(x,Y[i]-40+40*((u*6+k/3)%1),mint);
+$('switch').children[i].classList.toggle('active',selected===i)})
+if(active<3){for(let j=0;j<L;j+=34){let z=j+(time*340%34);if(z<start[active]||z>L)continue;let pt=pipe.getPointAtLength(z);parts+=dot(pt.x,pt.y,mint,5)}
+for(let k=0;k<5;k++){let f=(time*4+k/5)%1;parts+=dot(931+112*f,82+32*(1-f)**6,'white',4)}}
+$('particles').innerHTML=parts;
+let x=X[selected]+18;$('cut').innerHTML='<path d="M'+x+' 46V300" stroke="#f2f5f6" stroke-dasharray="6 6" stroke-width="2"/>'+txt(x,36,'A')+txt(x,326,'A′')
+let {a,b,q,u,v}=model(selected);detail(a,b,v,u);let y=181-78*q;
+$('roof').setAttribute('transform','translate(0 '+y+')');$('bell').setAttribute('d','M475 202L459 '+y+'H55L69 '+(y+35)+' 55 300H475');
+$('spring').innerHTML='<rect x="298" y="'+(y+10)+'" width="87" height="'+(246-y)+'" fill="url(#foam)"/>';
+$('v1').setAttribute('transform','rotate('+(a?45*v:0)+' 157 8)');$('v2').setAttribute('transform','rotate('+(b?52*v:0)+' 484 219)');
+let flow='';for(let k=0;k<7;k++){let f=(u*3+k/7)%1;if(a)flow+=dot(236+Math.min(50,Math.max(0,43+f*215-y)*1.25),43+f*215,'#e48724',5);if(b)flow+=dot(386+f*196,270+Math.sin(f*6)*3,'#069384',5)}
+$('dust').innerHTML=flow;$('toward').setAttribute('opacity',active<=selected?1:.14);
+$('phase').textContent=names[selected]+(a?' · 抬起吸氣':b?' · 踩下送氣':' · 換向閉合');
+$('force').textContent=a?'↑ 卸載':b?'↓ 施壓':'換向';$('label').textContent='A–A′ 橫剖面 · '+names[selected];
+$('explain').textContent=a?'泡棉撐開氣腔，腔壓降低。V1 向下掀開，腳底空氣穿過透氣孔進入。V2 關閉，阻止主管回流。':b?'踩壓使腔壓升高，V1 貼回上方閥座。當腔壓高於主管並克服開閥阻力，V2 向右掀開，氣體轉向鞋頭。':'壓差不足以頂開閥片，兩閥暫時貼合。其他區仍可能向主管送氣。';
+$('inlet').textContent=a?'開啟 ↓':'關閉';$('outlet').textContent=b?'開啟 →':'關閉';$('status').textContent=a?'回彈膨脹':b?'受壓縮小':'暫停';
+$('seek').value=Math.floor(time*1000);$('play').textContent=running?'暫停':'播放'}
+$('play').onclick=()=>{running=!running;render()};function hold(t){running=false;time=t%1;render()}
+$('lift').onclick=()=>hold(offset[selected]+.22);$('press').onclick=()=>hold(offset[selected]+.72);$('seek').oninput=e=>hold(+e.target.value/1000);$('speed').onclick=()=>{speed=speed===1?.5:1;$('speed').textContent='慢速 × '+speed}
+function detail(a,b,v,u){
+let t=+$('thickV').value,h=t*60,k=a?v:0,ang=Math.asin(30*k/252),x=188,y=131;
+$('leafV').setAttribute('transform','rotate('+ang*180/Math.PI+' 188 131)');
+$('hingeV').setAttribute('d','M140 131H188L'+(188-h*Math.sin(ang))+' '+(131+h*Math.cos(ang))+' Q160 '+(131+h)+' 140 '+(131+h)+'Z');
+$('hingeT').textContent='鉸鏈 '+t.toFixed(2);$('htV').textContent=t.toFixed(2);
+$('ratioV').textContent='相對 0.50 mm 等寬截面，鉸鏈抗彎剛度約為 '+(100*(t/.5)**3).toFixed(2)+'%。自由端的最大設計間隙為 0.5 mm，對應約 6.8°。';
+$('vstate').textContent=names[selected]+(a?' · V1 開啟':b?' · V1 壓回':' · V1 閉合');$('goV').textContent=running?'暫停':'播放';
+$('portV').setAttribute('fill',a?'#a1efdf':'#ffd9ab');
+$('vwhy').textContent=a?'上方氣壓較高，氣體從進氣孔向下，沿閥片上方的間隙繞過自由端進入氣腔。':'薄片貼合環形閥座。踩壓時腔內氣壓把薄片往上頂，迫使氣體改走側面的 V2。';
+$('forceV').textContent=b?'↑ 腔壓推回':'';
+let s='';if(a)for(let j=0;j<9;j++){let f=(u*3+j/9)%1,xx=f<.4?308:f<.8?308+(f-.4)*375:458,yy=f<.4?67+f*173:f<.8?131+(xx-188)*Math.tan(ang)*.5:146+(f-.8)*400;s+=dot(xx,yy,mint,3)}$('gasV').innerHTML=s}
+$('goV').onclick=()=>$('play').click();$('suckV').onclick=()=>$('lift').click();$('closeV').onclick=()=>$('press').click();$('thickV').oninput=render;
+function choices(id,labels,fn){let box=$(id);labels.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{for(let item of box.children)item.classList.toggle('active',item===b);fn(i)};box.append(b)});box.firstChild.click()}
+const fabData=[
+['閥座成形','將 TPU 上層成形出 Ø2 mm 進氣孔、平整密封環及根部定位槽。先以 8 mm 節距排單列試片。','檢查孔緣毛邊和密封面平整度。'],
+['矽膠模具','上下模定義 0.50 mm 本體，根部設局部淺腔形成 0.15 mm 薄鉸鏈。厚薄交界留圓角，分模線避開密封面。','檢查薄區充填與排氣，鉸鏈下側減薄，密封側保持平整。'],
+['一體成型','將模壓級矽膠置入模具，按供應商條件加壓硫化。從厚端支撐脫模，必要時後固化，去除溢邊。','顯微檢查薄區撕裂、氣泡、厚度和翹曲。'],
+['夾持根部','固定端嵌入閥座定位槽。以壓條夾住 1 mm 根部，在閥片寬度以外熱鉚 TPU 固定柱。','靠機械夾持固定矽膠。保留自由端，不讓熱鉚區延伸到鉸鏈。'],
+['限位與封腔','側肋連接限位台，讓閥片下表面保留 0.5 mm 行程。加入回彈結構和 V2，沿氣腔周邊熱封 TPU 底膜。','保留自由端兩側出氣空間，檢查底層受壓時不撞閥片。'],
+['壓差測試','分別從上下兩側施加可控壓差，記錄開啟壓差、正向流量、逆漏及回閉時間。裝上濾膜、主管和反應匣後再測。','比較乾態、人工汗液與循環踩壓後的結果，確認回彈能打開 V1。']];
+const rectV=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="3"/>';
+choices('fabRow',fabData.map((f,i)=>(i+1)+' '+f[0]),i=>{
+let s='',blue='#819eab',orange='#efa456';
+if(i!==1&&i!==2)s=rectV(20,49,230,44,blue)+rectV(338,49,100,44,blue)+txt(128,78,'TPU 閥座');
+if(i===1)s=rectV(30,54,400,39,blue)+'<path d="M30 134H130V119Q130 113 136 113H177Q184 113 184 119V134H430V177H30Z" fill="'+blue+'"/>'+txt(247,204,'鉸鏈區模穴較淺');
+if(i>0)s+=rectV(75,96,57,30,orange)+rectV(130,96,56,9,'#ffe4a2')+rectV(184,96,223,30,orange);
+if(i===2)s+=txt(157,70,'0.15 mm')+txt(293,152,'0.50 mm');
+if(i>=3)s+=rectV(36,126,96,26,blue)+txt(85,174,'根部壓條');
+if(i>=4)s+=rectV(380,156,43,42,blue)+rectV(25,198,412,12,blue)+txt(267,178,'集氣腔');
+if(i===5)s+=txt(294,32,'↓ 正壓進氣')+txt(286,152,'↑ 逆向密封');
+if(!i)s+=txt(292,121,'Ø 2 mm')+txt(224,190,'密封面朝下');
+$('vfab').innerHTML=s;$('vnum').textContent='STEP 0'+(i+1)+' / 06';['vtitle','vnote','vcheck'].forEach((id,j)=>$(id).textContent=fabData[i][j])})
+choices('flexBtns',['整體配置','軟性氣路','PI 走線','可撓反應匣'],i=>{['gasLayer','wireLayer','chipLayer'].forEach((id,j)=>$(id).style.opacity=!i||j+1===i?1:.12);$('flexText').textContent=['橘色集氣腔推氣，青色主管輸氣，金色軟排線沿鞋側供電，紫色為照射區。','鞋側主管用支撐肋防止塌陷，鞋頭以柔性彎管向上接入反應匣。','電源線沿鞋側避開踩壓面，跨越彎折區時預留鬆弛量。接頭放在低變形處。','由鞋頭前端進氣，經薄鈦箔催化面向後流，再從鞋面外側折流排出。'][i]})
+$('curveV').oninput=()=>{let s='',c=+$('curveV').value;['遮光背層','PI / Cu','UV 透光膜','氣體通道','TiO₂ / Ti'].forEach((n,j)=>{let y=85+44*j;s+='<path d="M22 '+y+' Q165 '+(y-2*c)+' 308 '+y+'" stroke="'+['#254653','#d88722','#69b8d5','#479995','#137263'][j]+'" stroke-width="'+(j===3?3:10)+'" fill="none" '+(j===3?'stroke-dasharray="6 6"':'')+'/>'+txt(396,y+5,n);if(j===1)for(let f of [.2,.5,.8]){let x=22+286*f,z=y-4*c*f*(1-f);s+='<g transform="translate('+x+' '+z+') rotate('+Math.atan(4*c*(2*f-1)/286)*180/Math.PI+')">'+rectV(-13,4,26,13,'#895ab8')+'</g>'}});$('bendSvg').innerHTML=s};$('curveV').oninput()
+
+let prev=0;function tick(t){if(running&&t-prev>32){time=(time+Math.min(70,t-prev)*speed/7200)%1;render();prev=t}requestAnimationFrame(tick)}render();requestAnimationFrame(tick)
+</script></html>

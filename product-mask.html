@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>雙頰光催化口罩｜雙頰氣路</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1110px;padding:26px;color:#19383e;background:#f4f5ef;font:16px/1.75 system-ui,sans-serif}header,nav{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}header{border-bottom:1px solid #bdd0ca;padding-bottom:14px}header,small{font:bold 13px monospace;letter-spacing:1px;color:#137466}h1{font-size:clamp(28px,4vw,45px);line-height:1.3;margin:24px 0 8px}h2{line-height:1.4;margin:10px 0}p{margin:6px 0 15px}button{font:inherit;padding:7px 13px;border:1px solid #a9c4bc;background:#fff;color:#204441;border-radius:30px;cursor:pointer}button[aria-pressed=true]{background:#164f4a;color:white}section{background:white;border-radius:22px;padding:22px;margin:18px 0}.pair{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:center}nav{justify-content:flex-start}svg{width:100%;display:block}svg text{font:600 17px system-ui;fill:#1a434a;text-anchor:middle}.air{stroke:#067f81;stroke-width:5;stroke-linecap:round;fill:none;stroke-dasharray:4 13;animation:flow 1.6s infinite linear}.out .air{stroke:#bf5927;animation-direction:reverse}.hide #inside,.hide #seams{opacity:0}.stop .air{animation-play-state:paused}#inside,#seams{transition:opacity .4s}.warn{background:#ffeed5;color:#644424;padding:14px;border-radius:12px}.note{font-size:14px;color:#536b70}.scroll{overflow:auto}a{color:#066f64}.list{display:grid;grid-template-columns:1fr 1fr;gap:15px}.list div{background:#ecf4f1;padding:16px;border-radius:12px}output{color:#00786b;font-size:24px;font-weight:700}input{width:100%;accent-color:#157967}@keyframes flow{to{stroke-dashoffset:-68}}@media(max-width:780px){.pair,.list{grid-template-columns:1fr;gap:10px}body,section{padding:13px}.scroll svg{min-width:640px}button{font-size:14px}}@media print{button,nav,input{display:none}section{break-inside:avoid}*{print-color-adjust:exact}}@media(prefers-reduced-motion:reduce){.air{animation:none}}.dark{background:#112e39;color:#e1f4ee}.dark svg text{fill:#dfefef}.dark small{color:#91e8d5}.dark .air,#inside .air{stroke:#71e6d4}.off .rays{opacity:0}.off .led{fill:#7a8295}.rays{transition:opacity .35s}.stop *{animation-play-state:paused!important}.dark p{color:#d2e4e8}#inside{transition:opacity .3s}</style>
+<header>FORM STUDY　/　03　·　UV-A / TiO₂<button onclick="print()">列印設計圖</button></header>
+<h1>雙頰光催化口罩</h1><p>兩側各放一片薄型反應匣。UV-A 燈珠朝向固定化 TiO₂ 薄膜，空氣沿著膜面橫向通過。電池與控制器移到衣袋，臉上只保留燈板、反應匣與柔性排線。</p>
+<div class="warn"><b>無人頭模研究提案，禁止戴著點燈。</b> 圖中以測試泵模擬吸氣，出口接密閉採樣設備。尚無漏光、呼吸阻力、材料脫落或副產物數據。未取得 N95 認證，不能用於清潔劑蒸氣或有毒氣體防護。</div>
+<section><nav><button id="view" onclick="toggleView()">顯示外殼</button><button id="power" onclick="power()">關閉示意光</button><button id="stop" onclick="freeze()">暫停氣流</button></nav><div class="pair"><div>
+<svg id="front" viewBox="0 0 680 490" role="img" aria-label="杯型口罩正視圖，右頰剖開露出光催化匣">
+<defs><linearGradient id="cup" x1="0" x2="1" y2=".35"><stop stop-color="#adc6cb"/><stop offset=".48" stop-color="#f6faf8"/><stop offset="1" stop-color="#b2c9cd"/></linearGradient>
+<pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#466160" opacity=".32"/></pattern>
+<pattern id="mesh" width="15" height="12" patternUnits="userSpaceOnUse"><path d="M0 6L7.5 0L15 6L7.5 12Z" fill="none" stroke="#91ded3" stroke-width="1.6"/></pattern>
+<path id="outline" d="M77 188Q76 156 115 147Q245 132 299 76Q340 43 381 76Q435 132 565 147Q604 156 603 188L579 308Q566 348 480 390Q340 460 200 390Q114 348 101 308Z"/>
+</defs>
+<path d="M99 166C-9 48 3 393 113 312M581 166C689 48 677 393 567 312" stroke="#90acae" stroke-width="10" fill="none"/>
+<use href="#outline" fill="url(#cup)" stroke="#779d9e" stroke-width="5"/><use href="#outline" fill="url(#dots)"/>
+<path d="M88 180Q218 165 300 100Q340 70 380 100Q462 165 592 180M115 306Q340 507 565 306" fill="none" stroke="#789998" stroke-width="2.5" stroke-dasharray="5 5"/>
+<path d="M224 128Q275 117 310 87Q340 65 370 87Q405 117 456 128" stroke="#547579" stroke-width="11" stroke-linecap="round" fill="none"/>
+<path d="M340 92Q315 217 340 410" stroke="white" stroke-width="6" fill="none"/>
+<g id="cheek"><rect x="392" y="175" width="162" height="146" rx="34" fill="#344e5c" stroke="#839fa5" stroke-width="5"/><path d="M530 201V295M540 207V289" stroke="#b2d1d3" stroke-width="5" stroke-linecap="round"/></g>
+<use href="#cheek" transform="translate(680 0) scale(-1 1)"/>
+<path d="M126 282Q80 295 59 413L34 450" stroke="#27616b" stroke-width="6" fill="none"/><text x="142" y="446">至衣袋電池</text>
+<g id="inside"><rect x="401" y="182" width="120" height="131" rx="21" fill="#172833"/>
+<path d="M410 199H513V296H410Z" fill="#235461"/><path d="M450 200V295M478 200V295" stroke="#67d4aa" stroke-width="5"/>
+<path class="air" d="M540 213H410 M540 249H410 M540 285H410"/>
+<g class="led" fill="#c699ff"><rect x="458" y="202" width="22" height="18" rx="4"/><rect x="458" y="239" width="22" height="18" rx="4"/><rect x="458" y="276" width="22" height="18" rx="4"/></g>
+<path d="M376 247H570" stroke="white" stroke-dasharray="6 5"/><text x="371" y="239">A</text><text x="575" y="239">A′</text></g>
+<path d="M340 73V41" stroke="#587379"/><text x="340" y="29">可塑鼻樑條</text><text x="360" y="470">左側外觀　／　右側局部透視</text></svg></div>
+<div><small>01　/　整合式燈匣</small><h2>兩片小匣，沿臉頰曲面排列</h2><p>每側先配置三顆 1.6 × 1.6 × 1.4 mm 的 UV-A LED。燈珠沿氣道寬度排成一列，光軸朝向下方催化面。把硬件留在小匣內，匣與罩體之間以柔性邊框銜接。</p><p>中央仍保留被動透氣面。它減少全部氣體被迫擠過狹槽的風險，也代表只有部分空氣經過 TiO₂。實際分流比例取決於各路阻力。</p><p class="note">青色虛線為測試氣流，紫色為發光位置。外殼實際應不透 UV。圖形為放大示意。</p></div></div></section>
+<section class="dark"><small>02　/　A–A′　右頰反應匣縱剖</small><h2>光往下照，氣體從右向左繞過擋板</h2>
+<div class="scroll"><svg viewBox="0 0 940 398" role="img" aria-label="雙端交錯遮光擋板與中央催化面">
+<rect x="105" y="54" width="730" height="256" rx="21" fill="#456373"/>
+<rect x="95" y="141" width="750" height="128" fill="#15242e"/>
+<rect x="301" y="67" width="338" height="21" fill="#edb671"/>
+<rect x="304" y="117" width="332" height="20" fill="#84b9ca"/>
+<rect class="led" x="444" y="89" width="52" height="24" rx="6" fill="#c596ff"/>
+<g class="rays"><path d="M448 111L306 259H634L492 111Z" fill="#bf80ff" opacity=".38"/><path d="M470 111L347 258M470 111V258M470 111L593 258" stroke="#cfafff" stroke-width="3"/></g>
+<path d="M299 259H641" stroke="#65dfb5" stroke-width="12"/>
+<path d="M145 140V223M206 268V183M266 140V223M674 140V223M734 268V183M795 140V223" stroke="#536d80" stroke-width="24"/>
+<path d="M896 242H765L741 161H706L687 244H651L622 205H318L289 244H253L234 161H199L175 242H44" fill="none" stroke="none"/>
+<path class="air" d="M903 244H774Q763 244 763 230V172Q763 158 750 158H718Q705 158 705 172V230Q705 244 692 244H654Q622 244 603 208H337Q318 244 286 244H248Q235 244 235 230V172Q235 158 222 158H190Q177 158 177 172V230Q177 244 164 244H39"/>
+<text x="470" y="36">外側散熱片與柔性走線</text><text x="470" y="164">UV-A ↓</text><text x="882" y="200">環境入口</text><text x="51" y="200">至採樣口</text>
+<text x="470" y="294">TiO₂ 固定膜與不透光背板</text><text x="470" y="343">臉頰側　／　隔熱襯層</text><text x="206" y="380">出口遮光迷宮</text><text x="734" y="380">入口遮光迷宮</text>
+</svg></div>
+<p>兩端各用三片上下交錯的遮光肋，截斷直接視線。中央 LED 隔著透 UV 小窗照射薄膜。臉側用完整不透光背板，進出口沿側邊開設，避免正朝口鼻或眼睛。擋板的反射、接縫漏光與變形仍需實測。</p>
+<nav><button onclick="power()">切換光路</button><button onclick="freeze()">切換氣流動畫</button></nav></section>
+<section><small>03　/　尺寸提案</small><h2>原本的 2.6 mm 軟層要局部加厚</h2>
+<div class="list"><div><b>每頰約 46 × 32 × 6.5 mm</b><br>外殼與散熱 0.8、燈板 0.5、燈珠 1.4、透光窗 0.5、氣隙 2.0、催化載片與背板 0.8、內襯 0.5 mm。尚未計入密封、膠層與裝配公差。</div>
+<div><b>沿用 V3 的薄膜與 V 槽</b><br>每側中央有效區先取 24 × 24 mm。兩端各留約 11 mm 做折流。固定化 TiO₂ 朝向氣隙，電路艙與潮濕氣路分開。下游採樣需檢查顆粒脫落。</div></div></section>
+<section class="pair"><div><small>04　/　無人台架試算</small><h2>縮得越薄，接觸時間越短</h2><label>實際通過兩頰的合計流量　<span id="flow"></span><input type="range" id="q" min="2" max="60" value="20"></label><label>催化區淨高　<span id="height"></span><input type="range" id="h" min="1" max="4" step=".25" value="2"></label></div>
+<div><p>氣體在受光區的名義停留時間</p><output id="time">6.91 ms</output><p id="speed"></p><p class="note">兩側等分，直段寬 24 mm、長 24 mm。以受光區體積除以兩頰流量。未計折流、濾材、中央旁通或呼吸波動。這個數值不能證明除味率或適合佩戴。</p></div></section>
+<section><small>05　/　外接電池與控制</small><h2>衣袋供電，雙頰各一組四線接頭</h2><div class="list"><div><b>電池包 → 控制板 → 左右燈匣</b><br>沿用 3.7 V 保護電池、5 V 穩壓與六路獨立 20 mA 恆流。每側共用正端，三條負端各回到對應電流通道。導線沿頭帶至衣領，設拉力緩衝及可脫離接頭。</div><div><b>預設關閉，僅台架允許啟動</b><br>由封閉測試治具提供硬體使能。拆匣、開蓋、過溫或風量異常時斷光。測試泵和採樣設備另供電。動畫開關不代表實機能在臉上點燈。</div></div></section>
+<section><h2>要證明光催化真的有幫助</h2><ol><li>頭模吸氣端接受控抽氣與收集設備。量兩頰與中央的分流、吸呼阻力與濕態壓降。</li><li>比較空白載片、暗態 TiO₂、照光 TiO₂ 三組，量入口及混合出口的目標氣味物質與甲醛、乙醛等副產物。</li><li>量眼周、臉側和進出口漏光，檢查彎折後的漏光、熱點與材料老化。即使遮光成功，也仍要單獨確認吸入安全。</li></ol>
+<p class="warn">這份設計的用途是比較工程方案。清掃時依清潔劑標示通風與選擇防護，不能用氣味減弱推定暴露安全。</p>
+<p class="note"><a href="https://www.cdc.gov/niosh/ppe/respirators/ffr.html">NIOSH 口罩適用範圍</a>　<a href="https://www.epa.gov/sites/default/files/2018-07/documents/residential_air_cleaners_-_a_technical_summary_3rd_edition.pdf">EPA 光催化副產物</a>　<a href="https://www.fda.gov/radiation-emitting-products/tanning/ultraviolet-uv-radiation">FDA 紫外線風險</a>　<a href="https://www.mouser.com/datasheet/2/427/vlmu1610-365-135-1767484.pdf">UV-A LED 規格</a></p></section>
+<script>
+const $=id=>document.getElementById(id)
+function toggleView(){$('view').textContent=document.body.classList.toggle('hide')?'顯示內層':'顯示外殼'}
+function power(){$('power').textContent=document.body.classList.toggle('off')?'開啟示意光':'關閉示意光'}
+function freeze(){$('stop').textContent=document.body.classList.toggle('stop')?'繼續動畫':'暫停氣流'}
+function calc(){let q=+$('q').value,h=+$('h').value;$('flow').textContent=q+' L/min';$('height').textContent=h+' mm';$('time').textContent=(2*24*24*h*.06/q).toFixed(2)+' ms';$('speed').textContent='直段平均流速約 '+(q/60/(48*h)*1000).toFixed(2)+' m/s，匣體名義厚度 '+(4.5+h).toFixed(2)+' mm。'}
+$('q').oninput=$('h').oninput=calc;calc()
+</script></html>

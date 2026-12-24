@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>薄層除味口罩｜雙頰氣路</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1110px;padding:26px;color:#19383e;background:#f4f5ef;font:16px/1.75 system-ui,sans-serif}header,nav{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}header{border-bottom:1px solid #bdd0ca;padding-bottom:14px}header,small{font:bold 13px monospace;letter-spacing:1px;color:#137466}h1{font-size:clamp(28px,4vw,45px);line-height:1.3;margin:24px 0 8px}h2{line-height:1.4;margin:10px 0}p{margin:6px 0 15px}button{font:inherit;padding:7px 13px;border:1px solid #a9c4bc;background:#fff;color:#204441;border-radius:30px;cursor:pointer}button[aria-pressed=true]{background:#164f4a;color:white}section{background:white;border-radius:22px;padding:22px;margin:18px 0}.pair{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:center}nav{justify-content:flex-start}svg{width:100%;display:block}svg text{font:600 17px system-ui;fill:#1a434a;text-anchor:middle}.air{stroke:#067f81;stroke-width:5;stroke-linecap:round;fill:none;stroke-dasharray:4 13;animation:flow 1.6s infinite linear}.out .air{stroke:#bf5927;animation-direction:reverse}.hide #inside,.hide #seams{opacity:0}.stop .air{animation-play-state:paused}#inside,#seams{transition:opacity .4s}.warn{background:#ffeed5;color:#644424;padding:14px;border-radius:12px}.note{font-size:14px;color:#536b70}.scroll{overflow:auto}a{color:#066f64}.list{display:grid;grid-template-columns:1fr 1fr;gap:15px}.list div{background:#ecf4f1;padding:16px;border-radius:12px}output{color:#00786b;font-size:24px;font-weight:700}input{width:100%;accent-color:#157967}@keyframes flow{to{stroke-dashoffset:-68}}@media(max-width:780px){.pair,.list{grid-template-columns:1fr;gap:10px}body,section{padding:13px}.scroll svg{min-width:640px}button{font-size:14px}}@media print{button,nav,input{display:none}section{break-inside:avoid}*{print-color-adjust:exact}}@media(prefers-reduced-motion:reduce){.air{animation:none}}</style>
+<header>FORM STUDY　/　02　·　PASSIVE AIRFLOW<button onclick="print()">列印設計圖</button></header>
+<h1>把氣路藏進口罩兩側</h1><p>以一般杯型口罩的輪廓包覆口鼻。呼吸帶動空氣穿過整面濾材，兩頰的薄型網布留出短距離的橫向通路。沒有軟管、風機或電池包。</p>
+<div class="warn"><b>日常異味舒適性概念，未取得 N95 認證。</b> 不可作為清潔劑蒸氣、氨、氯氣或未知污染物的防護。即使聞不到氣味，也不能判斷空氣安全。</div>
+<section><nav><button id="view" aria-pressed="true" onclick="toggleView()">顯示外觀</button><button id="in" aria-pressed="true" onclick="phase(false)">吸氣</button><button id="out" onclick="phase(true)">呼氣</button><button id="stop" onclick="freeze()">暫停動畫</button></nav>
+<div class="pair"><div>
+<svg id="front" viewBox="0 0 680 490" role="img" aria-label="杯型口罩正視圖，右頰剖開露出導氣網及碳布">
+<defs><linearGradient id="cup" x1="0" x2="1" y2=".35"><stop stop-color="#adc6cb"/><stop offset=".48" stop-color="#f6faf8"/><stop offset="1" stop-color="#b2c9cd"/></linearGradient>
+<pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#466160" opacity=".32"/></pattern>
+<pattern id="mesh" width="15" height="12" patternUnits="userSpaceOnUse"><path d="M0 6L7.5 0L15 6L7.5 12Z" fill="none" stroke="#91ded3" stroke-width="1.6"/></pattern>
+<path id="outline" d="M77 188Q76 156 115 147Q245 132 299 76Q340 43 381 76Q435 132 565 147Q604 156 603 188L579 308Q566 348 480 390Q340 460 200 390Q114 348 101 308Z"/>
+</defs>
+<path d="M99 166C-9 48 3 393 113 312M581 166C689 48 677 393 567 312" stroke="#90acae" stroke-width="10" fill="none"/>
+<use href="#outline" fill="url(#cup)" stroke="#779d9e" stroke-width="5"/><use href="#outline" fill="url(#dots)"/>
+<path d="M88 180Q218 165 300 100Q340 70 380 100Q462 165 592 180M115 306Q340 507 565 306" fill="none" stroke="#789998" stroke-width="2.5" stroke-dasharray="5 5"/>
+<path d="M224 128Q275 117 310 87Q340 65 370 87Q405 117 456 128" stroke="#547579" stroke-width="11" stroke-linecap="round" fill="none"/>
+<path d="M340 92Q315 217 340 410" stroke="white" stroke-width="6" fill="none"/>
+<path d="M110 193Q134 308 287 364M120 173Q210 195 278 169" fill="none" stroke="#98b7b8" stroke-width="3"/>
+<g id="inside"><path d="M366 138Q448 185 572 191L546 296Q481 348 369 379Q386 258 366 138" fill="#38515c"/>
+<path d="M384 162Q452 193 561 205L537 287Q476 331 388 354Z" fill="url(#mesh)"/>
+<path d="M405 194Q483 224 545 221M405 255Q468 261 535 246M405 319Q487 293 526 271" stroke="#d2f3df" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path class="air" d="M583 216Q500 234 402 197M580 244Q493 269 402 257M567 274Q492 299 402 323"/>
+<path d="M60 248H620" stroke="#19383e" stroke-dasharray="10 7" fill="none"/><text x="46" y="254">A</text><text x="639" y="254">A′</text></g>
+<path d="M340 73V41" stroke="#587379"/><text x="340" y="29">可塑鼻樑條</text>
+<text x="340" y="466">正面　／　左右對稱，右側示意內層</text>
+</svg></div>
+<div><small>01　/　口鼻罩體</small><h2 id="phase">吸氣時，空氣由外向內</h2><p id="why">兩頰和中央都能透氣。側邊的間隔網讓空氣在面料內短距離分散，再穿過含碳層。正面虛線只標示橫向分流。</p><p><b>淺色</b>　透氣外罩與周邊封邊<br><b>綠色</b>　柔性間隔網及支撐肋<br><b>深灰</b>　固定化活性碳纖維層</p>
+<p class="note">外形先抓寬 145 × 高 115 mm，鼻尖前方保留約 30 mm 空間。這是成人版打樣假設，尚未經臉型適配測試。</p></div></div></section>
+<section><small>02　/　A–A′　穿過雙頰的剖面</small><h2>讓空氣穿過薄層，避免長而窄的蛇形通道</h2>
+<div class="scroll"><svg viewBox="0 0 960 352" role="img" aria-label="口罩橫截面及右頰五層結構">
+<path d="M18 94Q237 207 456 94" stroke="#dbb999" stroke-width="33" fill="none"/><text x="237" y="102">臉部</text>
+<path d="M23 115Q237 403 451 115" fill="none" stroke="#b3cbd0" stroke-width="41"/>
+<path d="M23 115Q237 403 451 115" fill="none" stroke="#37515e" stroke-width="23"/>
+<path d="M23 117Q237 405 451 117" fill="none" stroke="#86cebb" stroke-width="11"/>
+<text x="237" y="202">口鼻空間</text><text x="238" y="341">外界空氣</text>
+<path class="air" d="M60 265L127 174M236 315V222M414 265L347 174"/>
+<path d="M362 214L499 67M391 232L499 282" stroke="#749798" stroke-dasharray="5 4" fill="none"/>
+<g transform="translate(505 0)">
+<text x="206" y="36">右頰局部放大　／　貼臉側</text>
+<rect x="0" y="57" width="425" height="36" fill="#e9dccf"/><rect y="95" width="425" height="52" fill="#425e68"/><rect y="149" width="425" height="58" fill="#a1e1cf"/><rect y="209" width="425" height="36" fill="#c9ddeb"/><rect y="247" width="425" height="34" fill="#e4ecee"/>
+<text x="247" y="81">柔軟內襯　0.3 mm</text><text x="247" y="127" style="fill:white">固定化碳布　0.6 mm</text><text x="247" y="184">間隔網　1.2 mm</text><text x="247" y="233">粒狀物濾材　0.3 mm</text><text x="247" y="270">透氣外層　0.2 mm</text>
+<path class="air" d="M44 312V192Q44 181 55 181H81Q92 181 92 168V44"/><text x="225" y="320">外側　／　厚度放大示意</text></g></svg></div>
+<div class="list"><div><b>兩頰名義厚度約 2.6 mm</b><br>中央省去間隔網，約 1.4 mm。含碳層覆蓋中央與兩頰，避免刻意留下繞過吸附材料的通道。縫合、壓縮與支撐結構厚度另計。</div><div><b>雙向呼吸，沒有單向閥</b><br>呼氣原路返回。水氣可能影響吸附表現，柔軟面料也可能在深吸氣時塌陷。應比較乾濕壓降、旁漏、材料脫落及佩戴舒適度。</div></div></section>
+<section class="pair"><div><small>03　/　面積試算</small><h2>留多少面積給空氣穿過？</h2><label>瞬時流量　<span id="fl"></span><input id="q" type="range" min="10" max="100" value="40" step="5"></label><label>有效透氣面積　<span id="ar"></span><input id="a" type="range" min="20" max="160" value="100" step="5"></label></div><div><p>平均面風速</p><output id="speed">0.067 m/s</output><p id="compare"></p><p class="note">以流量除以有效面積，假設無洩漏且流量均勻。這項試算無法預測吸氣阻力或防護效果，需另測濾材壓降。</p></div></section>
+<section><small>04　/　使用邊界</small><h2>掃廁所時，先分清楚異味與化學暴露</h2><p>日常清掃或換垃圾袋時，若環境已評估為一般非危害性異味，可把減少部分氣味當作設計目標。碳布對不同物質的吸附能力差異很大，不能宣稱去除氨或硫化氫。</p>
+<p class="warn">使用清潔劑時要保持通風並依產品標示操作。漂白水不可混用其他清潔劑。遇刺激、呼吸不適或未知氣體時，離開現場到新鮮空氣處，不要靠此口罩繼續工作。</p>
+<h2>原本的 TiO₂ 放哪裡？</h2><p>貼臉版取消 UV-A 照射，避免眼睛、皮膚漏光和吸入不完全氧化產物。若保留光催化研究，可另在封閉台架比較含碳層與 TiO₂ 的處理結果，檢查副產物。未驗證前不接人體吸氣端。</p>
+<p class="note"><a href="https://www.cdc.gov/niosh/ppe/respirators/ffr.html">NIOSH｜N95 只防護粒狀物，無法防護氣體或蒸氣</a>　<a href="https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html">CDC｜漂白水使用注意事項</a>　<a href="https://www.epa.gov/sites/default/files/2018-07/documents/residential_air_cleaners_-_a_technical_summary_3rd_edition.pdf">EPA｜光催化副產物</a></p></section>
+<script>
+const $=id=>document.getElementById(id)
+function toggleView(){let x=document.body.classList.toggle('hide');$('view').textContent=x?'顯示內層':'顯示外觀';$('view').setAttribute('aria-pressed',!x)}
+function phase(x){document.body.classList.toggle('out',x);$('in').setAttribute('aria-pressed',!x);$('out').setAttribute('aria-pressed',x);$('phase').textContent=x?'呼氣時，空氣原路排出':'吸氣時，空氣由外向內';$('why').textContent=x?'暖濕氣體從內襯穿過碳布與外層。沒有外排閥，水氣會回到吸附層，需留意吸濕後的阻力變化。':'兩頰和中央都能透氣。側邊的間隔網讓空氣在面料內短距離分散，再穿過含碳層。正面虛線只標示橫向分流。'}
+function freeze(){$('stop').textContent=document.body.classList.toggle('stop')?'繼續動畫':'暫停動畫'}
+function calc(){let q=+$('q').value,a=+$('a').value;$('fl').textContent=q+' L/min';$('ar').textContent=a+' cm²';$('speed').textContent=(q/(6*a)).toFixed(3)+' m/s';$('compare').textContent='同樣的吸氣量，若面積縮小一半，面風速會升到 '+(q/(3*a)).toFixed(3)+' m/s。'}
+$('q').oninput=$('a').oninput=calc;calc()
+</script></html>

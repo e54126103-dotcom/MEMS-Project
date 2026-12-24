@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="11/25 MEMS 期中進度：依老師的向上 Why、向下 How 重繪六個生活情境，並整理除臭與壓力偵測的現有技術與可行性。">
+<title>從生活發想到兩個候選題目｜11/25 MEMS 期中</title>
+<style>
+/* Viewport foundation from nghiahsgs/skills-slides (MIT). https://github.com/nghiahsgs/skills-slides */
+/* ==========================================================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   Include in EVERY presentation — this is the foundation that ensures
+   slides fill exactly one viewport height with no overflow or scrollbar.
+   ========================================================================== */
+
+/* --- Reset & Root --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    /* Prevent pull-to-refresh on mobile interfering with snap */
+    overscroll-behavior: none;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    /* Prevent FOUC on font load */
+    font-display: optional;
+}
+
+/* --- Core Slide Container --- */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;             /* dvh for mobile browser chrome awareness */
+    overflow: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;   /* Force stop on each slide (no accidental skip) */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* Prevent text selection during swipe */
+    user-select: none;
+}
+
+/* Allow text selection inside content areas */
+.slide-content, .slide-content * {
+    user-select: text;
+}
+
+/* --- Slide Content Wrapper --- */
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+    gap: var(--content-gap);
+    /* Prevent content from punching through slide bounds */
+    contain: layout style;
+}
+
+/* --- Design Token Scale --- */
+:root {
+    /* Typography: fluid scale from mobile to 4K */
+    --title-size:  clamp(1.5rem,  5vw,   4rem);
+    --h2-size:     clamp(1.25rem, 3.5vw, 2.5rem);
+    --h3-size:     clamp(1rem,    2.5vw, 1.75rem);
+    --body-size:   clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size:  clamp(0.65rem, 1vw,   0.875rem);
+    --label-size:  clamp(0.6rem,  0.9vw, 0.75rem);
+
+    /* Spacing: proportional to viewport */
+    --slide-padding:  clamp(1rem,   4vw,  4rem);
+    --content-gap:    clamp(0.5rem, 2vw,  2rem);
+    --element-gap:    clamp(0.25rem,1vw,  1rem);
+    --card-padding:   clamp(0.75rem,2vw,  2rem);
+
+    /* Radii */
+    --radius-sm:  clamp(4px,  0.5vw, 8px);
+    --radius-md:  clamp(8px,  1vw,   16px);
+    --radius-lg:  clamp(12px, 1.5vw, 24px);
+    --radius-xl:  clamp(16px, 2vw,   32px);
+
+    /* Borders */
+    --border-width: clamp(1px, 0.1vw, 2px);
+
+    /* Motion */
+    --transition-fast:   0.15s ease;
+    --transition-base:   0.3s ease;
+    --transition-slow:   0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- Typography Defaults (tokens applied) --- */
+h1, .title      { font-size: var(--title-size); line-height: 1.1; letter-spacing: -0.02em; }
+h2, .heading    { font-size: var(--h2-size);    line-height: 1.2; letter-spacing: -0.01em; }
+h3, .subheading { font-size: var(--h3-size);    line-height: 1.3; }
+p, li, .body    { font-size: var(--body-size);  line-height: 1.55; }
+small, .small   { font-size: var(--small-size); line-height: 1.4; }
+.label          { font-size: var(--label-size); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* --- Container Constraints --- */
+/* Prevent any card/box from overflowing its slide */
+.card,
+.container,
+.content-box,
+.panel {
+    max-width:  min(90vw, 1000px);
+    max-height: min(80vh, 700px);
+    overflow: hidden;
+}
+
+/* --- List Layouts --- */
+.feature-list,
+.bullet-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.4rem, 1vh, 1rem);
+    list-style: none;
+}
+
+.feature-list li,
+.bullet-list li {
+    font-size: var(--body-size);
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+}
+
+/* --- Grid System --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+    width: 100%;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* --- Image Handling --- */
+img,
+.image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+    display: block;
+}
+
+.image-fill img,
+.image-fill .image-container {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+
+/* Background image slides */
+.slide[data-bg-image] {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* --- Navigation UI --- */
+.nav-dots {
+    position: fixed;
+    right: clamp(0.75rem, 2vw, 1.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 100;
+}
+
+.nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.3;
+    cursor: pointer;
+    transition: var(--transition-base);
+    transition-property: opacity, transform;
+    border: none;
+    padding: 0;
+}
+
+.nav-dot.active,
+.nav-dot:hover {
+    opacity: 1;
+    transform: scale(1.3);
+}
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: currentColor;
+    transition: width var(--transition-base);
+    z-index: 101;
+    transform-origin: left;
+}
+
+.keyboard-hint {
+    position: fixed;
+    bottom: clamp(0.5rem, 1.5vh, 1rem);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--small-size);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 99;
+    white-space: nowrap;
+}
+
+/* --- Decorative / Pure-visual elements --- */
+.decorative {
+    pointer-events: none;
+    user-select: none;
+    aria-hidden: true;
+}
+
+/* --- Responsive Breakpoints --- */
+
+/* Short viewport (laptop with taskbar, projectors) */
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3vw,  2rem);
+        --content-gap:   clamp(0.4rem,  1.5vw, 1rem);
+        --title-size:    clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size:       clamp(1rem,    3vw,   1.75rem);
+    }
+}
+
+/* Very short (800×600 projectors, embedded iframes) */
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem,  2.5vw, 1.5rem);
+        --content-gap:   clamp(0.3rem,  1vw,   0.75rem);
+        --title-size:    clamp(1.1rem,  4vw,   2rem);
+        --body-size:     clamp(0.7rem,  1.2vw, 0.95rem);
+    }
+    /* Hide chrome UI to recover vertical space */
+    .nav-dots,
+    .keyboard-hint,
+    .decorative {
+        display: none;
+    }
+}
+
+/* Extremely short (landscape mobile) */
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2vw,   1rem);
+        --title-size:    clamp(1rem,   3.5vw, 1.5rem);
+        --h2-size:       clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size:     clamp(0.65rem,1vw,   0.85rem);
+    }
+}
+
+/* Narrow mobile */
+@media (max-width: 600px) {
+    :root {
+        --title-size: clamp(1.25rem, 7vw, 2.5rem);
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .two-col,
+    .three-col {
+        flex-direction: column;
+    }
+}
+
+/* High-DPI / Retina — ensure hairlines stay crisp */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .border-hairline { border-width: 0.5px; }
+}
+
+/* Reduced motion — MANDATORY accessibility support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration:        0.01ms !important;
+        animation-iteration-count: 1      !important;
+        transition-duration:       0.2s   !important;
+        scroll-behavior:           auto   !important;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+    /* Keep opacity transitions so entrance animations still work, just instantly */
+    .slide-enter { opacity: 1 !important; transform: none !important; }
+}
+
+/* Dark mode color-scheme hint */
+@media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; }
+}
+
+/* Print / PDF export */
+@media print {
+    html { scroll-snap-type: none; }
+    .slide {
+        height: 100vh;
+        page-break-after: always;
+        break-after: page;
+    }
+    .nav-dots,
+    .progress-bar,
+    .keyboard-hint {
+        display: none !important;
+    }
+}
+
+:root {
+  color-scheme: light;
+  --bg: #edf2f8;
+  --surface: #f9fbfe;
+  --text: #152744;
+  --text-muted: #415572;
+  --accent: #184ab6;
+  --accent-deep: #0d347f;
+  --accent-soft: #deebff;
+  --success: #12664e;
+  --green-soft: #dcefe8;
+  --warning: #813e16;
+  --warm: #f6e5d0;
+  --line: #a8b9d1;
+  --line-soft: #c9d5e5;
+  --navy: #0e2346;
+  --night-muted: #c1d3ee;
+  --night-line: #4a6288;
+  --ice: #a9ceff;
+  --white: #fff;
+  --shadow-color: #0e234623;
+  --grid-light: #3c608b0e;
+  --grid-night: #82b0f027;
+  --shadow-sm: 0 .2rem .7rem var(--shadow-color);
+  --shadow-md: 0 .7rem 1.8rem var(--shadow-color);
+  --shadow-lg: 0 1rem 3.2rem var(--shadow-color);
+  --font-display: "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  --font-body: "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  --font-mono: "SF Mono","Consolas",monospace;
+  --title-size: clamp(2.55rem,min(5.9vw,10vh),6.1rem);
+  --h2-size: clamp(1.7rem,min(4.5vw,8vh),4.2rem);
+  --h3-size: clamp(1.03rem,min(2.25vw,4vh),1.88rem);
+  --body-size: clamp(.92rem,min(1.82vw,3.25vh),1.48rem);
+  --small-size: clamp(.75rem,min(1.32vw,2.35vh),1.08rem);
+  --label-size: clamp(.7rem,min(1.18vw,2.1vh),.95rem);
+  --slide-padding: clamp(2.1rem,5.7vw,7.4rem);
+  --content-gap: clamp(.65rem,2.8vh,2rem);
+}
+html { scroll-snap-type:y mandatory; scroll-behavior:auto; }
+body { font-family:var(--font-body); color:var(--text); background:var(--bg); font-size:var(--body-size); }
+h1,h2,h3 { font-family:var(--font-display); overflow-wrap:normal; line-height:1.16; font-weight:810; letter-spacing:-.045em; text-wrap:balance; }
+p { line-height:1.55; }
+button { font:inherit; color:inherit; }
+a { color:var(--accent-deep); text-underline-offset:.2em; }
+button:focus-visible,a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.slide {
+  width:100%; min-height:100vh; min-height:100svh; height:auto; overflow:clip;
+  scroll-snap-align:start; scroll-snap-stop:always;
+  background:var(--bg);
+  --theme-grid:var(--grid-light);
+}
+.slide::before {
+  content:""; position:absolute; pointer-events:none; inset:0;
+  background:linear-gradient(var(--theme-grid) 1px, transparent 1px),linear-gradient(90deg,var(--theme-grid) 1px,transparent 1px);
+  background-size:clamp(1.45rem,3.1vw,3.25rem) clamp(1.45rem,3.1vw,3.25rem);
+  mask-image:linear-gradient(130deg,transparent 1%,transparent 35%,var(--navy) 93%);
+}
+.slide-content {
+  width:min(100%,100rem); min-height:100vh; min-height:100svh;
+  max-height:none; align-self:center; position:relative; z-index:1; overflow:visible; contain:none;
+  padding:clamp(2.3rem,6.5vh,6.2rem) var(--slide-padding) clamp(4.6rem,9.5vh,7rem);
+  gap:var(--content-gap);
+}
+.slide.dark { background:var(--navy); color:var(--white); --theme-grid:var(--grid-night); }
+.dark a {color:var(--ice);}
+.slide-heading { display:grid; gap:clamp(.18rem,.7vh,.6rem); }
+.slide-heading .lede { color:var(--text-muted); max-width:61ch; }
+.dark .lede { color:var(--night-muted); }
+.eyebrow { color:var(--accent-deep); font-size:var(--label-size); font-weight:750; letter-spacing:.065em; }
+.dark .eyebrow { color:var(--ice); }
+h1 {font-size:var(--title-size);}
+h2 {font-size:var(--h2-size);}
+h3 {font-size:var(--h3-size);}
+cite {font-style:normal;}
+.lede {font-size:var(--body-size);}
+.split {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1rem,4vw,4rem); align-items:center;}
+.split.cover-grid {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(.8rem,3vw,3rem);}
+.split.split-wide {grid-template-columns:minmax(0,1.38fr) minmax(0,1fr); gap:clamp(1rem,3vw,3rem);}
+.cover-copy {display:grid; gap:clamp(.8rem,2.8vh,2rem);}
+.cover-copy h1 {text-wrap:initial;}
+.cover-copy .lede {max-width:32ch;}
+.cover-copy .status {color:var(--night-muted);font-size:var(--small-size);}
+.figure {position:relative; margin:0; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow-sm);}
+.figure svg {width:100%;height:auto;display:block;}
+.cover-figure {border:1px solid var(--night-line); background:var(--navy); box-shadow:var(--shadow-md);}
+.cover-figure .flow { stroke-dasharray:11 12; }
+.slide.is-active .cover-figure .flow { animation:flow 1.5s linear infinite; }
+@keyframes flow { to { stroke-dashoffset:-23; } }
+.cap {font-size:var(--small-size);padding:clamp(.38rem,1.1vh,.72rem) clamp(.65rem,1.4vw,1.4rem);color:var(--text-muted);border-top:1px solid var(--line-soft);}
+.dark .cap {color:var(--night-muted);border-color:var(--night-line);}
+.body-block {display:grid;gap:clamp(.42rem,1.1vh,.95rem);}
+.body-block p {color:var(--text-muted);}
+.dark .body-block p {color:var(--night-muted);}
+.who {font-size:var(--small-size);font-weight:700;color:var(--accent-deep);}
+.datum {font-family:var(--font-mono);font-size:clamp(1.2rem,3.7vw,3.25rem);font-weight:750;letter-spacing:-.065em;white-space:nowrap;}
+.signal {background:var(--accent-soft); border-inline-start:.24rem solid var(--accent); padding:clamp(.5rem,1.3vh,.95rem) clamp(.7rem,1.7vw,1.45rem); color:var(--accent-deep); font-weight:750; font-size:var(--body-size);}
+.dark .signal {background:transparent; border-color:var(--ice); color:var(--ice);}
+.signal p {line-height:1.45;}
+.refs { color:var(--text-muted); font-size:var(--label-size); display:flex; flex-wrap:wrap; gap:.35rem 1.2rem; }
+.dark .refs { color:var(--night-muted); }
+.bands {border-top:1px solid var(--line); display:grid;}
+.band-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.72fr);gap:clamp(.75rem,2.2vw,2.4rem);padding:clamp(.68rem,2.25vh,1.55rem) 0;border-bottom:1px solid var(--line);align-items:center;}
+.band-row h3 {text-wrap:initial;}
+.band-row p {color:var(--text-muted);}
+.band-row .hint {display:block;color:var(--accent-deep);font-size:var(--small-size);font-weight:710;}
+.dark .band-row {border-color:var(--night-line);}
+.dark .bands {border-color:var(--night-line);}
+.dark .band-row p {color:var(--night-muted);}
+.case-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3.5vw,3.8rem);}
+.case-grid article {padding-top:clamp(.58rem,2vh,1.45rem);border-top:3px solid var(--accent);display:grid;gap:clamp(.38rem,1vh,.9rem);}
+.case-grid article:last-child {border-color:var(--success);}
+.case-grid article p {color:var(--text-muted);}
+.case-grid .key {font-weight:750;color:var(--text);}
+.product-table {width:100%;border-collapse:collapse;text-align:left;font-size:var(--body-size);}
+.product-table th,.product-table td {padding:clamp(.45rem,1.55vh,1.15rem) clamp(.35rem,1.2vw,1.3rem);vertical-align:top;border-bottom:1px solid var(--line);}
+.product-table thead th {background:var(--navy);color:var(--white);font-size:var(--small-size);}
+.product-table tbody tr:nth-child(odd) {background:var(--surface);}
+.product-table tbody th {width:30%;color:var(--accent-deep);}
+.product-table tbody td:nth-child(2) {width:40%;}
+.product-table td {line-height:1.45;}
+.product-model {display:block;font-weight:750;font-size:var(--small-size);color:var(--text-muted);}
+.price-card {margin:0;padding:clamp(.9rem,3vw,2.4rem);background:var(--navy);color:var(--white);box-shadow:var(--shadow-lg);display:grid;gap:clamp(.52rem,1.6vh,1rem);}
+.price-card figcaption {font-size:var(--small-size);color:var(--night-muted);}
+.price-row {display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;border-bottom:1px solid var(--night-line);padding-bottom:clamp(.44rem,1.1vh,.86rem);}
+.price-row small {font-size:var(--small-size);color:var(--night-muted);}
+.fig-text {font-family:var(--font-display);fill:var(--text);font-weight:730;}
+.fig-small {font-family:var(--font-body);fill:var(--text-muted);font-weight:650;}
+.fig-accent {fill:var(--accent-deep);}
+.fig-invert {fill:var(--night-muted);}
+.fig-line {stroke:var(--line);fill:none;}
+.dense {font-size:var(--small-size);}
+.description-list {display:grid;gap:clamp(.4rem,1.3vh,.86rem);margin:0;}
+.description-list > div {padding-bottom:clamp(.37rem,1.2vh,.8rem);border-bottom:1px solid var(--line);}
+.description-list dt {font-weight:770;color:var(--accent-deep);}
+.description-list dd {font-size:var(--small-size);color:var(--text-muted);}
+.big-formula {display:block;font-family:var(--font-mono);font-size:clamp(1.35rem,3.6vw,3rem);font-weight:750;color:var(--accent-deep);white-space:nowrap;}
+.note-stack {display:grid;gap:clamp(.55rem,1.5vh,1.2rem);}
+.process {list-style:none;counter-reset:stage;display:grid;border-top:1px solid var(--line);}
+.process li {counter-increment:stage;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.65fr);gap:clamp(.52rem,2vw,2rem);align-items:center;border-bottom:1px solid var(--line);padding:clamp(.57rem,1.9vh,1.27rem) 0;}
+.process li::before {content:counter(stage,decimal-leading-zero);font-family:var(--font-mono);font-size:var(--small-size);font-weight:750;color:var(--accent-deep);}
+.process p {color:var(--text-muted);}
+.handout {display:grid;gap:clamp(.6rem,1.1vh,.9rem);}
+.sources {list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.28rem,1vh,.75rem) clamp(1rem,3vw,3rem);}
+.sources li {padding:clamp(.3rem,.8vh,.6rem) 0;border-bottom:1px solid var(--line);font-size:var(--small-size);line-height:1.45;}
+.sources span {display:block;color:var(--text-muted);}
+.nav-shell {position:fixed;bottom:clamp(.65rem,2vh,1.35rem);right:clamp(.65rem,2vw,2.3rem);z-index:100;display:flex;align-items:center;gap:.27rem;padding:.3rem;border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:var(--shadow-md);border-radius:.48rem;}
+.nav-shell button,.dialog-head button {min-width:2.3rem;min-height:2.23rem;padding:.23rem .48rem;border:1px solid transparent;background:none;border-radius:.27rem;font-size:var(--label-size);font-weight:720;cursor:pointer;}
+.nav-shell button:hover,.dialog-head button:hover {border-color:var(--line);background:var(--accent-soft);}
+.nav-shell button:disabled {opacity:.36;cursor:default;}
+.counter {min-width:4.15rem;text-align:center;font-family:var(--font-mono);color:var(--text-muted);font-size:var(--label-size);}
+.progress-bar {background:var(--accent);width:0;z-index:110;}
+.skip {position:fixed;left:.5rem;top:.5rem;transform:translateY(-200%);background:var(--surface);padding:.5rem;z-index:150;}
+.skip:focus {transform:none;}
+.visually-hidden {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;}
+dialog {width:min(91vw,40rem);max-height:78svh;overflow:auto;margin:auto;padding:clamp(.9rem,3vw,2rem);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:.65rem;box-shadow:var(--shadow-lg);font-size:var(--small-size);overscroll-behavior:contain;}
+dialog::backdrop {background:var(--shadow-color);}
+.dialog-head {display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.8rem;}
+.dialog-head h2 {font-size:var(--h3-size);}
+#notesCopy {display:grid;gap:.55rem;}
+#overviewList {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;}
+#overviewList button {text-align:left;font-size:var(--small-size);min-height:2.65rem;padding:.3rem .55rem;background:var(--surface);border:1px solid var(--line-soft);border-radius:.28rem;cursor:pointer;}
+#overviewList button[aria-current="true"] {background:var(--accent-soft);color:var(--accent-deep);border-color:var(--accent);}
+.js .is-active .slide-heading,.js .is-active .cover-copy {animation:arrival .33s ease-out both;}
+@keyframes arrival {from {opacity:.74;transform:translateY(.42rem);}to {opacity:1;transform:translateY(0);}}
+@media (max-width:730px) and (orientation:portrait) {
+  :root {--slide-padding:clamp(1rem,5vw,2.2rem);--content-gap:clamp(.55rem,2.15vh,1.08rem);--body-size:clamp(.87rem,3.85vw,1.09rem);--h2-size:clamp(1.65rem,6.9vw,2.7rem);--title-size:clamp(2.1rem,10.3vw,3.9rem);--h3-size:clamp(1rem,4.75vw,1.4rem);}
+  .slide-content {padding-top:clamp(1.5rem,5.4vh,3rem);padding-bottom:clamp(4.15rem,8.8vh,5.2rem);}
+  .split,.split.cover-grid,.split.split-wide {grid-template-columns:minmax(0,1fr);gap:.75rem;}
+  .cover-figure {max-width:25rem;}
+  .case-grid {gap:.85rem;}
+  .band-row {gap:.55rem;padding-block:.73rem;grid-template-columns:minmax(0,.95fr) minmax(0,1.4fr);}
+  .product-table {font-size:var(--small-size);}
+  .product-table th,.product-table td {padding:.45rem .37rem;}
+  .process li {grid-template-columns:auto 1fr;gap:.3rem .55rem;padding:.53rem 0;}
+  .process li p {grid-column:2;}
+  .price-card {padding:.7rem .85rem;}
+  .price-row {padding-bottom:.31rem;}
+  .sources {grid-template-columns:minmax(0,1fr);gap:.2rem;}
+  .figure:not(.cover-figure) {max-width:36rem;}
+  .nav-shell button[data-action="fullscreen"] {display:none;}
+}
+@media (max-height:650px) and (orientation:landscape) {
+  :root {--slide-padding:clamp(1.15rem,5.1vw,4rem);}
+  .slide-content {padding-top:clamp(1.15rem,5.6vh,2.6rem);padding-bottom:clamp(3.2rem,8.85vh,4.3rem);}
+}
+@media (max-width:350px) {
+  .case-grid {grid-template-columns:minmax(0,1fr);}
+  #overviewList {grid-template-columns:minmax(0,1fr);}
+}
+@media (prefers-reduced-motion:reduce) {
+  .slide.is-active .cover-figure .flow,.js .is-active .slide-heading,.js .is-active .cover-copy {animation:none!important;}
+}
+@page { size:13.333in 7.5in; margin:0; }
+@media print {
+  :root {--slide-padding:.75in;}
+  html,body {height:auto;overflow:visible;scroll-snap-type:none;}
+  .slide {display:flex!important;width:13.333in;height:7.5in;min-height:0;overflow:hidden;break-after:page;page-break-after:always;}
+  .slide:last-child {break-after:auto;page-break-after:auto;}
+  .slide-content {min-height:0;height:100%;padding-top:.45in;padding-bottom:.5in;}
+  .nav-shell,.progress-bar,dialog,.skip {display:none!important;}
+  .slide,.slide::before {print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+}
+@media (min-width:731px), (orientation:landscape) {
+  .figure svg {max-height:min(46vh,28rem);}
+  .cover-figure svg {max-height:min(51vh,34rem);}
+}
+
+.photo-layout {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);}
+.source-photo {background:var(--surface);padding:clamp(.2rem,.65vw,.6rem);}
+.source-photo img {display:block;width:100%;max-height: min(56svh,34rem);object-fit:contain;}
+.source-photo figcaption {border:0;}
+.origin-map {display:grid;grid-template-columns:minmax(0,1.15fr) clamp(1.2rem,4vw,4rem) minmax(0,1.05fr) clamp(1.2rem,4vw,4rem) minmax(0,1.05fr);gap:.4rem;align-items:center;}
+.origin-map h3 {font-size:clamp(1rem,min(2.4vw,4vh),1.7rem);}
+.map-col {display:grid;gap:clamp(.45rem,1.8vh,1rem);}
+.map-col > div {border-top:2px solid var(--accent);padding-top:.48rem;}
+.map-col p {font-size:var(--small-size);color:var(--text-muted);}
+.map-gap {font-size:clamp(1.1rem,3.1vw,2.8rem);color:var(--accent);text-align:center;}
+.criterion-table th:first-child {width:28%;}
+.criterion-table th,.criterion-table td {padding:clamp(.43rem,1.32vh,.93rem) clamp(.35rem,1.25vw,1.15rem);}
+.criterion-table td:nth-child(2) {width:39%;}
+.inline-code {font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+.formula {font-family:var(--font-mono);font-weight:780;letter-spacing:-.055em;color:var(--accent-deep);font-size:clamp(1.02rem,min(3.4vw,6vh),2.9rem);}
+.note-flag {font-weight:720;color:var(--warning);}
+.bands.tight .band-row {padding:clamp(.53rem,1.7vh,1.2rem) 0;}
+.system-svg text {paint-order:stroke;stroke:var(--surface);stroke-width:1.2;stroke-linejoin:round;}
+.system-svg .no-halo {stroke:none;}
+.status-text {font-size:var(--small-size);color:var(--text-muted);}
+.dark .status-text {color:var(--night-muted);}
+.arch-steps {border-top:1px solid var(--line);}
+.arch-steps .band-row {grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);}
+.pic-label {fill:var(--accent-deep);font-family:var(--font-display);font-weight:750;}
+@media (max-width:730px) and (orientation:portrait) {
+  .photo-layout {grid-template-columns:minmax(0,1fr);}
+  .source-photo img {max-height:42svh;}
+  .origin-map {grid-template-columns:minmax(0,1fr);gap:.45rem;}
+  .map-col {grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;}
+  .map-col:last-child {grid-template-columns:minmax(0,1fr);}
+  .map-gap {line-height:1; transform:rotate(90deg);}
+  .arch-steps .band-row {grid-template-columns:minmax(0,.86fr) minmax(0,1.55fr);}
+}
+@media print {
+  .source-photo img {max-height:4.3in;}
+}
+
+:root {
+  --art-outline:#456183;
+  --art-deep:#203b5a;
+  --art-front:#315275;
+  --art-fog:#adcae8;
+  --art-wall:#b8c7da;
+  --art-void:#172e49;
+  --art-teal:#0c6b65;
+  --art-teal-light:#c2eee3;
+  --art-cool:#e3f2ff;
+  --art-warm:#f4e6cc;
+  --art-heat:#ad541d;
+  --art-amber:#ffbd58;
+  --art-white:#f9fcff;
+  --art-grid:#75b2aa;
+  --art-cut:#984317;
+}
+.view-layout {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(.85rem,2.8vw,2.8rem);}
+.view-model {min-width:0;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);}
+.model-tabs {display:flex;align-items:center;border-bottom:1px solid var(--line-soft);gap:.33rem;padding:clamp(.32rem,.8vh,.62rem);}
+.model-tabs button {min-height:2.35rem;border:1px solid transparent;border-radius:.23rem;background:transparent;color:var(--text-muted);cursor:pointer;font:inherit;font-size:var(--label-size);font-weight:750;padding:.3rem .64rem;white-space:nowrap;}
+.model-tabs button:hover {border-color:var(--line);}
+.model-tabs button[aria-selected="true"] {background:var(--accent-soft);border-color:var(--line);color:var(--accent-deep);}
+.view-panel {margin:0;}
+.view-panel[hidden] {display:none;}
+.view-panel svg,.technical-art {display:block;width:100%;height:auto;max-height:min(47vh,28rem);}
+.view-panel .cap {margin:0;min-height:3.1em;font-size:var(--small-size);}
+.quick-list {display:grid;gap:clamp(.42rem,1vh,.85rem);margin:0;}
+.quick-list > div {padding:clamp(.26rem,.95vh,.56rem) 0;border-bottom:1px solid var(--line);}
+.quick-list dt {font-weight:760;color:var(--accent-deep);}
+.quick-list dd {color:var(--text-muted);font-size:var(--small-size);}
+.status-led {width:.65em;height:.65em;display:inline-block;background:var(--art-amber);border:1px solid var(--art-heat);border-radius:50%;margin-inline-end:.4em;vertical-align:.025em;}
+.story-quote {font-size:var(--h3-size);font-weight:750;color:var(--accent-deep);line-height:1.45;}
+.hero-drawing {max-height:min(56vh,34rem);}
+.big-plain {font-size:clamp(1.18rem,min(2.9vw,5vh),2.55rem);font-family:var(--font-display);font-weight:750;color:var(--accent-deep);line-height:1.35;}
+.fig-label,.fig-note,.fig-cut,.label-invert {font-family:var(--font-display);font-weight:750;}
+.fig-label,.label-invert {font-size:24px;fill:var(--text);}
+.fig-note {font-size:20px;fill:var(--text-muted);}
+.fig-cut {font-size:25px;fill:var(--art-cut);}
+.label-invert {fill:var(--art-white);}
+.outline,.case-top,.top-inner,.base-fill,.deep-front,.deep-side,.socket-side,.wall,.board-top,.glass-edge,.glass-top,.teal-face,.membrane-top,.cab-front,.cab-side,.cab-top,.chip-body,.amber-face,.void,.port-high,.port-low,.duct-floor,.warm-chamber,.cool-chamber {stroke:var(--art-outline);stroke-width:2;stroke-linejoin:round;}
+.outline {stroke:var(--art-teal);}
+.air-fill,.lamp-cyan {fill:var(--art-teal);}
+.case-top,.base-fill,.cab-top {fill:var(--art-fog);}
+.top-inner,.glass-top {fill:var(--art-cool);}
+.deep-front,.cab-front,.socket-side {fill:var(--art-front);}
+.deep-side,.cab-side,.chip-body,.board-top {fill:var(--art-deep);}
+.wall,.glass-edge {fill:var(--art-wall);}
+.void {fill:var(--art-void);}
+.void-light {fill:var(--surface);}
+.warm-chamber,.amber-face {fill:var(--art-warm);}
+.cool-chamber,.duct-floor {fill:var(--art-cool);}
+.shadow-plane {fill:var(--line-soft);}
+.teal-face,.membrane-top,.mesh-bg {fill:var(--art-teal-light);}
+.port-high {fill:var(--art-teal-light);}
+.port-low {fill:var(--art-cool);}
+.lamp-amber {fill:var(--art-amber);stroke:var(--art-heat);stroke-width:1.3;}
+.teal-stroke,.leader,.leader-light,.spring,.contact,.support,.flow-line,.heat-wave,.heat-stroke,.rail,.cut-line,.dash-light,.ridges,.house-line,.shell-frame,.under-port,.air-path,.mesh-line,.membrane {fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.teal-stroke,.membrane,.flow-line,.air-path {stroke:var(--art-teal);stroke-width:4;}
+.leader,.leader-light {stroke:var(--art-outline);stroke-width:2;}
+.leader-light {stroke:var(--night-muted);}
+.spring,.house-line {stroke:var(--art-deep);stroke-width:4;}
+.support {stroke:var(--art-deep);stroke-width:12;}
+.contact,.heat-stroke {stroke:var(--art-heat);stroke-width:5;}
+.heat-wave {stroke:var(--art-heat);stroke-width:4;}
+.rail,.shell-frame,.ridges {stroke:var(--art-outline);stroke-width:4;}
+.ridges {stroke:var(--art-fog);}
+.cut-line {stroke:var(--art-cut);stroke-width:2;stroke-dasharray:9 7;}
+.dash-light,.under-port {stroke:var(--art-outline);stroke-width:3;stroke-dasharray:8 7;}
+.mesh-line {stroke:var(--art-grid);stroke-width:1.4;}
+.membrane {stroke-width:8;}
+@media (max-width:730px) and (orientation:portrait) {
+  .view-layout {grid-template-columns:minmax(0,1fr);}
+  .model-tabs button {min-height:2.55rem;padding-inline:.43rem;}
+  .view-panel svg {max-height:44svh;}
+  .view-panel .cap {min-height:0;}
+}
+@media (max-height:670px) and (orientation:landscape) {
+  .view-panel svg {max-height:39vh;}
+}
+@media print {
+  .model-tabs,.view-model .view-panel {display:none!important;}
+  .view-model .view-panel[data-view="section"] {display:block!important;}
+  .technical-art {max-height:4.2in;}
+}
+.view-panel:not([hidden]) .technical-art {animation:view-reveal .24s ease-out both;}
+@keyframes view-reveal {from {opacity:.72;transform:translateY(.22rem);} to {opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce) {
+  .view-panel:not([hidden]) .technical-art {animation:none;}
+}
+
+.route-summary {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.5rem,1.8vw,1.4rem);border-block:1px solid var(--night-line);padding-block:clamp(.6rem,1.8vh,1.1rem);}
+.route-summary div {min-width:0;}
+.route-summary strong {display:block;color:var(--ice);font-size:var(--small-size);}
+.route-summary span {font-size:var(--label-size);color:var(--night-muted);}
+.route-cover {max-width:64rem;display:grid;gap:clamp(.6rem,2.6vh,1.9rem);}
+.route-cover h1 {text-wrap:initial;}
+.route-cover .lede {max-width:51ch;}
+.route-cover .status {font-size:var(--small-size);color:var(--night-muted);}
+.ideation-split {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,3vw,3rem);display:grid;}
+.idea-row {display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(.45rem,1.15vw,1.15rem);align-items:center;padding-block:clamp(.38rem,1.35vh,.95rem);border-bottom:1px solid var(--line);}
+.idea-row:first-child {border-top:1px solid var(--line);}
+.idea-row h3 {font-size:clamp(.98rem,min(2vw,3.4vh),1.55rem);}
+.idea-row p {font-size:var(--small-size);color:var(--text-muted);}
+.matrix-wrap {max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;}
+.matrix {border-collapse:collapse;width:100%;min-width:32rem;font-size:var(--small-size);font-variant-numeric:tabular-nums;}
+.matrix th,.matrix td {border-bottom:1px solid var(--line);text-align:center;padding:clamp(.3rem,1.1vh,.75rem) clamp(.25rem,.95vw,.75rem);}
+.matrix th[scope="row"],.matrix th:first-child {text-align:left;}
+.matrix thead th {color:var(--white);background:var(--navy);}
+.matrix td {color:var(--accent-deep);font-weight:760;}
+.matrix tbody tr:nth-child(odd) {background:var(--surface);}
+.matrix tr.followed {background:var(--accent-soft)!important;}
+.matrix-callout {color:var(--text-muted);font-size:var(--small-size);}
+.branch-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,3vw,3.1rem);}
+.branch-grid article {display:grid;align-content:start;gap:clamp(.4rem,1.4vh,1.1rem);padding-top:.72rem;border-top:3px solid var(--accent);}
+.branch-grid article:nth-child(2) {border-color:var(--success);}
+.branch-grid article:nth-child(3) {border-color:var(--warning);}
+.branch-grid p {color:var(--text-muted);}
+.branch-grid .who {color:var(--accent-deep);}
+.candidate-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(.8rem,3vw,2.8rem);}
+.candidate-hero .cover-figure {background:var(--navy);}
+.candidate-hero .cover-figure .cap {color:var(--night-muted);border-color:var(--night-line);}
+.source-links {font-size:var(--small-size);}
+.decision-line {font-size:var(--h3-size);}
+@media (max-width:730px) and (orientation:portrait) {
+  .route-summary {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ideation-split,.candidate-hero {grid-template-columns:minmax(0,1fr);}
+  .branch-grid {grid-template-columns:minmax(0,1fr);gap:.64rem;}
+  .branch-grid article {gap:.26rem;padding-top:.34rem;}
+  .matrix {min-width:31rem;}
+  .matrix th[scope="row"],.matrix thead th:first-child {position:sticky;left:0;z-index:1;background:var(--surface);}
+  .matrix thead th:first-child {background:var(--navy);}
+  .matrix .followed th[scope="row"] {background:var(--accent-soft);}
+}
+@media print {
+  .matrix {min-width:0;}
+  .matrix-wrap {overflow:visible;}
+}
+
+.track-overview {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.75rem,3.2vw,3rem);}
+.track-overview article {border-top:3px solid var(--accent);display:grid;align-content:start;gap:clamp(.35rem,1.15vh,.75rem);padding-top:.59rem;}
+.track-overview article:nth-child(2) {border-color:var(--success);}
+.track-overview article p {color:var(--text-muted);}
+.dark .track-overview article p {color:var(--night-muted);}
+.dark .track-overview article .who {color:var(--ice);}
+.dark .track-overview article {border-color:var(--night-line);}
+.route-note {max-width:55ch;color:var(--night-muted);font-size:var(--body-size);}
+.track-tag {font-size:var(--small-size);font-weight:750;color:var(--accent-deep);}
+.tiny-source {font-size:var(--label-size);color:var(--text-muted);}
+.tech-caption {margin:0;}
+.track-diagram .phrase {font-family:var(--font-display);font-size:20px;font-weight:750;fill:var(--text);}
+.track-diagram .phrase-small {font-family:var(--font-display);font-size:17px;font-weight:700;fill:var(--text-muted);}
+.track-diagram .flow-air {stroke:var(--art-teal);stroke-width:3.5;fill:none;stroke-linecap:round;}
+.track-diagram .surface-frame {fill:var(--art-cool);stroke:var(--art-outline);stroke-width:2;}
+.track-diagram .sampled {stroke:var(--art-cut);stroke-width:2;stroke-dasharray:6 5;fill:none;}
+.track-diagram .active-line {stroke:var(--art-teal);stroke-width:6;fill:none;stroke-linecap:round;}
+.feed-flow {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,2.5vw,2.25rem);}
+.feed-flow > div {border-top:2px solid var(--accent);padding-top:.52rem;}
+.feed-flow p {color:var(--text-muted);font-size:var(--small-size);}
+@media (max-width:730px) and (orientation:portrait) {
+  .track-overview {gap:.8rem;}
+  .feed-flow {grid-template-columns:minmax(0,1fr);gap:.47rem;}
+  .feed-flow > div {padding-top:.31rem;}
+}
+
+:root {
+  --why-background:#fff0dc;
+  --why-text:#713614;
+  --why-outline:#ae6035;
+  --how-background:#e3f3ea;
+  --how-text:#15553e;
+  --how-outline:#51866f;
+}
+.method-shell {display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.37fr);gap:clamp(.8rem,3.5vw,3.5rem);align-items:center;}
+.method-axis,.map-branch {display:grid;min-width:0;grid-template-rows:auto auto auto auto 1fr;align-items:stretch;}
+.method-axis {max-width:28rem;width:100%;justify-self:center;}
+.map-why,.map-how,.map-seed {padding:clamp(.42rem,1.4vh,.98rem) clamp(.5rem,1.35vw,1.05rem);border:1px solid var(--line);border-radius:.34rem;}
+.map-why {background:var(--why-background);color:var(--why-text);border-color:var(--why-outline);}
+.map-how {background:var(--how-background);color:var(--how-text);border-color:var(--how-outline);}
+.map-seed {background:var(--navy);color:var(--white);text-align:center;border-color:var(--navy);}
+.map-seed h3 {font-size:clamp(1.09rem,min(2vw,4vh),1.55rem);letter-spacing:-.025em;}
+.map-label {font-family:var(--font-mono);font-size:var(--label-size);font-weight:760;letter-spacing:.035em;display:block;margin-bottom:.13rem;}
+.map-body {font-size:var(--small-size);line-height:1.42;}
+.map-arrow {display:grid;place-items:center;line-height:1;min-height:clamp(.94rem,3vh,1.85rem);font-size:clamp(1.05rem,2.45vh,1.65rem);font-weight:800;color:var(--accent-deep);}
+.map-why-arrow {color:var(--why-text);}
+.map-how-arrow {color:var(--how-text);}
+.brainmap {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,2.15vw,2rem);align-items:start;}
+.map-branch {grid-template-rows:minmax(clamp(4.6rem,12vh,7.4rem),auto) auto auto auto 1fr;}
+.map-how ul {display:grid;gap:.32rem;list-style:none;margin:0;padding:0;}
+.map-how li {font-size:var(--small-size);line-height:1.38;}
+.map-how li+li {border-top:1px solid var(--how-outline);padding-top:.31rem;}
+.method-rules {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.44rem clamp(.4rem,1.7vw,1.24rem);list-style:none;}
+.method-rules li {font-size:var(--small-size);line-height:1.37;padding:.4rem 0;border-top:1px solid var(--line);color:var(--text-muted);}
+.method-rules strong {display:block;color:var(--accent-deep);}
+@media (max-width:730px) and (orientation:portrait) {
+  .method-shell,.brainmap {grid-template-columns:minmax(0,1fr);}
+  .map-branch {grid-template-rows:auto auto auto auto auto;}
+  .brainmap {gap:1.3rem;}
+  .method-rules li {padding:.25rem 0;}
+  .map-arrow {min-height:.87rem;}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#slide-1">跳至簡報</a>
+<div class="progress-bar" id="progressBar" role="progressbar" aria-label="簡報進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+<main id="deck" aria-label="11/25 MEMS 專題期中進度">
+
+<section class="slide dark" id="slide-1" data-slide-index="0" aria-labelledby="title-1">
+  <div class="slide-content">
+<div class="route-cover cover-copy">
+  <p class="eyebrow">成大 E531800　2026.11.25 專題期中進度</p>
+  <h1 id="title-1">從生活發想到<br>兩個候選題目</h1>
+  <p class="route-note">順著組內的 Why／How 講選題，再報告除臭和壓力偵測的現有技術與可行性分析。</p>
+<div class="track-overview"><article><p class="who">設計構想 A</p><h3>除臭元件</h3><p>異味分子如何被移除？能用什麼量測判斷有效？</p></article><article><p class="who">設計構想 B</p><h3>壓力偵測元件</h3><p>外力或壓差怎麼變成訊號？訊號能回答什麼問題？</p></article></div></div></div>
+  <template class="notes"><p><strong>0:16　累計 0:16</strong></p><p>我們這次先報告發想過程和兩個候選研究方向。A 和 B 各自分析，呈現目前進度。兩題都還在分析原理、使用邏輯與下一步。</p></template>
+</section>
+<section class="slide" id="slide-2" data-slide-index="1" aria-labelledby="title-2">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-2">簡報大綱：我們最近做到哪一步？</h2></header><div class="bands "><div class="band-row"><h3>發想</h3><p>從手繪的日常不便出發。每個情境向上追問 Why，向下列出 How。</p></div><div class="band-row"><h3>收束與判斷</h3><p>用共編矩陣找共同技術，再整理 A／B／C，最後比較各支線要補哪些驗證條件。</p></div><div class="band-row"><h3>目前進度</h3><p>保留除臭與壓力偵測兩題。兩邊各自整理現有技術、使用邏輯與可行性。</p></div></div><div class="signal"><p>期中重點是把選題和可行性講清楚。元件選型、尺寸與實作留到後續。</p></div><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit?usp=sharing">組內共編簡報 404_ideas</a></p></div>
+  <template class="notes"><p><strong>0:16　累計 0:32</strong></p><p>這份就是組內近況的大綱。先發想，再整理重複技術，之後才評估可行性。現在有兩個候選，沒有定期末的元件規格。</p></template>
+</section>
+<section class="slide" id="slide-3" data-slide-index="2" aria-labelledby="title-3">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-3">老師的 Brainstorming 圖怎麼讀？</h2><p class="lede">先把可能性展開，等整理完再做選題判斷。</p></header>
+<div class="method-shell">
+  <div class="method-axis" aria-label="中心放情境，向上追問原因或需求，向下列可能做法">
+    <div class="map-why"><span class="map-label">WHY</span><p class="map-body">為什麼值得解？背後是哪個困擾或需求？</p></div>
+    <div class="map-arrow map-why-arrow" aria-hidden="true">↑</div>
+    <div class="map-seed"><h3>中央放一個問題</h3></div>
+    <div class="map-arrow map-how-arrow" aria-hidden="true">↓</div>
+    <div class="map-how"><span class="map-label">HOW</span><p class="map-body">可以怎麼改善？有哪些可能的量測或做法？</p></div>
+  </div>
+  <ul class="method-rules">
+    <li><strong>暫緩判斷</strong>先把點子留下。</li>
+    <li><strong>鼓勵大膽想法</strong>讓做法有機會發散。</li>
+    <li><strong>延伸別人的點子</strong>接續並補充想法。</li>
+    <li><strong>聚焦主題</strong>維持共同的問題。</li>
+    <li><strong>一次一人發言</strong>讓每個人說完。</li>
+    <li><strong>用圖來表達</strong>畫出問題與想法的連結。</li>
+    <li><strong>優先增加點子數</strong>先展開，再整理。</li>
+  </ul>
+</div>
+<p class="refs"><span>劉浩志《Brainstorming the IDEO way》pp. 3–5；箭頭依第 5 頁重畫。</span></p></div>
+  <template class="notes"><p><strong>0:23　累計 0:55</strong></p><p>老師的講義前面列 IDEO 的七個規則，第五頁把主題放中間，Why 的箭頭從中間向上，How 從中間向下。我們用這個畫法回頭整理共編前三頁。這裡仍是發散，不在圖上先叉掉任何支線。</p></template>
+</section>
+<section class="slide" id="slide-4" data-slide-index="3" aria-labelledby="title-4">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-4">重繪一：散光、棉絮與小強</h2><p class="lede">同一欄先讀中央，再沿箭頭向上找理由、向下找做法。</p></header><div class="brainmap">
+<article class="map-branch" aria-label="散光的 Why 和 How">
+  <div class="map-why"><span class="map-label">WHY</span><p class="map-body">夜間車燈、路燈散光，路況不易辨識。</p></div>
+  <div class="map-arrow map-why-arrow" aria-hidden="true">↑</div>
+  <div class="map-seed"><h3>散光</h3></div>
+  <div class="map-arrow map-how-arrow" aria-hidden="true">↓</div>
+  <div class="map-how"><span class="map-label">HOW</span><ul><li>調控光線：可調式矯正透鏡。</li><li>量光學變化：波前偵測器。</li></ul></div>
+</article>
+<article class="map-branch" aria-label="衣服沾棉絮的 Why 和 How">
+  <div class="map-why"><span class="map-label">WHY</span><p class="map-body">深色衣物容易沾毛髮和纖維，混洗時也會附著。</p></div>
+  <div class="map-arrow map-why-arrow" aria-hidden="true">↑</div>
+  <div class="map-seed"><h3>衣服沾棉絮</h3></div>
+  <div class="map-arrow map-how-arrow" aria-hidden="true">↓</div>
+  <div class="map-how"><span class="map-label">HOW</span><ul><li>降低附著：靜電控制或表面改質。</li><li>去除棉絮：微振動或靜電吸附。</li></ul></div>
+</article>
+<article class="map-branch" aria-label="小強的 Why 和 How">
+  <div class="map-why"><span class="map-label">WHY</span><p class="map-body">窄縫難清理，使用殺蟲劑又有氣味和殘留顧慮。</p></div>
+  <div class="map-arrow map-why-arrow" aria-hidden="true">↑</div>
+  <div class="map-seed"><h3>小強</h3></div>
+  <div class="map-arrow map-how-arrow" aria-hidden="true">↓</div>
+  <div class="map-how"><span class="map-label">HOW</span><ul><li>找出活動：紅外線或微型感測陣列。</li><li>改善方式：物理捕捉。</li></ul></div>
+</article></div><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h7562cfc2789a13c0_0_62">Why 情境（共編 p. 2）</a></p><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h575d41bdeb31234a_0_0">How 做法（共編 p. 3）</a></p></div>
+  <template class="notes"><p><strong>0:34　累計 1:29</strong></p><p>從每欄中間念起。向上先交代這個情境為什麼值得改善，再向下列共編原有的可能做法。例如衣物沾絮，上面說混洗和外觀，下方分減少附著與去除既有纖維。此頁不做淘汰。</p></template>
+</section>
+<section class="slide" id="slide-5" data-slide-index="4" aria-labelledby="title-5">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-5">重繪二：落枕、異味與鼻塞</h2><p class="lede">依手繪原稿與共編前三頁整理，版型採老師的 Why／How 箭頭。</p></header><div class="brainmap">
+<article class="map-branch" aria-label="落枕的 Why 和 How">
+  <div class="map-why"><span class="map-label">WHY</span><p class="map-body">睡醒肩頸僵硬，轉頭不舒服。想知道睡姿和支撐是否有關。</p></div>
+  <div class="map-arrow map-why-arrow" aria-hidden="true">↑</div>
+  <div class="map-seed"><h3>落枕</h3></div>
+  <div class="map-arrow map-how-arrow" aria-hidden="true">↓</div>
+  <div class="map-how"><span class="map-label">HOW</span><ul><li>量頸部角度與受力分布。</li><li>用氣壓或微型致動調整支撐。</li></ul></div>
+</article>
+<article class="map-branch" aria-label="除臭、異味的 Why 和 How">
+  <div class="map-why"><span class="map-label">WHY</span><p class="map-body">鞋子、煙味或油煙味在生活中造成不適。</p></div>
+  <div class="map-arrow map-why-arrow" aria-hidden="true">↑</div>
+  <div class="map-seed"><h3>除臭、異味</h3></div>
+  <div class="map-arrow map-how-arrow" aria-hidden="true">↓</div>
+  <div class="map-how"><span class="map-label">HOW</span><ul><li>偵測氣體、量濃度。</li><li>以活性碳吸附、催化或微流道處理。</li></ul></div>
+</article>
+<article class="map-branch" aria-label="鼻塞的 Why 和 How">
+  <div class="map-why"><span class="map-label">WHY</span><p class="map-body">呼吸不順，睡眠與專注可能受影響。</p></div>
+  <div class="map-arrow map-why-arrow" aria-hidden="true">↑</div>
+  <div class="map-seed"><h3>鼻塞</h3></div>
+  <div class="map-arrow map-how-arrow" aria-hidden="true">↓</div>
+  <div class="map-how"><span class="map-label">HOW</span><ul><li>用壓差或氣流阻力量化。</li><li>觀察空品或溫濕度。</li></ul></div>
+</article></div><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h7562cfc2789a13c0_0_62">Why 情境（共編 p. 2）</a></p><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h575d41bdeb31234a_0_0">How 做法（共編 p. 3）</a></p></div>
+  <template class="notes"><p><strong>0:38　累計 2:07</strong></p><p>這三欄會引出後面的兩題。但這裡先把關係畫清楚：異味欄的 How 有氣體偵測和處理；落枕欄的 How 有姿勢與受力；鼻塞欄同時出現空品和氣流阻力。下一步才把共同技術放回原矩陣比較。</p></template>
+</section>
+<section class="slide" id="slide-6" data-slide-index="5" aria-labelledby="title-6">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-6">共同解決方向：直接看組內原矩陣</h2><p class="lede">橫向看問題，縱向找共用的技術。</p></header><div class="matrix-wrap" tabindex="0" role="region" aria-label="共同解決方向比較表"><table class="matrix" aria-label="組內共編的共同解決方向矩陣"><thead><tr><th scope="col">共同方向</th><th scope="col">散光</th><th scope="col">棉絮</th><th scope="col">小強</th><th scope="col">落枕</th><th scope="col">異味</th><th scope="col">鼻塞</th></tr></thead><tbody><tr><th scope="row">光學偵測</th><td><span aria-label="原表勾選">✓</span></td><td><span aria-label="原表勾選">✓</span></td><td><span aria-label="原表勾選">✓</span></td><td></td><td></td><td></td></tr><tr class="followed"><th scope="row">氣體／化學感測</th><td></td><td></td><td><span aria-label="原表勾選">✓</span></td><td></td><td><span aria-label="原表勾選">✓</span></td><td><span aria-label="原表勾選">✓</span></td></tr><tr class="followed"><th scope="row">微型過濾</th><td></td><td><span aria-label="原表勾選">✓</span></td><td></td><td></td><td><span aria-label="原表勾選">✓</span></td><td><span aria-label="原表勾選">✓</span></td></tr><tr class="followed"><th scope="row">壓力／力學感測</th><td></td><td></td><td><span aria-label="原表勾選">✓</span></td><td><span aria-label="原表勾選">✓</span></td><td></td><td><span aria-label="原表勾選">✓</span></td></tr><tr><th scope="row">振動／聲音感測</th><td></td><td></td><td><span aria-label="原表勾選">✓</span></td><td><span aria-label="原表勾選">✓</span></td><td></td><td></td></tr><tr><th scope="row">溫濕度感測</th><td></td><td></td><td><span aria-label="原表勾選">✓</span></td><td></td><td><span aria-label="原表勾選">✓</span></td><td><span aria-label="原表勾選">✓</span></td></tr><tr><th scope="row">靜電控制</th><td></td><td><span aria-label="原表勾選">✓</span></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><p class="matrix-callout">勾選照原共編。底色標出後面會深入的氣體／化學感測、微型過濾與壓力／力學感測。</p><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit?slide=id.h575d41bdeb31234a_0_26#slide=id.h575d41bdeb31234a_0_26">組內共同方向原表</a></p></div>
+  <template class="notes"><p><strong>0:44　累計 2:51</strong></p><p>這是組內指定的第 4 頁。矩陣列的是各情境可能共用的解法，沒有替方案打分。氣體化學感測橫跨小強、異味、鼻塞；微型過濾橫跨棉絮、異味、鼻塞；壓力力學橫跨小強、落枕、鼻塞。異味的壓力欄原表留空。這頁接下來自然分成兩條物理路徑。</p></template>
+</section>
+<section class="slide" id="slide-7" data-slide-index="6" aria-labelledby="title-7">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-7">原矩陣看出了什麼交集？</h2></header><div class="track-overview"><article><p class="who">氣體與顆粒</p><h3>異味、棉絮、鼻塞</h3><p>微型過濾在三欄重複出現。異味還涉及氣體／化學感測，所以要分清楚顆粒截留與氣體吸附。</p></article><article><p class="who">受力與動作</p><h3>落枕、鼻塞、窄縫活動</h3><p>壓力／力學感測在三欄重複出現。姿態、承壓、氣流阻力都能量測，但輸出的物理量各不相同。</p></article></div><div class="signal"><p>因此有兩個獨立的問題值得追：怎麼處理異味，以及怎麼把力學變化讀成訊號。</p></div><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit?slide=id.h575d41bdeb31234a_0_26#slide=id.h575d41bdeb31234a_0_26">組內共同方向原表</a></p></div>
+  <template class="notes"><p><strong>0:33　累計 3:24</strong></p><p>只有技術重疊，還不能直接決定設計。棉絮是顆粒，異味是氣體，物理處理方法不同。落枕、鼻塞可從力學著手，但感測器的被測量也不同。這就是我們分開分析的理由。</p></template>
+</section>
+<section class="slide" id="slide-8" data-slide-index="7" aria-labelledby="title-8">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-8">共編整理出的 A、B、C 三個方向</h2></header>
+<div class="branch-grid">
+  <article><p class="who">方向 A</p><h3>空氣品質與微型過濾</h3><p>偵測污染物，以過濾、吸附、顆粒分離或氣流控制來處理。</p></article>
+  <article><p class="who">方向 B</p><h3>微型力學與姿態監測</h3><p>用壓力感測、加速度、陀螺儀、振動或微懸臂量變化。</p></article>
+  <article><p class="who">方向 C</p><h3>智慧預警與自動控制</h3><p>量到訊號後，判斷並提醒，或控制通風、過濾與其他致動。</p></article>
+</div><div class="signal"><p>C 保留作為使用邏輯。要先知道 A 或 B 的訊號能代表什麼，才決定是否加入控制。</p></div><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h575d41bdeb31234a_0_40">方向 A（共編 p. 5）</a></p><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h575d41bdeb31234a_0_52">方向 B（共編 p. 6）</a></p><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h575d41bdeb31234a_0_59">方向 C（共編 p. 7）</a></p></div>
+  <template class="notes"><p><strong>0:37　累計 4:01</strong></p><p>方向 A、B、C 分別對應共編第 5、6、7 頁。C 有感測、判斷與行動的框架，原簡報寫的兩個具體設計是在 A、B。這次留下 C 的思考，沒有先另開第三個元件。</p></template>
+</section>
+<section class="slide" id="slide-9" data-slide-index="8" aria-labelledby="title-9">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-9">選題判斷一：光學、棉絮與害蟲</h2></header><table class="product-table criterion-table"><thead><tr><th scope="col">支線</th><th scope="col">可做的量測或元件</th><th scope="col">期中判斷</th></tr></thead><tbody><tr><th scope="row">散光</th><td>可調透鏡或波前感測。用像差／成像測試。</td><td>先保留。需要獨立的光學平台與校正。</td></tr><tr><th scope="row">衣物棉絮</th><td>靜電除毛或微振動。量纖維去除或附著。</td><td>先拆出粒子與表面問題。布料與濕度需另外控制。</td></tr><tr><th scope="row">害蟲偵測</th><td>用紅外線或振動標記窄縫活動。</td><td>先保留。需要足夠標記事件，才可量出誤報。</td></tr></tbody></table><div class="signal"><p>比較依據：有沒有可量的指標、可控制的台架、可描述的微型元件。</p></div></div>
+  <template class="notes"><p><strong>0:40　累計 4:41</strong></p><p>發想時先把點子畫出來，這一頁才開始做可行性判斷。表內保留每條原始想法，並列目前會遇到的實驗條件。</p></template>
+</section>
+<section class="slide" id="slide-10" data-slide-index="9" aria-labelledby="title-10">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-10">選題判斷二：落枕、異味與鼻塞</h2></header><table class="product-table criterion-table"><thead><tr><th scope="col">支線</th><th scope="col">可做的量測或元件</th><th scope="col">期中判斷</th></tr></thead><tbody><tr><th scope="row">落枕</th><td>量枕頭受力分布，或用 IMU 讀姿態。</td><td>保留在 B。先做已知載重或角度的台架測試。</td></tr><tr><th scope="row">異味</th><td>確認目標氣體，再量吸附前後濃度。</td><td>保留在 A。處理效果、風阻與吸附飽和可分別比較。</td></tr><tr><th scope="row">鼻塞</th><td>量空氣壓差與流阻，或觀察空品。</td><td>保留氣流力學概念。先用台架確認訊號，人體應用另立驗證。</td></tr></tbody></table><div class="signal"><p>Pt 測溫與微熱電製冷已由組內否決，保留發想紀錄。</p></div><p class="refs"><a href="https://mems-tec-team-guide.eschool-tw.chatgpt.site/">Pt／微熱電 V1–V8</a></p></div>
+  <template class="notes"><p><strong>0:37　累計 5:18</strong></p><p>方向 A 的優勢是有氣體濃度與處理效率。方向 B 的優勢是可以先用已知載重、角度或壓差去校正。人體和氣味主觀感受都可以留待後續。Pt 溫度計及製冷是組內已否決的方向。</p></template>
+</section>
+<section class="slide" id="slide-11" data-slide-index="10" aria-labelledby="title-11">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-11">期中並列兩個候選，下一步各自驗證</h2></header><div class="track-overview"><article><p class="who">共編設計構想 A</p><h3>除臭元件</h3><p>四種做法：吸附、熱再生、微型催化、微流道處理。先分析氣體與材料。</p></article><article><p class="who">共編設計構想 B</p><h3>壓力偵測元件</h3><p>共編列微懸臂微粒偵測和智慧姿勢監測。先釐清各自量到的物理量。</p></article></div><div class="signal"><p>選題理由：兩邊目前都能說明原理、比較可量化的指標，並列出現有做法的驗證缺口。</p></div><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h575d41bdeb31234a_0_65">設計構想 A（共編 p. 8）</a></p><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h575d41bdeb31234a_0_72">設計構想 B（共編 p. 9）</a></p></div>
+  <template class="notes"><p><strong>0:34　累計 5:52</strong></p><p>第 8 頁原簡報四個除臭構想保留。第 9 頁兩個候選也保留。要特別說明，微懸臂微粒路徑量的是附著質量變化，智慧姿勢才可能用壓力或慣性訊號。我們在期中先把兩條各自分析清楚。</p></template>
+</section>
+<section class="slide" id="slide-12" data-slide-index="11" aria-labelledby="title-12">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-12">A｜除臭元件：異味分子去哪裡？</h2></header><div class="split split-wide"><figure class="figure">
+<svg class="track-diagram" viewBox="0 0 660 303" role="img" aria-label="氣體從左側進入並經過多孔吸附材料，在入口與出口量測目標氣體濃度。">
+  <defs><marker id="ad-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7z" fill="var(--art-teal)"/></marker>
+  <pattern id="ad-surface" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="2.5" fill="var(--art-teal)"/><circle cx="11" cy="11" r="2.6" fill="var(--art-teal)"/></pattern></defs>
+  <rect x="56" y="91" width="548" height="126" rx="12" class="surface-frame"/>
+  <path d="M86 154h116m230 0h119" class="flow-air" marker-end="url(#ad-arrow)"/>
+  <rect x="240" y="91" width="179" height="126" fill="var(--art-teal-light)" stroke="var(--art-outline)" stroke-width="2"/>
+  <rect x="241" y="92" width="177" height="124" fill="url(#ad-surface)" opacity=".38"/>
+  <text x="329" y="161" text-anchor="middle" class="phrase">多孔吸附材料</text>
+  <path d="M174 32v59m313-59v59" class="sampled"/>
+  <circle cx="174" cy="95" r="6" fill="var(--art-heat)"/><circle cx="487" cy="95" r="6" fill="var(--art-heat)"/>
+  <text x="174" y="28" text-anchor="middle" class="phrase">入口濃度</text><text x="487" y="28" text-anchor="middle" class="phrase">出口濃度</text>
+  <text x="330" y="266" text-anchor="middle" class="phrase-small">同一種目標氣體，記錄流量和濕度</text>
+</svg><figcaption class="cap">吸附式原理示意。以進、出口目標氣體濃度比較效果。</figcaption></figure><div class="body-block"><h3>先用吸附設定基本對照</h3><p>氣體通過多孔材料時，部分分子被捕捉在表面或孔內。材料接近飽和後，出口濃度可能上升。</p><p>要量哪一種氣體、流量多大、濕度多少，會影響比較。</p></div></div><p class="refs"><span>組內《除臭、壓力偵測技術總整理》pp. 1–6、12。</span></p><p class="refs"><a href="https://www.epa.gov/air-emissions-monitoring-knowledge-base/monitoring-control-technique-activated-carbon-adsorber">US EPA 活性碳監測</a></p></div>
+  <template class="notes"><p><strong>0:39　累計 6:31</strong></p><p>先說原理，再說如何知道有效。指定一種目標氣體，量前後濃度，並記錄流量和濕度。吸附把分子留在材料上，催化則涉及化學轉化。這一頁用最容易理解的吸附路線當起點，其他方式下一頁比較。</p></template>
+</section>
+<section class="slide" id="slide-13" data-slide-index="12" aria-labelledby="title-13">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-13">A｜四個除臭構想怎麼比較</h2></header><table class="product-table criterion-table"><thead><tr><th scope="col">原共編做法</th><th scope="col">使用邏輯</th><th scope="col">優先比較項目</th></tr></thead><tbody><tr><th scope="row">吸附式</th><td>氣體流過活性碳或沸石，分子被吸附。</td><td>入口／出口濃度、容量和穿透時間。</td></tr><tr><th scope="row">可再生式</th><td>用微型加熱器促進脫附，使材料恢復吸附能力。</td><td>再生後容量、耗能、脫附物處理。</td></tr><tr><th scope="row">微型催化</th><td>氣體通過催化材料，選定的分子發生化學轉化。</td><td>目標物去除、產物與操作條件。</td></tr><tr><th scope="row">微流道處理</th><td>利用流道控制氣體與材料的接觸。可搭配吸附或催化。</td><td>接觸時間、壓降與實際流量。</td></tr></tbody></table><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h575d41bdeb31234a_0_65">設計構想 A（共編 p. 8）</a></p><p class="refs"><span>組內《除臭、壓力偵測技術總整理》pp. 1–6、12。</span></p></div>
+  <template class="notes"><p><strong>0:34　累計 7:05</strong></p><p>這四列照共編原案。微流道是幾何配置，可以服務其他處理原理。熱再生有額外熱源和脫附處理。催化要看可能副產物。把它們先當候選，不急著指定材料、尺寸或元件。</p></template>
+</section>
+<section class="slide" id="slide-14" data-slide-index="13" aria-labelledby="title-14">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-14">A｜下一個問題：怎樣才算有除臭效果？</h2></header><div class="bands "><div class="band-row"><h3>先定目標氣體</h3><p>先挑一種可量測的目標，明列流量、濕度和入口條件。</p></div><div class="band-row"><h3>再定比較指標</h3><p>看進出濃度、穿透時間和壓降。每種材料用同樣的測試條件。</p></div><div class="band-row"><h3>可能的研究方向</h3><p>材料對照成立後，可延伸評估微型加熱器、氣體感測或微流道。</p></div></div><div class="signal"><p>下一步先補量測方法和材料對照。</p></div><p class="refs"><span>組內《除臭、壓力偵測技術總整理》pp. 4–6、12–15。</span></p><p class="refs"><a href="https://www.epa.gov/air-emissions-monitoring-knowledge-base/monitoring-control-technique-activated-carbon-adsorber">US EPA 活性碳監測</a></p></div>
+  <template class="notes"><p><strong>0:28　累計 7:33</strong></p><p>除臭的有效判斷要有目標量，而不是只聞一下。這一頁先把條件講清楚。若專題走除臭側，之後要決定哪個微製程元件是設計核心。</p></template>
+</section>
+<section class="slide" id="slide-15" data-slide-index="14" aria-labelledby="title-15">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-15">B｜壓力偵測：壓力怎麼變成訊號？</h2></header><div class="split split-wide"><figure class="figure">
+<svg class="track-diagram" viewBox="0 0 660 306" role="img" aria-label="電容式壓差原理截面：左圖薄膜平直，右圖較高壓力使薄膜下彎，固定電極與膜的氣隙變小。">
+  <rect x="47" y="75" width="250" height="151" rx="10" class="surface-frame"/><rect x="362" y="75" width="250" height="151" rx="10" class="surface-frame"/>
+  <path d="M67 125h210M382 125h210" class="sampled"/>
+  <path d="M67 125h210m105 0c48 0 63 32 105 32s61-32 105-32" class="active-line"/>
+  <path d="M92 201h161m154 0h161" stroke="var(--art-heat)" stroke-width="7"/>
+  <path d="M487 84v28" stroke="var(--art-teal)" stroke-width="3"/><path d="M481 106l6 7 6-7" fill="none" stroke="var(--art-teal)" stroke-width="3"/>
+  <text x="172" y="51" text-anchor="middle" class="phrase">膜片平直</text><text x="487" y="51" text-anchor="middle" class="phrase">壓差推彎膜片</text>
+  <text x="172" y="174" text-anchor="middle" class="phrase-small">初始氣隙</text><text x="487" y="183" text-anchor="middle" class="phrase-small">氣隙變小</text>
+  <text x="329" y="272" text-anchor="middle" class="phrase-small">綠色：可動膜片　橘色：固定電極</text>
+</svg><figcaption class="cap">常見電容式壓差原理。剖面示意，膜片變形經放大。</figcaption></figure><div class="body-block"><h3>先變形，再讀成電訊號</h3><p>電容式讀氣隙變化，壓阻式讀受應力後的電阻變化。若關心衝擊或振動，也可比較壓電式。</p><p>知道要量接觸壓力、氣體壓差或動態振動，才好選方法。</p></div></div><p class="refs"><span>組內《除臭、壓力偵測技術總整理》pp. 6–11。</span></p><p class="refs"><a href="https://www.mdpi.com/2072-666X/13/5/738">Si–glass 電容膜片實例</a></p></div>
+  <template class="notes"><p><strong>0:40　累計 8:13</strong></p><p>用電容簡圖當共同物理例子：外力或兩側不同壓力造成變形，改變可量的電訊號。壓阻和壓電用不同原理，後面依量測任務選。剖面只是原理圖，沒有要在期中定稿一顆膜片。</p></template>
+</section>
+<section class="slide" id="slide-16" data-slide-index="15" aria-labelledby="title-16">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-16">B｜共編的兩個構想量的是什麼？</h2></header><table class="product-table criterion-table"><thead><tr><th scope="col">原共編候選</th><th scope="col">量測原理</th><th scope="col">怎麼使用與校正</th></tr></thead><tbody><tr><th scope="row">微懸臂式微粒偵測器</th><td>微粒附著改變梁的等效質量，可由共振頻率變化讀取。</td><td>以已知加載做校正，查背景漂移和顆粒附著的重複性。</td></tr><tr><th scope="row">智慧姿勢監測器</th><td>用壓力感測器得到接觸受力分布，或用 IMU 量姿態與動作。</td><td>先做已知載重或角度的台架，再評估長時間使用與個體差異。</td></tr></tbody></table><div class="signal"><p>微懸臂偵測的是附著質量。姿勢可由受力分布或慣性訊號估計。</p></div><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit#slide=id.h575d41bdeb31234a_0_72">設計構想 B（共編 p. 9）</a></p></div>
+  <template class="notes"><p><strong>0:40　累計 8:53</strong></p><p>不要把微懸臂微粒偵測說成直接量氣壓。它用頻率間接估質量；形狀與附著位置也會影響輸出。姿勢監測則要先說你希望知道受力或角度。壓力分布與 IMU 提供的資訊不同。</p></template>
+</section>
+<section class="slide" id="slide-17" data-slide-index="16" aria-labelledby="title-17">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-17">B｜可能方向由要量的物理量決定</h2></header><div class="bands "><div class="band-row"><h3>若要量接觸力或壓力</h3><p>從已知載重、接觸面積、重複性與滯後開始，先用台架校正。</p></div><div class="band-row"><h3>若要量氣流阻力</h3><p>以已知壓差與流量測電容式或壓阻式，確認量程與解析度足夠。</p></div><div class="band-row"><h3>若要量附著質量</h3><p>做已知加載的微懸臂對照，確認共振頻率變化可辨識。</p></div></div><div class="signal"><p>先選輸入與量測範圍，再依需求縮小結構選項。</p></div><p class="refs"><span>組內《除臭、壓力偵測技術總整理》pp. 6–13、15。</span></p></div>
+  <template class="notes"><p><strong>0:38　累計 9:31</strong></p><p>這是三個可行的後續驗證方向，來源混合共編和技術 PDF。氣體壓差是 PDF 的補充原理，不需要為了與除臭接在一起才研究。三個方向先看量程與參考儀器，確認對照後再做取捨。</p></template>
+</section>
+<section class="slide dark" id="slide-18" data-slide-index="17" aria-labelledby="title-18">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-18">期中結論：兩題各有一個待回答的問題</h2></header><div class="track-overview"><article><p class="who">A 除臭元件</p><h3>能否量到可重複的去除效果？</h3><p>下一步選目標氣體與材料，先訂進出口濃度、穿透與流量的對照。</p></article><article><p class="who">B 壓力偵測元件</p><h3>哪一種物理量最值得量？</h3><p>下一步釐清是接觸壓力、氣體壓差或微粒附著，再選台架和感測原理。</p></article></div><div class="signal"><p>已完成：Why／How 發想重繪、共同方向與兩題現有技術／可行性整理。</p></div></div>
+  <template class="notes"><p><strong>0:29　累計 10:00</strong></p><p>收尾用兩個不同的研究問題。這次成果是把選題與分析向前推。等組內和老師確認可行的實驗後，才排期末哪一題要再做出自己的微製程設計。</p></template>
+</section>
+<section class="slide" id="slide-19" data-slide-index="18" aria-labelledby="title-19">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-19">備查：原共編頁序與期中要求</h2></header><div class="bands "><div class="band-row"><h3>共編 pp. 1–4</h3><p>手繪發想、Why、How、共同解決方向矩陣。重繪方式參照劉浩志《Brainstorming the IDEO way》pp. 3–5。</p></div><div class="band-row"><h3>共編 pp. 5–10</h3><p>方向 A／B／C，除臭元件、壓力偵測元件兩個構想，再接技術總整理。</p></div><div class="band-row"><h3>11/25 課程要求</h3><p>課堂報告進度，另繳 10 分鐘影片及 PowerPoint／Word 檔。課程文件未另列口頭報告時長。</p></div></div><p class="refs"><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit?usp=sharing">組內共編簡報 404_ideas</a><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit?slide=id.h575d41bdeb31234a_0_26#slide=id.h575d41bdeb31234a_0_26">組內共同方向原表</a></p></div>
+  <template class="notes"><p><strong>備查，未計入 10 分鐘影片</strong></p><p>第 1–18 頁供 10 分鐘影片排練。此 HTML 兼具投影與討論用途。課程規範來自 MEMS_team-project_2026.pdf 第 1 頁。</p></template>
+</section>
+<section class="slide" id="slide-20" data-slide-index="19" aria-labelledby="title-20">
+  <div class="slide-content"><header class="slide-heading"><h2 id="title-20">備查：技術資料</h2></header>
+<ul class="sources">
+<li><strong>除臭、壓力偵測技術總整理</strong><span>pp. 1–6 除臭原理與評估；pp. 6–11 壓力感測；pp. 12–15 可能的微型元件和技術評估。</span></li>
+<li><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit?usp=sharing">組內共編簡報 404_ideas</a><span>原始選題、三個方向及兩個設計構想。</span></li><li><a href="https://www.epa.gov/air-emissions-monitoring-knowledge-base/monitoring-control-technique-activated-carbon-adsorber">US EPA 活性碳監測</a><span>活性碳吸附床與出口污染物濃度監測。</span></li><li><a href="https://www.mdpi.com/2072-666X/13/5/738">Si–glass 電容膜片實例</a><span>電容式壓力感測器的膜片、固定電極與製程。</span></li><li><a href="https://mems-tec-team-guide.eschool-tw.chatgpt.site/">Pt／微熱電 V1–V8</a><span>過往支線紀錄。</span></li></ul></div>
+  <template class="notes"><p><strong>備查，未計入 10 分鐘影片</strong></p><p>備查主張以組內文件、EPA 資料和既有製程案例支持。簡報不把概念圖當作本組的實測或成品。</p></template>
+</section>
+</main>
+<nav class="nav-shell" aria-label="投影片控制">
+  <button type="button" data-action="previous" aria-label="上一頁" title="上一頁 ←">←</button>
+  <output class="counter" id="slideCounter" aria-label="頁碼">01 / 20</output>
+  <button type="button" data-action="next" aria-label="下一頁" title="下一頁 →">→</button>
+  <button type="button" data-action="overview" aria-haspopup="dialog" title="目錄 O">目錄</button>
+  <button type="button" data-action="notes" aria-haspopup="dialog" title="講者備忘 N">備忘</button>
+  <button type="button" data-action="fullscreen" title="全螢幕 F">全螢幕</button>
+</nav>
+<dialog id="notesDialog" aria-labelledby="notesTitle">
+  <header class="dialog-head"><h2 id="notesTitle">講者備忘</h2><form method="dialog"><button type="submit">關閉</button></form></header>
+  <div id="notesCopy"></div>
+</dialog>
+<dialog id="overviewDialog" aria-labelledby="overviewTitle">
+  <header class="dialog-head"><h2 id="overviewTitle">投影片目錄</h2><form method="dialog"><button type="submit">關閉</button></form></header>
+  <div id="overviewList"></div>
+</dialog>
+<div class="visually-hidden" id="announcement" aria-live="polite"></div>
+<script>
+class SlidePresentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('#deck > .slide')];
+    this.nav = document.querySelector('.nav-shell');
+    this.counter = document.querySelector('#slideCounter');
+    this.progress = document.querySelector('#progressBar');
+    this.announcement = document.querySelector('#announcement');
+    this.notes = document.querySelector('#notesDialog');
+    this.overview = document.querySelector('#overviewDialog');
+    this.current = -1;
+    this.buildOverview();
+    this.bindControls();
+    document.documentElement.classList.add('js');
+    this.goTo(this.getInitialSlide());
+  }
+
+  getInitialSlide() {
+    const index = this.slides.findIndex(slide => '#' + slide.id === location.hash);
+    return Math.max(0, index);
+  }
+
+  buildOverview() {
+    const list = document.querySelector('#overviewList');
+    this.overviewButtons = this.slides.map((slide, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = this.pageNumber(index + 1) + '　' + this.title(slide);
+      button.addEventListener('click', () => {
+        this.overview.close();
+        this.goTo(index);
+      });
+      list.append(button);
+      return button;
+    });
+  }
+
+  title(slide) {
+    return slide.querySelector('h1,h2').innerText.replace(/\s+/g, ' ').trim();
+  }
+
+  pageNumber(index) {
+    return String(index).padStart(2, '0');
+  }
+
+  bindControls() {
+    const actions = {
+      previous: () => this.goTo(this.current - 1),
+      next: () => this.goTo(this.current + 1),
+      notes: () => this.toggleNotes(),
+      overview: () => this.toggleOverview(),
+      fullscreen: () => this.toggleFullscreen(),
+    };
+    this.nav.addEventListener('click', event => {
+      const button = event.target.closest('button[data-action]');
+      if (button) actions[button.dataset.action]();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey || event.isComposing ||
+          event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+      const key = event.key.toLowerCase();
+      const matrix = event.target.closest?.('.matrix-wrap');
+      if (matrix && matrix.scrollWidth > matrix.clientWidth &&
+          (key === 'arrowleft' || key === 'arrowright')) return;
+      if (this.overview.open) {
+        if (key === 'o') this.overview.close();
+        return;
+      }
+      if ((key === ' ' || key === 'enter') && event.target.closest?.('button,a')) return;
+      const shortcuts = {
+        arrowleft: actions.previous, arrowup: actions.previous, pageup: actions.previous,
+        arrowright: actions.next, arrowdown: actions.next, pagedown: actions.next, ' ': actions.next,
+        home: () => this.goTo(0), end: () => this.goTo(this.slides.length - 1),
+        o: actions.overview, n: actions.notes, f: actions.fullscreen,
+      };
+      if (key === 'escape' && !this.notes.open && !document.fullscreenElement) {
+        event.preventDefault();
+        this.toggleOverview();
+      } else if (shortcuts[key]) {
+        event.preventDefault();
+        shortcuts[key]();
+      }
+    });
+    let scheduled = false;
+    window.addEventListener('scroll', () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        this.updateFromScroll();
+      });
+    }, {passive: true});
+    window.addEventListener('hashchange', () => this.goTo(this.getInitialSlide()));
+  }
+
+  updateFromScroll() {
+    const marker = Math.min(window.innerHeight * .3, 220);
+    const index = this.slides.findIndex(slide => {
+      const position = slide.getBoundingClientRect();
+      return position.top <= marker && position.bottom > marker;
+    });
+    if (index >= 0) this.setCurrent(index);
+  }
+
+  goTo(index) {
+    const target = Math.max(0, Math.min(this.slides.length - 1, index));
+    this.slides[target].scrollIntoView({ behavior: 'instant', block: 'start' });
+    this.setCurrent(target);
+  }
+
+  setCurrent(index) {
+    if (this.current === index) return;
+    this.slides[this.current]?.classList.remove('is-active');
+    this.overviewButtons[this.current]?.removeAttribute('aria-current');
+    this.current = index;
+    const slide = this.slides[index];
+    slide.classList.add('is-active');
+    this.overviewButtons[index].setAttribute('aria-current', 'true');
+    this.counter.textContent = this.pageNumber(index + 1) + ' / ' + this.pageNumber(this.slides.length);
+    this.nav.querySelector('[data-action="previous"]').disabled = index === 0;
+    this.nav.querySelector('[data-action="next"]').disabled = index === this.slides.length - 1;
+    const percent = Math.round((index + 1) / this.slides.length * 100);
+    this.progress.style.width = percent + '%';
+    this.progress.setAttribute('aria-valuenow', String(percent));
+    this.announcement.textContent = '第 ' + (index + 1) + ' 頁，' + this.title(slide);
+    if (location.hash !== '#' + slide.id) history.replaceState(null, '', '#' + slide.id);
+    if (this.notes.open) this.fillNotes();
+  }
+
+  fillNotes() {
+    const slide = this.slides[this.current];
+    document.querySelector('#notesTitle').textContent = '講者備忘　' + this.pageNumber(this.current + 1);
+    document.querySelector('#notesCopy').replaceChildren(slide.querySelector('template.notes').content.cloneNode(true));
+  }
+
+  toggleNotes() {
+    if (this.notes.open) {
+      this.notes.close();
+      return;
+    }
+    this.fillNotes();
+    this.notes.showModal();
+  }
+
+  toggleOverview() {
+    if (this.overview.open) {
+      this.overview.close();
+      return;
+    }
+    if (this.notes.open) this.notes.close();
+    this.overview.showModal();
+    this.overviewButtons[this.current].focus({preventScroll:true});
+  }
+
+  async toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    } catch {
+      this.announcement.textContent = '瀏覽器未允許切換全螢幕。';
+    }
+    this.goTo(this.current);
+  }
+}
+
+window.presentation = new SlidePresentation();
+
+</script>
+</body>
+</html>

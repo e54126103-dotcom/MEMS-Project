@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>365 nm｜獨立 UV-A 光源模組</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:24px;background:#f5f6fa;color:#182239;font:16px/1.75 system-ui,"PingFang TC",sans-serif}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}header{border-bottom:1px solid #ccd4e3;padding-bottom:14px}small,header{font:700 13px/1.6 monospace;letter-spacing:1px;color:#5844a6}h1{font-size:clamp(29px,4vw,46px);line-height:1.25;margin:25px 0 10px}h2{font-size:25px;margin:5px 0 12px;line-height:1.4}p,h3{margin:8px 0}button,a{font:inherit;color:#513ea3}button{cursor:pointer;background:white;border:1px solid #ccd2e2;border-radius:8px;padding:6px 12px}button.on{background:#6245c2;color:white}section{padding:30px 0;border-bottom:1px solid #ccd4e3}.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:center}.card{background:white;border:1px solid #dce0ef;padding:20px;border-radius:14px}.dark{background:#122238;color:white;border-radius:16px;padding:18px;margin-top:20px}.dark small{color:#c1b7ff}.dark p{color:#d1dfed}.dark .cols{grid-template-columns:1fr 1fr;gap:12px}svg{width:100%;display:block}svg text{fill:currentColor;font:600 17px system-ui,sans-serif;text-anchor:middle}.note{font-size:14px;color:#52637b}.hint{background:#e9e5fa;padding:14px;border-left:4px solid #7156c0;margin-top:14px}.ray{animation:pulse 3s ease-in-out infinite}.off .ray{display:none}.current{stroke-dasharray:4 9;animation:move 1.2s linear infinite}.off .current{display:none}@keyframes pulse{50%{opacity:.45}}@keyframes move{to{stroke-dashoffset:-52}}input{width:100%;accent-color:#6045b4}output,strong{color:#5941b0;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.metrics div{background:#eeeafa;padding:12px;border-radius:9px;font-size:14px}.metrics strong{display:block;font-size:21px}label{display:block;margin-top:10px}ol{padding-left:22px}li{margin:9px 0}li::marker{color:#644eb5;font-weight:bold}#steps{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0}#steps button{flex:1;white-space:nowrap}#full{display:none}footer{padding:28px 0}footer a{display:block;margin:5px 0}
+@media(max-width:780px){body{padding:14px}.cols,.dark .cols{grid-template-columns:1fr}.dark,.card{padding:12px}.metrics strong{font-size:16px}.metrics div{padding:7px}section{padding:20px 0}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media print{button,#steps,#stage{display:none}#full{display:block}.card,.dark,li{break-inside:avoid}body{font-size:12px}*{print-color-adjust:exact}}
+</style>
+<header>MEMS　/　LIGHT MODULE　01<button onclick="print()">列印完整製程</button></header>
+<h1>石英窗上方的 365 nm 光源</h1>
+<p>沿用 V3 的 34 × 24 mm 反應區與 15 個燈位。把 LED、供電及散熱做成可單獨拆卸的上蓋模組，保留原本的石英氣路與下沉式 TiO₂ 晶片。</p>
+<div class="dark" id="unit"><div class="row"><small>01　/　裝配與電流方向</small><button id="switch" onclick="power()">關閉光源</button></div>
+<div class="cols"><div><div id="top"></div><p>從石英側看向燈板。每排五顆串聯，左右端分別接對應驅動通道。白色虛線示意傳統電流方向。</p></div><div><div id="cut"></div><p>A–A′ 沿中排切開。發光面朝下，熱量經焊墊與鋁基板往上傳。支架鎖在外殼，燈板不壓住石英。</p></div></div>
+<p class="note">圖中紫色代表不可見的 UV-A 光路，光錐、光強與圖層厚度僅供示意。開關只控制網頁動畫。</p></div>
+<section><small>02　/　WAVELENGTH</small><div class="cols"><div><h2>為什麼先選 365 nm？</h2><p>若薄膜主要為銳鈦礦相 TiO₂，可先用約 3.2 eV 的能隙估算，吸收邊約 388 nm。365 nm 光子的能量約 3.40 eV，足以跨過這個理想能隙。</p><p>接近吸收邊時，實際薄膜的晶相、缺陷與厚度都會影響吸收。選定波長後還要看有多少光穿過石英到達催化層。</p></div>
+<div class="card"><div class="row"><b>比較候選波長</b><output id="nm"></output></div><input id="wave" aria-label="波長" type="range" min="350" max="410" value="365"><div id="choices"></div><p id="energy"></p><p class="note">E ≈ 1240 / λ。這是不同燈珠的比較，同一顆 LED 無法靠調電壓自由換色。</p></div></div></section>
+<section><small>03　/　EPITAXY</small><h2>如果要從晶圓做出 UV-A LED</h2><div class="cols"><div class="card"><div id="epi"></div><p class="note">以文獻中的 365 nm 氮化物 LED 為例，省略部分緩衝層與反射結構。此圖不代表商用燈珠內部配方。</p></div>
+<div><ol><li><b>磊晶</b>　在藍寶石基板上以 MOCVD 生長緩衝層與 n 型 AlGaN。</li><li><b>建立發光區</b>　交替生長量子井與障壁。調整 Al、In 組成、井寬與應變，使躍遷能量接近 3.40 eV。再長電子阻擋層與 p 型接觸層。</li><li><b>定義電極</b>　微影及乾蝕刻形成台面，露出 n 層，分別製作 p、n 金屬接點，鈍化並開焊墊窗口。</li><li><b>分選與封裝</b>　施加正向電流，電子與電洞在量子井復合發光。以光譜儀確認峰值、光功率與分布，再分晶、固晶、接線及封裝。</li></ol></div></div>
+<div class="hint"><b>專題採用的製造邊界</b>　採購已分選的 365 nm 表面黏著 LED，自行設計燈板、驅動與外殼。可參考 Nichia NVSU233B(T) U365。原廠 1 A 測試點的典型值為 3.85 V、1.45 W 輻射通量及 9 nm 光譜半高寬。不能把該光功率直接套用到下方的低電流設計。</div></section>
+<section><small>04　/　POWER & ROUTING</small><h2>獨立 24 V 供電，三排分別恆流</h2>
+<div class="card"><div id="route"></div><p class="note">單路功能示意，三路複製。各路 VIN 與接地共用，LED 端點分開。圖中省略 IC 內部控制、輸入去耦與保護細節，不能直接交付製板。</p></div>
+<div class="cols" style="margin-top:18px"><div><h3>燈板與驅動板怎麼接？</h3><p><b>J1｜外接電源</b>　先用獨立 24 V DC、1 A 電源作規格預留。輸入經保險、反接保護、開蓋斷電及過溫切斷後供給三路。禁止直接接到原模組的低壓供電端。</p>
+<p><b>J2｜燈板六個端點</b>　A+、A−、B+、B−、C+、C−。每排兩端各自回到同一路驅動器，負端接電感，不能當成共地。兩側各設三個接點，線束沿外框成對布置，避開光窗。</p>
+<p><b>J3｜控制與溫度</b>　控制板輸出 PWM 到三路 CTRL。以硬體確保上電預設關閉，燈板熱點另設兩線 NTC。開蓋或過熱時直接切斷驅動電源。</p></div>
+<div><h3>走線先分清楚兩塊板</h3><p><b>鋁基燈板</b>　暫定外形 42 × 32 mm，中心對應 34 × 24 mm 光窗。燈心距 6.8 × 8 mm。以 35 µm 銅厚、0.5 mm 串線作初稿，焊墊與熱墊依原廠圖，核對散熱焊盤是否帶電。</p>
+<p><b>FR-4 驅動板</b>　以三顆 AL8860 降壓恆流 IC 為候選。每路各有取樣阻、電感、續流二極體及去耦電容。將開關與續流迴路縮短，取樣線從電阻兩端獨立引回，遠離 SW 節點。</p>
+<p><b>製板前</b>　確認最低輸入電壓能涵蓋五顆最大正向壓降與驅動餘量。依電流漣波、最低導通時間與飽和電流選電感，再確認二極體耐壓及熱損耗。</p></div></div></section>
+<section><small>05　/　POWER BUDGET</small><h2>點亮 15 顆需要多少電？</h2><div class="cols"><div class="card">
+<label>單顆正向電壓假設　<output id="volt"></output><input id="vf" type="range" min="3" max="4.5" step=".05" value="3.6"></label>
+<label>PWM 占空比　<output id="duty"></output><input id="pwm" type="range" min="0" max="100" step="5" value="50"></label>
+<label>驅動效率假設　<output id="eff"></output><input id="eta" type="range" min="70" max="95" value="85"></label>
+<div class="metrics"><div>LED 平均電功率<strong id="ledw"></strong></div><div>輸入功率<strong id="pin"></strong></div><div>24 V 平均電流<strong id="amps"></strong></div></div></div>
+<div><p>每路先選 0.68 Ω 取樣電阻。依 AL8860 的 100 mV 標稱取樣電壓，導通時電流約 147 mA。三排各自穩流，PWM 改變平均亮度。</p><p id="head"></p><p class="note">P ≈ 15 × Vꜰ × 0.147 A × 占空比 ÷ 效率。忽略待機、控制器及鼓風機耗電。電源與散熱先按全開檢查，平均功率不代表瞬時電流或 UV 輸出。實際工作點須量測。</p></div></div></section>
+<section><small>06　/　MODULE FABRICATION</small><h2>燈板如何製作與裝配？</h2><div id="steps"></div><div class="card cols" id="stage"><div id="fab"></div><div id="desc"></div></div><ol id="full"></ol></section>
+<section><h2>怎麼判斷燈板合不合適？</h2><p>在遮光治具中，於石英下方的催化面位置量測 365 nm 輻照度，至少比對中心、四角、燈珠正下方與燈間。用最小值／平均值比較均勻度，同時記錄平均值、輸入功率和溫升。若中心亮、邊緣暗，先試調燈距或排列。</p><p>以三路全開檢查穩態溫度，依原廠熱阻與焊點溫度估算接面溫度。驗證遮光、漏光、開蓋斷電與過溫保護後再評估使用。UV-A 可能傷害眼睛與皮膚，避免裸燈直視與直接照射。</p><p class="note">目前為課程設計提案。尚無催化反應所需的目標輻照度、實測光譜、熱測試或除臭數據，15 顆是沿用 V3 的評估起點。</p></section>
+<footer><b>資料依據</b>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8036967/">TiO₂ 光吸收、能隙與載子行為</a>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6631278/">365 nm UV LED 磊晶與量子井研究</a>
+<a href="https://led-ld.nichia.co.jp/api/data/spec/led/NVSU233B%28T%29-E%284890F%29U365x%20U385x%20U395x.pdf">Nichia NVSU233B(T) U365 規格與封裝</a>
+<a href="https://www.diodes.com/datasheet/download/AL8860.pdf">Diodes Incorporated AL8860 典型電路與選件要求</a>
+<a href="https://www.fda.gov/radiation-emitting-products/tanning/ultraviolet-uv-radiation">FDA 紫外線暴露風險</a></footer>
+<script>
+const $=id=>document.getElementById(id),r=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'"/>',t=(x,y,v)=>'<text x="'+x+'" y="'+y+'">'+v+'</text>',p=(d,c,w=3,f='none')=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>',svg=(s,h=365)=>'<svg viewBox="0 0 560 '+h+'" role="img">'+s+'</svg>',cu='#eda562',al='#91a9bd',uv='#b095ff',g='#4ed3b4',ink='#242f4c',q='#8ccfdb'
+function power(){$('switch').textContent=$('unit').classList.toggle('off')?'開啟光源':'關閉光源'}
+let a=t(280,24,'燈板焊接面   /   5 串 × 3 路')+r(42,43,476,275,'#214651'),b=t(280,24,'散熱鰭片   ↑')+r(60,80,440,15,al)+r(60,96,440,10,g)+r(60,107,440,9,cu)+r(48,227,464,24,q)+r(48,255,464,32,'#295a75')+r(48,289,464,7,g)+r(48,297,464,26,al)+t(280,279,'氣體反應腔')+t(280,348,'TiO₂ / Si')+t(280,212,'空隙 3 mm')
+for(let i=0;i<3;i++){let y=88+i*92,c='ABC'[i];a+=t(25,y+5,c+'+')+t(536,y+5,c+'−')+r(43,y-5,474,10,cu)+'<path class="current" d="M44 '+y+'H516" stroke="white" stroke-width="3"/>';for(let j=0;j<5;j++){let x=100+j*90;a+=r(x-22,y-22,44,44,'#a9baca')+r(x-16,y-16,32,32,'#504f72')+'<g class="ray">'+r(x-13,y-13,26,26,uv)+'</g>'+t(x,y+40,'D'+(i*5+j+1));if(!i)b+=r(x-19,117,38,20,'#c5d4e2')+r(x-14,138,28,6,uv)+'<g class="ray">'+p('M'+(x-14)+' 144 l-34 145 h96 l-34 -145Z',uv,1,'#ae8aff33')+'</g>'}}
+a+='<path d="M45 180 H515" stroke="white" stroke-dasharray="7 5"/>'+t(23,157,'A')+t(536,157,'A′')+t(280,348,'燈心距 6.8 × 8 mm')
+for(let i=0;i<14;i++)b+=r(72+i*30,42,14,38,al)
+$('top').innerHTML=svg(a);$('cut').innerHTML=svg(b)
+$('choices').innerHTML=[365,385,395,405].map(n=>'<button onclick="choose('+n+')">'+n+'</button>').join(' ')
+function choose(n){$('wave').value=n;$('nm').textContent=n+' nm';$('energy').textContent=(1240/n).toFixed(3)+' eV　'+(1240/n>=3.2?'達到 3.2 eV 參考門檻':'低於 3.2 eV 參考門檻')}
+$('wave').oninput=e=>choose(+e.target.value);choose(365)
+let ep=r(35,270,490,52,'#c6deeb')+t(280,302,'藍寶石與緩衝層')+r(35,198,490,70,'#91d3e4')+t(280,243,'n-AlGaN　電子 ↑')+r(35,68,356,39,'#f0bacb')+t(213,95,'p 型層　電洞 ↓')+r(35,109,356,24,'#ecd9af')+t(213,127,'電子阻擋層')+r(55,41,123,25,cu)+t(116,30,'p 接點')+r(407,167,107,29,cu)+t(459,155,'n 接點')
+for(let i=0;i<5;i++)ep+=r(35,135+i*12,356,9,uv)
+$('epi').innerHTML=svg(ep+t(210,171,'多重量子井　→　365 nm'),333)
+let circuit=t(280,22,'24 V DC → 輸入保護 → 三路恆流驅動')+p('M40 80 H520 M40 80 V185 H520 V80',ink)+r(90,62,88,36,'#f4dab4')+t(134,86,'0.68 Ω')+r(205,62,104,36,'#d1c7fa')+t(257,86,'LED × 5')+r(347,62,66,36,'#bfe9da')+t(380,86,'L')+r(96,180,14,10,'white')+r(464,180,14,10,'white')+p('M96 185 H110 M464 185 H478',ink,3)+p('M103 179 V191 M471 179 V191','white',7)+p('M103 178 V192 M471 178 V192',ink,2)+r(160,165,245,40,'#d7e0ec')+t(282,192,'續流二極體　←')+p('M182 80 V130 H103 V263 H222 M471 80 V263 H338 M40 80 V290 H222 M280 305 V332',ink,2)+r(222,237,116,69,'#ccd4f4')+t(280,277,'AL8860')+t(280,353,'GND')+t(156,253,'SET')+t(139,314,'VIN')+t(397,251,'SW')+t(451,120,'→')+t(259,54,'A+　　 A−')
+$('route').innerHTML=svg(circuit);$('route').style.maxWidth='650px';$('route').style.margin='auto'
+function calc(){let v=+$('vf').value,d=+$('pwm').value,e=+$('eta').value,w=15*v*.1/.68*d/100,i=w*100/e;for(let [k,z] of Object.entries({volt:v.toFixed(2)+' V',duty:d+'%',eff:e+'%',ledw:w.toFixed(2)+' W',pin:i.toFixed(2)+' W',amps:(i/24).toFixed(2)+' A',head:'五顆合計 '+(5*v).toFixed(2)+' V，24 V 尚餘 '+(24-5*v).toFixed(2)+' V，供開關及取樣等壓降使用。全亮估計輸入 '+(15*v*.1/.68*100/e).toFixed(2)+' W。'}))$(k).textContent=z}
+for(let id of ['vf','pwm','eta'])$(id).oninput=calc;calc()
+const steps=[['備料','選用鋁基覆銅板，從上至下為銅箔、導熱絕緣層及鋁基。核對原廠封裝尺寸與極性。'],['轉印','覆乾膜、曝光、顯影，保留焊墊和導線上方的抗蝕膜。'],['蝕刻','移除裸露銅，再去除抗蝕膜。檢查三串之間和鋁基之間的絕緣。'],['阻焊','印製阻焊層，電極與熱墊開窗，焊墊表面處理後檢查平整度。'],['貼片','鋼網印錫膏，依極性放置燈珠。按 LED 與錫膏允許的回焊曲線焊接，檢查虛焊及熱墊空洞。'],['接線','另製驅動板，接上三組正負端與溫度線。先以假負載驗證每路電流和開蓋斷電。'],['散熱','鋁背面經導熱介面貼合散熱器，均勻鎖固並檢查翹曲。'],['裝配','將燈面朝下，固定到獨立支架，以量規確認燈距。裝妥遮光罩後檢查漏光、光譜、輻照度和溫升。']]
+$('steps').innerHTML=steps.map((s,i)=>'<button id="s'+i+'" onclick="step('+i+')">'+(i+1)+' '+s[0]+'</button>').join('')
+$('full').innerHTML=steps.map(s=>'<li><b>'+s[0]+'</b>　'+s[1]+'</li>').join('')
+function step(n){steps.forEach((s,i)=>$('s'+i).classList.toggle('on',i===n));$('desc').innerHTML='<h3>0'+(n+1)+'　'+steps[n][0]+'</h3>'+steps[n][1];let f=r(55,172,450,42,al)+r(55,159,450,12,'#adcbd0')+t(280,199,'鋁基板');if(n<2)f+=r(55,145,450,14,cu);for(let x of [145,280,415]){if(n===1)f+=r(x-54,132,108,13,uv);if(n>=2)f+=r(x-54,145,108,14,cu);if(n>=3)f+=r(x-54,136,24,9,g)+r(x+30,136,24,9,g);if(n>=4)f+=r(x-29,115,58,29,'#d9dcf2')+r(x-19,102,38,13,uv)}
+if(n>=5)f+=p('M91 152 H22 V80 H75',ink)+t(116,85,'驅動板')
+if(n>=6)f+=r(55,215,450,10,g)+r(55,225,450,32,'#9ba9b0')+t(280,248,'散熱器')
+if(n===7)f+=r(100,36,360,25,q)+t(280,54,'石英窗')
+$('fab').innerHTML=svg(f+t(280,290,'製程示意　／　焊接面朝上，裝機時翻轉'),305)}
+step(0)
+</script></html>

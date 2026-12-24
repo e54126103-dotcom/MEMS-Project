@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>光催化反應晶片｜V3 製程與四種產品設計</title>
+<link href="style.css" rel="stylesheet">
+<script>
+function fit(f){let d=f.contentDocument,b=d.body;if(!b)return; b.style.display='flow-root';function resize(){let h=Math.ceil(b.getBoundingClientRect().height+parseFloat(getComputedStyleFor(b).marginTop)+parseFloat(getComputedStyleFor(b).marginBottom))+3;if(h>100&&Math.abs(f.offsetHeight-h)>2)f.style.height=h+'px'}function getComputedStyleFor(b){return d.defaultView.getComputedStyle(b)}new ResizeObserver(resize).observe(b);resize()}
+function expand(el){if(el.open&&!el.querySelector('iframe')){let f=document.createElement('iframe');f.title=el.firstChild.textContent;f.src=el.dataset.doc;el.append(f)}}
+</script>
+<nav><b>MEMS / 03</b><a href="#intro">原理</a><a href="#film">奈米島</a><a href="#process">製程</a><a href="#led">光源</a><a href="#shield">遮光</a><a href="#apps">產品比較</a><a href="#shoe">鞋內</a><a href="#bin">垃圾桶</a><a href="#cab">鞋櫃</a><a href="#face">雙頰</a><a href="#past">附錄</a></nav>
+<header id="home"><div><small>01 — CHIP　 /　02 — PRODUCTS</small><h1>一道 V 槽，<br>四種除味設計</h1><p>從一片下沉式矽晶片出發，把 TiO₂ 放在光照得到、氣體也碰得到的位置。換到不同產品，先決定空氣怎麼走，再決定流道要多高、需要幾片晶片。</p><a href="#process">查看 15 步製程 ↓</a>　　 <a href="#apps">比較四種氣路 ↓</a></div>
+<svg viewBox="0 0 615 475" role="img" aria-label="外置紫外光陣列、石英窗、綠色 V 槽與流過表面的氣流">
+<defs><linearGradient id="uv" x2="0" y2="1"><stop stop-color="#bf9bff" stop-opacity=".8"/><stop offset="1" stop-color="#ad8aff" stop-opacity=".07"/></linearGradient>
+<pattern id="groove" patternUnits="userSpaceOnUse" width="18" height="12"><rect width="9" height="12" fill="#18a897"/><rect x="9" width="9" height="12" fill="#79ecd3"/></pattern></defs>
+<g transform="matrix(1 .24 -.78 .58 210 210)"><path d="M0 200H355V0l49 63v200H49Z" fill="#486e80"/><path d="M0 200H355L404 263H49Z" fill="#7596a6"/><rect width="355" height="200" fill="#cfdee1"/><rect x="16" y="15" width="323" height="170" fill="#133342"/><rect x="22" y="23" width="312" height="162" fill="url(#groove)"/>
+<path class="flow" d="M63 -10V208M169 -10V208M277 -10V208" stroke="#fff" stroke-width="5"/>
+</g><g transform="matrix(1 .24 -.78 .58 210 138)" fill="#a3e8ff44" stroke="#b5eaff" stroke-width="2"><rect width="355" height="200"/><path d="M0 200l10 13H365V13L355 0M365 213l-10 -13"/></g>
+<g transform="matrix(1 .24 -.78 .58 210 32)"><rect width="355" height="200" fill="#223b50" stroke="#849dae" stroke-width="2"/><circle cx="55" cy="43" r="19" fill="#e5d4ff" stroke="#a681ff" stroke-width="6"/><circle cx="175" cy="43" r="19" fill="#e5d4ff" stroke="#a681ff" stroke-width="6"/><circle cx="295" cy="43" r="19" fill="#e5d4ff" stroke="#a681ff" stroke-width="6"/><circle cx="55" cy="140" r="19" fill="#e5d4ff" stroke="#a681ff" stroke-width="6"/><circle cx="175" cy="140" r="19" fill="#e5d4ff" stroke="#a681ff" stroke-width="6"/><circle cx="295" cy="140" r="19" fill="#e5d4ff" stroke="#a681ff" stroke-width="6"/></g><path d="M220.46 70.14h22l42 179h-106Z" fill="url(#uv)"/><path d="M340.46 98.94h22l42 179h-106Z" fill="url(#uv)"/><path d="M460.46 127.74h22l42 179h-106Z" fill="url(#uv)"/><path d="M144.8 126.39999999999999h22l42 179h-106Z" fill="url(#uv)"/><path d="M264.8 155.2h22l42 179h-106Z" fill="url(#uv)"/><path d="M384.8 184.0h22l42 179h-106Z" fill="url(#uv)"/><text x="388" y="43">UV-A LED</text><text x="5" y="204">石英窗</text><path d="M63 200h46l25 22M90 409h55l29-40" stroke="white" fill="none"/><text x="4" y="416">TiO₂ 斜面</text></svg></header>
+<iframe id="intro" title="chip-principle" onload="fit(this)" src="chip-principle.html"></iframe>
+<iframe id="film" title="chip-material" onload="fit(this)" src="chip-material.html"></iframe>
+<section id="process"><small>01.3　/　FABRICATION</small><h2>從矽晶圓到封裝，共 15 步</h2><p>先看俯視與 A–A′ 剖面，再切換下方製程步驟。這版沿用 V3 的下沉腔、交錯歧管和石英窗，將鍍膜步驟換成多孔奈米島。</p></section>
+<iframe title="V3 奈米島製程" loading="lazy" onload="fit(this)" src="chip-fabrication.html"></iframe>
+<section id="led"><small>01.4　/　OPTICS</small><h2>用兩排斜照補足槽壁的光</h2><p>下圖用六顆 LED 試算角度與照度，適合討論電池供電。V3 結構圖的陣列僅示意位置。市電機型要依反應匣數量另配光源，照度圖也未計入每個奈米孔內的遮蔽。</p></section>
+<iframe title="斜照光源" loading="lazy" onload="fit(this)" src="chip-led.html"></iframe><style>.switches{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.switches button{background:white;border:1px solid #b1c9c4;border-radius:8px;padding:7px 14px;cursor:pointer;color:#153b41}.switches button[aria-pressed=true]{background:#116c61;color:white}.plate{width:100%;background:#102d37;border-radius:14px;display:block}.plate text{font-size:18px}</style><script>
+function tabs(id,names,fn){let box=document.getElementById(id);names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{for(let c of box.children)c.setAttribute('aria-pressed',c===b);fn(i)};box.append(b)});box.firstChild.click()}
+const tx=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>',rec=(x,y,w,h,c)=>'<rect rx="4" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>',line=(d,c)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="5" fill="none"/>';
+</script>
+<iframe id="shield" title="chip-shield" onload="fit(this)" src="chip-shield.html"></iframe>
+<section id="apps"><small>02　/　APPLICATIONS</small><h2>四種送氣方式與反應面配置</h2><p>鞋內版改用可撓鈦箔承載 TiO₂，另保留早期 V3 方案。垃圾桶與鞋櫃需要循環更多空氣，因此把上方通道加高、並聯反應匣。雙頰薄層則以抽氣台架評估阻力。下表是設計工作點，未經實測。</p>
+<div class="scroll"><table><tr><th>產品</th><th>氣流來源</th><th>總流量</th><th>反應區變動</th><th>供電</th></tr>
+<tr><td><a href="#shoe">鞋內腳踏式</a></td><td>三區氣腔＋單向閥</td><td>隨步頻變化</td><td>可撓鈦箔＋PI 軟板</td><td>照明與控制</td></tr>
+<tr><td><a href="#bin">垃圾桶</a></td><td>離心風扇</td><td>6 L/min</td><td>2 片並聯 · 1 mm</td><td>12 V</td></tr>
+<tr><td><a href="#cab">鞋櫃</a></td><td>離心風扇</td><td>30 L/min</td><td>10 片並聯 · 1 mm</td><td>12 V</td></tr>
+<tr><td><a href="#face">雙頰薄層</a></td><td>外接抽氣台架</td><td>20 L/min</td><td>雙側各 1 腔 · 2 mm</td><td>外接電池包供 LED</td></tr></table></div>
+<div class="grid pair"><div><h3>空氣有多少時間接觸催化面？</h3><label>反應匣配置　<select id="setup"><option value="2,816,6">垃圾桶</option><option value="10,816,30">鞋櫃</option><option value="2,1152,20">雙頰台架</option></select></label><label>總流量　<b id="flow"></b> L/min<input type="range" min="1" max="60" step="1" value="6" id="q"></label></div><div><output id="time"></output><div id="math"></div>以矩形空腔總體積除以流量，假設均分。忽略歧管、槽紋與短路流，不能推算除臭率。</div></div>
+<aside>最需要確認的是空氣會不會直接從槽頂掠過。上方間隙從 20 µm 放大到 1 mm 後，應比較壓降、近壁傳質與出口濃度，再決定是否保留交錯歧管。</aside></section>
+<section id="shoe"><small>02.1　/　FLEXIBLE INSOLE</small><h2>分布式集氣與可撓反應匣</h2><p>新版由後跟、足弓與前掌三區各自吸氣，並聯送往鞋頭。下方可切換剖面、查看 V1 閥片製程，以及調整鈦箔基板弧度。</p></section>
+<iframe title="單向集氣鞋墊、V1 閥片與可撓基板" loading="lazy" onload="fit(this)" src="product-insole.html"></iframe>
+<details style="margin:1em 5%"><summary>舊版比較｜單一腳跟氣囊與矽晶片</summary>
+<section id="shoeOld"><small>02.1　/　SHOE · V3</small><h2>鞋內透視：一步一步把空氣抽出來</h2><p>腳跟抬起時，氣囊回彈，從前掌吸入鞋內空氣。落地時，腳跟把氣囊壓扁，氣體沿兩側導管送進鞋頭光催化匣，再由排氣閥排出。停步後不再主動泵氣。</p><button id="phaseBtn">切換踩壓／回彈</button> <b id="phaseLabel"></b>
+<div class="switches"><button id="pauseS">暫停動畫</button><button id="shellS">隱藏鞋面</button><button id="sideS">側視</button><button id="topS">俯視</button><button id="isoS">透視</button></div>
+<svg id="shoeView" class="plate" viewBox="0 0 900 410" style="touch-action:pan-y;cursor:grab" aria-label="可水平拖曳旋轉的鞋內風道"></svg>
+<div class="switches" id="airSteps"></div><aside id="airDesc"></aside>
+<div class="grid"><article><h3>腳跟下方的氣囊</h3>參考 V3，採 50 × 60 × 6 mm TPU 氣囊，內置回彈泡棉。V1 接前掌集氣道，V2 接兩條內徑 3 mm 的側管。踩壓與回彈交替開閥。</article><article><h3>每步送出多少氣？</h3>外形體積 18 mL，實際排量受泡棉、壓縮行程與背壓影響。假設每次有效排出 6 mL，單腳每分鐘著地 50 次，平均約 0.30 L/min。此為算例，需接上反應匣量測。</article><article><h3>機械送氣，電力照明</h3>後跟外側電池供 LED 和控制板。氣囊只推動空氣。需在台架確認閥門啟閉、足底壓力、彎折漏光及溫升，再評估穿戴。青色僅表示出口氣流。</article></div></section>
+<script>
+(()=>{
+let yaw=.22,e=.52,shell=true,run=true,sel=0,svg=document.getElementById('shoeView'),get=id=>document.getElementById(id);let push=false;
+let points=[[235,0,18],[214,-47,10],[-40,-54,10],[-285,0,28],[-18,62,94],[212,0,101],[350,0,107],[-328,0,157]];
+function draw(){
+let c=Math.cos(yaw),s=Math.sin(yaw),h=Math.cos(e),v=Math.sin(e),P=([x,y,z])=>[445+x*c-y*s,253+(x*s+y*c)*v-(z-48)*h],d=a=>'M'+a.map(p=>P(p).join(',')).join('L'),g='',path=(a,f,l,w)=>g+='<path d="'+d(a)+'" fill="'+f+'" stroke="'+l+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>',loop=(z,scale=1)=>Array.from({length:81},(_,i)=>{let a=i*Math.PI/40,x=338*Math.cos(a);return [x,Math.sin(a)*(77+60*Math.cos(a)**2+17*Math.cos(a))*scale,typeof z==='function'?z(x):z]});
+let sole=loop(0),top=loop(x=>106+88*Math.exp(-(((x+246)/140)**2)),.92);
+path(loop(-16),'#466373','#678899',3);path(sole,'#284956','#a4c5cb',2);
+if(shell){path(top,'#9ed9ff19','#79b8d3',2);for(let k=0;k<80;k+=4)path([sole[k],top[k]],'none','#86b7c455',1)}
+let route=(a,col)=>{path(a,'none','#0a2028',13);path(a,'none',col+'66',9);if((a[0][2]>30)===push)g+='<path d="'+d(a)+'" class="flow" fill="none" stroke="'+col+'" stroke-width="4"/>'};
+for(let sign of [-1,1]){
+for(let x of [135,181,227,273]){let p=[x,sign*21,16];route([p,[x-28,sign*54,10]],'#ffc171');let [u,w]=P(p);g+='<circle cx="'+u+'" cy="'+w+'" r="6" fill="#ffd798"/>'}
+route([[245,sign*54,10],[-207,sign*54,10],[-248,0,12]],'#ffb461');
+route([[-285,0,push?17:47],[-218,sign*62,94],[132,sign*62,94],[192,0,94]],'#ffb461')}
+function box(x,y,z,w,b,t,color){let l=[[x,y,z],[x+w,y,z],[x+w,y+b,z],[x,y+b,z]],u=l.map(([a,b,c])=>[a,b,c+t]);for(let j=0;j<4;j++)path([l[j],l[(j+1)%4],u[(j+1)%4],u[j],l[j]],color,'#acc3ce',1);path([...u,u[0]],color,'#cadde6',1)}
+box(-348,-34,124,45,68,25,'#52677e');box(-329,-43,2,100,86,push?15:45,'#c87c37');
+get('phaseLabel').textContent=push?'踩下 · 推氣　V1 關 ／ V2 開':'抬起 · 吸氣　V1 開 ／ V2 關';
+box(173,-43,72,102,86,12,'#22a590');box(173,-43,111,102,86,8,'#815cad');route([[188,0,96],[273,0,96]],'#dab6ff');route([[273,0,96],[321,0,96],[382,0,135]],'#63efce');
+points.forEach((p,i)=>{let [x,y]=P(p),dy=[39,62,45,55,-51,-54,-45,-51][i],dx=[40,-25,0,0,0,0,0,-22][i];if(e>1.4)dy=[35,-45,-48,44,49,-45,-50,-49][i];g+='<path stroke="#eee" d="M'+x+' '+y+'l'+dx+' '+dy+'"/><circle cx="'+(x+dx)+'" cy="'+(y+dy)+'" r="15" fill="'+(i===sel?'#e99135':'#126e74')+'" stroke="white"/>'+tx(x+dx-5,y+dy+6,i+1)});
+svg.innerHTML=g+tx(22,31,'後跟　 /　 水平拖曳旋轉')+tx(720,31,'鞋頭　→')+tx(26,390,'橘　進氣　　　 紫　受光反應　　　 青　排氣');svg.classList.toggle('still',!run)}
+let msg=['前掌和趾下透氣孔收集鞋內空氣，疏水膜用於阻擋液滴。','放射溝槽將各孔接到鞋墊兩側。','兩條底層集氣道把空氣帶向後跟。','腳跟踩下時氣囊壓縮、V2 開啟。抬起時泡棉恢復厚度，V1 開啟吸氣。','兩條側壁軟管沿鞋面往前送氣，與下方吸氣槽隔離。','氣體通過石英窗下的 V 槽，隔窗照射的 UV-A LED 激發 TiO₂。','經遮光彎道與低阻排氣閥往鞋外送出，避免排到吸氣孔旁。','後跟外側設電池與控制板，供應照明。開蓋切斷 LED。'];
+tabs('airSteps',['1 透氣孔','2 導流槽','3 集氣道','4 腳跟氣囊','5 側管','6 催化匣','7 排氣','8 控制板'],i=>{sel=i;get('airDesc').textContent=msg[i];draw()});
+get('pauseS').onclick=function(){run=!run;this.textContent=run?'暫停動畫':'繼續動畫';svg.classList.toggle('still',!run)};get('phaseBtn').onclick=()=>{run=false;push=!push;get('pauseS').textContent='繼續動畫';draw()};setInterval(()=>{if(run){push=!push;draw()}},1800);
+get('shellS').onclick=function(){shell=!shell;this.textContent=shell?'隱藏鞋面':'顯示鞋面';draw()};
+for(let [id,a,b] of [['sideS',0,0],['topS',0,Math.PI/2],['isoS',.22,.52]])get(id).onclick=()=>{yaw=a;e=b;draw()};
+let start;svg.onpointerdown=o=>{start=[o.clientX,yaw];svg.setPointerCapture(o.pointerId)};svg.onlostpointercapture=()=>start=null;svg.onpointermove=o=>{if(start){yaw=Math.max(-.32,Math.min(.32,start[1]+(o.clientX-start[0])/svg.clientWidth));if(!e)e=.55;draw()}}
+})()
+</script><style>.still *{animation-play-state:paused!important}</style></details>
+<section id="bin"><small>02.2　/　BIN</small><h2>垃圾桶從桶蓋下方抽氣</h2><p>將反應匣和風扇留在桶蓋的乾側，進、回風口分開。操作開蓋測試，觀察光源聯鎖。設計時還要預留擋液、清潔和更換空間。</p></section>
+<iframe title="垃圾桶從桶蓋下方抽氣" loading="lazy" onload="fit(this)" src="product-bin.html"></iframe>
+<section id="cab"><small>02.3　/　CABINET</small><h2>鞋櫃需要把回風分到各層</h2><p>櫃內容積增加後，讓多片反應匣分攤流量。比較上層和底層的循環路徑，檢查鞋子、層板是否擋住風口。</p></section>
+<iframe title="鞋櫃需要把回風分到各層" loading="lazy" onload="fit(this)" src="product-cabinet.html"></iframe>
+<section id="face"><small>02.4　/　CHEEK MODULE</small><h2>雙頰薄層把光路折進側腔</h2><p>兩側分流以增加通流截面。光源朝向催化面，進出口以錯位擋板截斷直射光。僅供密閉台架研究，未驗證 UV 洩漏、呼吸阻力與反應副產物，不供人體配戴或防護使用。</p></section>
+<iframe title="雙頰光催化" loading="lazy" onload="fit(this)" src="product-mask.html"></iframe>
+<section><small>03　/　VALIDATION</small><h2>最後要分清楚，氣味是被稀釋、吸附，還是分解</h2><div class="grid"><article><h3>先量氣路</h3>用相同空腔比較鞋跟踩壓與靜止、櫃桶風扇開關、各支路流量與壓降，記錄濕度和溫升。鞋頭排風與密閉循環分開比較。</article><article><h3>再拆開光與材料</h3>比較空白片照光、觸媒暗態、ALD 與奈米島照光。控制流量、入射光功率、入口濃度與濕度，待吸附穩定再比進出口。</article><article><h3>同步追蹤副產物</h3>母體 VOC 減少仍可能伴隨醛類生成。檢查副產物、顆粒釋出及接縫漏光。<a href="https://www.epa.gov/sites/default/files/2018-07/documents/residential_air_cleaners_-_a_technical_summary_3rd_edition.pdf">EPA 空氣清淨技術報告</a></article></div></section>
+<footer id="past"><small>APPENDIX　/　DESIGN HISTORY</small><h2>設計沿革與原始互動頁</h2><p>以下留作版本比較，早期尺寸、電源及材料各自獨立。兩份內容相同的雙排斜照頁已在正文合併。</p>
+<details ontoggle="expand(this)" data-doc="archive-chip1.html"><summary>晶片 V1｜V 槽原型</summary></details>
+<details ontoggle="expand(this)" data-doc="archive-chip2.html"><summary>晶片 V2｜懸空石英蓋與分流尖</summary></details>
+<details ontoggle="expand(this)" data-doc="archive-chip3.html"><summary>晶片 V3｜原版 ALD 薄膜</summary></details>
+<details ontoggle="expand(this)" data-doc="archive-led24.html"><summary>光源｜24 V 獨立模組</summary></details>
+<details ontoggle="expand(this)" data-doc="archive-led1s.html"><summary>光源｜早期單節鋰電池</summary></details>
+<details ontoggle="expand(this)" data-doc="archive-mask.html"><summary>雙頰｜被動吸附比較版</summary></details><h3>期中發想與選題紀錄</h3>
+<details ontoggle="expand(this)" data-doc="archive-device.html"><summary>1　鞋櫃前置濾網，該洗就亮燈｜11/25 MEMS 專題　·　device-design-slides</summary></details>
+<details ontoggle="expand(this)" data-doc="archive-filter.html"><summary>2　鞋櫃濾網什麼時候該洗？｜11/25 MEMS 期中報告　·　filter-monitoring-slides</summary></details>
+<details ontoggle="expand(this)" data-doc="archive-ideas.html"><summary>3　鞋櫃前置濾網什麼時候該洗？｜11/25 MEMS 期中　·　ideas-aligned-slides</summary></details>
+<details ontoggle="expand(this)" data-doc="archive-topics.html"><summary>4　從生活發想到兩個候選題目｜11/25 MEMS 期中　·　midterm-two-topics</summary></details>
+<details ontoggle="expand(this)" data-doc="archive-why.html"><summary>5　從生活發想到兩個候選題目｜11/25 MEMS 期中　·　midterm-why-how</summary></details>
+<details ontoggle="expand(this)" data-doc="archive-pathway.html"><summary>6　三個取壓點，判斷濾網何時該洗｜11/25 MEMS 期中　·　research-pathway-slides</summary></details><p><a href="#home">回到頂端 ↑</a></p></footer>
+<script>
+const $=s=>document.getElementById(s);
+function calc(reset){let [n,v,f]=$('setup').value.split(',').map(Number);if(reset)$('q').value=f;let q=+$('q').value;$('flow').textContent=q;$('time').textContent=(n*v*.06/q).toFixed(2)+' ms';$('math').textContent=n+' 腔 × '+v+' mm³ ÷ '+q+' L/min'}
+$('setup').onchange=()=>calc(true);$('q').oninput=()=>calc(false);calc(true);
+let links=[...document.querySelectorAll('nav a')];function mark(){let active=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<130).pop();links.forEach(a=>a.classList.toggle('active',a===active))}window.addEventListener('scroll',mark,{passive:true});mark()
+</script></html>

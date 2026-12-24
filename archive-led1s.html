@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>單節鋰電池｜UV-A 穿戴式光源</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:24px;background:#f5f6fa;color:#182239;font:16px/1.75 system-ui,"PingFang TC",sans-serif}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}header{border-bottom:1px solid #ccd4e3;padding-bottom:14px}small,header{font:700 13px/1.6 monospace;letter-spacing:1px;color:#5844a6}h1{font-size:clamp(29px,4vw,46px);line-height:1.25;margin:25px 0 10px}h2{font-size:25px;margin:5px 0 12px;line-height:1.4}p,h3{margin:8px 0}button,a{font:inherit;color:#513ea3}button{cursor:pointer;background:white;border:1px solid #ccd2e2;border-radius:8px;padding:6px 12px}button.on{background:#6245c2;color:white}section{padding:30px 0;border-bottom:1px solid #ccd4e3}.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:center}.card{background:white;border:1px solid #dce0ef;padding:20px;border-radius:14px}.dark{background:#122238;color:white;border-radius:16px;padding:18px;margin-top:20px}.dark small{color:#c1b7ff}.dark p{color:#d1dfed}.dark .cols{grid-template-columns:1fr 1fr;gap:12px}svg{width:100%;display:block}svg text{fill:currentColor;font:600 17px system-ui,sans-serif;text-anchor:middle}.note{font-size:14px;color:#52637b}.hint{background:#e9e5fa;padding:14px;border-left:4px solid #7156c0;margin-top:14px}.ray{animation:pulse 3s ease-in-out infinite}.off .ray{display:none}.current{stroke-dasharray:4 9;animation:move 1.2s linear infinite}.off .current{display:none}@keyframes pulse{50%{opacity:.45}}@keyframes move{to{stroke-dashoffset:-52}}input{width:100%;accent-color:#6045b4}output,strong{color:#5941b0;font-weight:bold}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.metrics div{background:#eeeafa;padding:12px;border-radius:9px;font-size:14px}.metrics strong{display:block;font-size:21px}label{display:block;margin-top:10px}ol{padding-left:22px}li{margin:9px 0}li::marker{color:#644eb5;font-weight:bold}#steps{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0}#steps button{flex:1;white-space:nowrap}#full{display:none}footer{padding:28px 0}footer a{display:block;margin:5px 0}
+@media(max-width:780px){body{padding:14px}.cols,.dark .cols{grid-template-columns:1fr}.dark,.card{padding:12px}.metrics strong{font-size:16px}.metrics div{padding:7px}section{padding:20px 0}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media print{button,#steps,#stage{display:none}#full{display:block}.card,.dark,li{break-inside:avoid}body{font-size:12px}*{print-color-adjust:exact}}
+canvas{width:100%;display:block;border-radius:8px} #budget{margin:16px 0} .bar{height:9px;background:linear-gradient(90deg,#201b51,#663acd,#dc72ac,#ffdf81);margin-top:12px} .metrics div{overflow-wrap:anywhere}</style>
+<header>MEMS　/　LIGHT MODULE　02　/　1S<button onclick="print()">列印完整製程</button></header>
+<h1>一顆 3.7 V 電池，驅動六顆 UV-A LED</h1>
+<p>鞋上模組以單節鋰聚合物電池供電，燈板裝在石英窗外。六顆燈共用一條恆流回路，驅動板自行升壓，使用時不需外接高壓電源。</p>
+<div class="metrics" id="budget"><div>整機平均耗電<strong id="watts"></strong></div><div>預估續航<strong id="hours"></strong></div><div>平均輻照度<strong id="mean"></strong></div></div>
+<div class="card"><div class="row"><small>設計目標　/　8 小時</small><div><button onclick="preset(45)">續航方案</button> <button onclick="preset(100)">全亮比較</button></div></div>
+<div class="cols"><div><div id="controls"></div></div><div><h3>TiO₂ 投影面　34 × 24 mm</h3><canvas id="map" width="340" height="240" aria-label="輻照度估算熱圖"></canvas><div class="bar"></div><div class="row note"><span>0</span><span id="peak"></span></div><p id="uniform"></p><small>色階依當前峰值調整，白圈為燈心投影。</small></div></div>
+<p class="hint" id="decide"></p><p id="path"></p><p id="amps"></p>
+<details><summary>試算方法與限制</summary><p>六顆燈分別放在 3 × 2 等分格中心。以半強度角 67.5° 擬合 I ∝ cosᵐθ，m = ln(0.5) / ln(cos 67.5°)。將每顆輻射通量按半球積分正規化，逐點疊加 I cosθ / r²，再乘上石英與其他光路損失的假設透過率 85%。模型以發光面到催化面的直線距離近似，未含折射、歧管遮蔽、V 槽反射與高溫衰減。這是投影面入射量，並非薄膜吸收量。</p>
+<p>平均輸入功率 = (6 × 3.5 V + 0.2 V) × 20 mA × 開燈時間比例 ÷ 0.85 ＋ 鼓風機支路 ＋ 15 mW 控制耗電。可用電量取標稱 Wh 的 85%，與驅動效率分開估算。鼓風機含驅動的平均功耗尚待量測。未納入老化、低溫、啟動浪湧與線損。</p></details></div>
+<div class="dark" id="unit"><div class="row"><small>01　/　裝配與電流方向</small><button id="switch" onclick="power()">關閉示意光</button></div>
+<div class="cols"><div><div id="top"></div><p>從石英側看向燈板。上排由左往右，下排由右往左，六顆串成一串。白色虛線示意傳統電流方向。</p></div><div><div id="cut"></div><p>A–A′ 沿上排切開。發光面朝下，熱量經焊墊與鋁基板往上傳。支架鎖在外殼，燈板不壓住石英。</p></div></div>
+<p class="note">圖中紫色代表不可見的 UV-A 光路，光錐、光強與圖層厚度僅供示意。開關只控制網頁動畫。</p></div>
+<section><small>02　/　POWER & ROUTING</small><h2>從電池到燈板，只要兩條 LED 線</h2>
+<div class="cols"><div class="card"><div id="route"></div><p class="note">電力分配示意，三個支路各有穩壓或驅動電路。升壓只供燈串使用。</p></div>
+<div><h3>單節電池與保護</h3><p>候選為帶保護的 3.7 V、1200 mAh 鋰聚合物電池組，標稱 4.44 Wh。電池放在鞋外側有防壓硬殼的可拆模組，避開鞋底彎折、汗水及燈板熱源。採用配套單節充電器，卸下後充電。</p>
+<p>設計供電區間為負載下 3.2–4.2 V，另設欠壓關機與遲滯。選型需核對電芯放電額定、保護板、連接器及整機啟動電流。不可將電芯直接接 LED。</p>
+<h3>升壓恆流</h3><p>TI TPS61165 支援 3–18 V 輸入。六顆典型 3.5 V 串聯，加 0.2 V 回授，工作點約 21.2 V。若單顆達 4.0 V，則約 24.2 V。這是板內電壓，須絕緣防汗並隔離接點。</p></div></div>
+<div class="card" style="margin-top:18px"><h3>走線與控制</h3><ol><li>受保護電池正端經硬體電源開關到 VIN 及電感。電感另一端接 SW 與肖特基陽極，陰極接 VOUT。輸入、輸出電容就近回地，縮小高頻迴路。</li>
+<li>VOUT → J2+ → D1 至 D6 → J2− → FB → 10 Ω → GND。由 0.2 V / 10 Ω 設定導通電流 20 mA。J2− 不可直接接地，FB 使用獨立感測走線。</li>
+<li>採整段開關控制。預設每分鐘亮 27 秒、滅 33 秒，鼓風機持續換氣。每次點亮保持 20 mA，避免把調低電流當成光通量等比例下降。CTRL 依原廠啟動時序控制。開蓋、過溫或異常時由硬體切斷 LED 支路。</li>
+<li>燈心距 11.33 × 12 mm，鋁基板單面蛇形走線，燈板 NTC 另接兩線。確認輸出元件耐壓涵蓋開路保護瞬態，再依原廠建議選定電感、二極體與電容。此圖未達可製板狀態。</li></ol></div></section>
+<section><small>03　/　LED SELECTION</small><h2>用原廠輻射通量估算光量</h2><p>Vishay VLMU1610-365-135 為 1.6 × 1.6 mm 的 UV-A 燈珠。20 mA 時峰值波長典型 367 nm、範圍 362.5–370 nm，單顆輻射通量 14–26 mW，典型 23 mW。六顆亮起時共消耗約 420 mW 電功率，典型發出 138 mW 紫外光。若限定 365 nm，須向供應商指定波長分組。</p><p>先用續航限制訂出照明預算。若要比較不同設計，先量石英下的最低與平均輻照度，再檢查同流量下的氣體去除量與副產物。沒有證據能把某個入射光量直接換算成鞋內除臭率。</p></section>
+<section><small>04　/　WAVELENGTH</small><div class="cols"><div><h2>為什麼先選 365 nm？</h2><p>若薄膜主要為銳鈦礦相 TiO₂，可先用約 3.2 eV 的能隙估算，吸收邊約 388 nm。365 nm 光子的能量約 3.40 eV，足以跨過這個理想能隙。</p><p>接近吸收邊時，實際薄膜的晶相、缺陷與厚度都會影響吸收。選定波長後還要看有多少光穿過石英到達催化層。</p></div>
+<div class="card"><div class="row"><b>比較候選波長</b><output id="nm"></output></div><input id="wave" aria-label="波長" type="range" min="350" max="410" value="367"><div id="choices"></div><p id="energy"></p><p class="note">E ≈ 1240 / λ。這是不同燈珠的比較，同一顆 LED 無法靠調電壓自由換色。</p></div></div></section>
+<section><small>05　/　EPITAXY</small><h2>如果要從晶圓做出 UV-A LED</h2><div class="cols"><div class="card"><div id="epi"></div><p class="note">以文獻中的 365 nm 氮化物 LED 為例，省略部分緩衝層與反射結構。此圖不代表商用燈珠內部配方。</p></div>
+<div><ol><li><b>磊晶</b>　在藍寶石基板上以 MOCVD 生長緩衝層與 n 型 AlGaN。</li><li><b>建立發光區</b>　交替生長量子井與障壁。調整 Al、In 組成、井寬與應變，使躍遷能量接近 3.40 eV。再長電子阻擋層與 p 型接觸層。</li><li><b>定義電極</b>　微影及乾蝕刻形成台面，露出 n 層，分別製作 p、n 金屬接點，鈍化並開焊墊窗口。</li><li><b>分選與封裝</b>　施加正向電流，電子與電洞在量子井復合發光。以光譜儀確認峰值、光功率與分布，再分晶、固晶、接線及封裝。</li></ol></div></div>
+<section><small>06　/　MODULE FABRICATION</small><h2>燈板如何製作與裝配？</h2><div id="steps"></div><div class="card cols" id="stage"><div id="fab"></div><div id="desc"></div></div><ol id="full"></ol></section>
+<section><h2>怎麼判斷燈板合不合適？</h2><p>在遮光治具中，於石英下方的催化面位置量測 UV-A 輻照度，至少比對中心、四角、燈珠正下方與燈間。用最小值／平均值比較均勻度，同時記錄平均值、輸入功率和溫升。若中心亮、邊緣暗，先試調燈距或排列。</p><p>以六顆全亮檢查穩態溫度，依原廠熱阻與焊點溫度估算接面溫度。驗證遮光、漏光、開蓋斷電與過溫保護後再評估使用。UV-A 可能傷害眼睛與皮膚，避免裸燈直視與直接照射。</p><p class="note">目前為課程設計提案。尚無催化反應所需的目標輻照度、實測光譜、熱測試或除臭數據，六顆為穿戴式評估起點。</p></section>
+<footer><b>資料依據</b>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8036967/">TiO₂ 光吸收、能隙與載子行為</a>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6631278/">365 nm UV LED 磊晶與量子井研究</a>
+<a href="https://www.mouser.com/datasheet/2/427/vlmu1610-365-135-1767484.pdf">Vishay｜VLMU1610-365-135 光電參數，第 1–2 頁</a><a href="https://www.ti.com/lit/ds/symlink/tps61165.pdf">TI｜TPS61165 升壓恆流電路與回授</a><a href="https://www.adafruit.com/product/258">Adafruit｜3.7 V、1200 mAh 電池容量參考</a>
+<a href="https://www.fda.gov/radiation-emitting-products/tanning/ultraviolet-uv-radiation">FDA 紫外線暴露風險</a></footer>
+<script>
+const $=id=>document.getElementById(id),r=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'"/>',t=(x,y,v)=>'<text x="'+x+'" y="'+y+'">'+v+'</text>',p=(d,c,w=3,f='none')=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>',svg=(s,h=365)=>'<svg viewBox="0 0 560 '+h+'" role="img">'+s+'</svg>',cu='#eda562',al='#91a9bd',uv='#b095ff',g='#4ed3b4',ink='#242f4c',q='#8ccfdb'
+function power(){$('switch').textContent=$('unit').classList.toggle('off')?'開啟示意光':'關閉示意光'}
+let a=t(280,25,'LED 焊接面　／　6 串 1 路')+r(52,44,456,261,'#204757'),b=t(280,25,'熱量向外殼傳導 ↑')+r(50,52,460,28,al)+r(50,80,460,12,g)+r(50,92,460,8,cu)+r(40,225,480,24,q)+r(40,252,480,35,'#294e66')+r(40,290,480,7,g)+r(40,299,480,27,al)+t(280,277,'氣體反應腔')+t(280,350,'TiO₂ / Si')
+let wire='M52 110 H470 V236 H52';a+=p(wire,cu,9)+'<path class="current" d="'+wire+'" fill="none" stroke="white" stroke-width="3"/>'+t(25,115,'+')+t(25,242,'−')
+for(let i=0;i<6;i++){let x=130+(i<3?i:5-i)*150,y=i<3?110:236;a+=r(x-24,y-24,48,48,al)+r(x-18,y-18,36,36,ink)+'<g class="ray">'+r(x-12,y-12,24,24,uv)+'</g>'+t(x,y+47,'D'+(i+1));if(i<3)b+=r(x-18,100,36,24,'#cec7e1')+'<g class="ray">'+p('M'+(x-12)+' 124 l-72 164 h168 l-72 -164Z',uv,1,'#ae8aff44')+'</g>'}
+a+='<path d="M52 110 H508" stroke="white" stroke-dasharray="5 7"/>'+t(32,94,'A')+t(527,94,'A′')+t(280,344,'中心間距 11.33 × 12 mm')
+$('top').innerHTML=svg(a);$('cut').innerHTML=svg(b)
+$('choices').innerHTML=[365,385,395,405].map(n=>'<button onclick="choose('+n+')">'+n+'</button>').join(' ')
+function choose(n){$('wave').value=n;$('nm').textContent=n+' nm';$('energy').textContent=(1240/n).toFixed(3)+' eV　'+(1240/n>=3.2?'達到 3.2 eV 參考門檻':'低於 3.2 eV 參考門檻')}
+$('wave').oninput=e=>choose(+e.target.value);choose(367)
+let ep=r(35,270,490,52,'#c6deeb')+t(280,302,'藍寶石與緩衝層')+r(35,198,490,70,'#91d3e4')+t(280,243,'n-AlGaN　電子 ↑')+r(35,68,356,39,'#f0bacb')+t(213,95,'p 型層　電洞 ↓')+r(35,109,356,24,'#ecd9af')+t(213,127,'電子阻擋層')+r(55,41,123,25,cu)+t(116,30,'p 接點')+r(407,167,107,29,cu)+t(459,155,'n 接點')
+for(let i=0;i<5;i++)ep+=r(35,135+i*12,356,9,uv)
+$('epi').innerHTML=svg(ep+t(210,171,'多重量子井　→　365 nm'),333)
+let circuit=r(135,10,290,46,'#ded9fa')+t(280,40,'1S Li-Po　3.7 V')+p('M280 56 V120 M90 177 V120 H470 V177 M280 120 V177',ink)+r(172,76,216,37,'#c2e5dc')+t(280,101,'保護與欠壓關機')
+;[90,280,470].forEach((x,i)=>circuit+=r(x-82,177,164,48,'#ded9fa')+t(x,207,['TPS61165','低壓穩壓','鼓風機驅動'][i])+p('M'+x+' 225 v38',ink)+r(x-82,263,164,43,'#bfe9da')+t(x,291,['6 LED / 20 mA','MCU + NTC','壓電鼓風機'][i]))
+$('route').innerHTML=svg(circuit,320)
+const cfg=[['d','每分鐘亮燈比例',10,100,5,45,'%'],['h','燈面到催化面',3,12,1,6,' mm'],['flux','單顆輻射通量',14,26,1,23,' mW'],['pump','鼓風機含驅動',0,600,25,200,' mW'],['cap','電池標稱容量',500,2500,100,1200,' mAh']]
+$('controls').innerHTML=cfg.map(([id,name,min,max,step,v])=>'<label>'+name+'　<output id="o'+id+'"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>').join('')
+function preset(d){for(let [id,,,,,v] of cfg)$(id).value=id==='d'?d:v;calc()}
+function calc(){
+let [d,h,f,b,c]=cfg.map(([id,,,,,,u])=>{let v=+$(id).value;$('o'+id).textContent=v+u;return v})
+d/=100;let w=.424*d/.85+b/1000+.015,wh=3.7*c*.00085,limit=(wh/8-b/1000-.015)*.85/.424
+let ctx=$('map').getContext('2d'),m=Math.log(.5)/Math.log(Math.cos(67.5*Math.PI/180)),arr=[],sum=0
+for(let j=0;j<48;j++)for(let i=0;i<68;i++){let z=0;for(let x of [34/6,17,34*5/6])for(let y of [6,18]){let rr=(i/2+.25-x)**2+(j/2+.25-y)**2+h*h;z+=(m+1)/(2*Math.PI)*(h/Math.sqrt(rr))**(m+1)/rr*100*f*d*.85}arr.push(z);sum+=z}
+let avg=sum/arr.length,max=Math.max(...arr),min=Math.min(...arr),colors=[[32,27,81],[102,58,205],[220,114,172],[255,223,129]]
+arr.forEach((z,k)=>{let v=z/max*3,i=Math.min(2,Math.floor(v));ctx.fillStyle='rgb('+colors[i].map((a,j)=>Math.round(a+(colors[i+1][j]-a)*(v-i))).join(',')+')';ctx.fillRect(k%68*5,Math.floor(k/68)*5,5,5)})
+for(let x of [340/6,170,340*5/6])for(let y of [60,180]){ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.strokeStyle='white';ctx.stroke()}
+$('watts').textContent=w.toFixed(3)+' W';$('hours').textContent=(wh/w).toFixed(2)+' 小時';$('mean').textContent=avg.toFixed(2)+' mW/cm²';$('peak').textContent=max.toFixed(2)+' mW/cm²'
+$('uniform').textContent='網格最低值 '+min.toFixed(2)+' mW/cm²　最低／平均 '+(min/avg*100).toFixed(0)+'%'
+$('decide').textContent='每分鐘亮 '+Math.round(d*60)+' 秒。'+(limit<.1?'此負載下最低設定也無法維持 8 小時。':'若以 8 小時為目標，亮燈比例上限約 '+Math.min(100,Math.floor(limit*100))+'%。'+(limit<d?'目前超出預算。':'目前在預算內。'))
+$('path').textContent='六顆平均發光 '+(6*f*d).toFixed(1)+' mW → 預估落在反應區 '+(avg*8.16).toFixed(1)+' mW。每小時平均入射劑量 '+(avg*3.6).toFixed(2)+' J/cm²。'
+$('amps').textContent='電池可用 '+wh.toFixed(2)+' Wh，3.7 V 平均約 '+Math.round(w/3.7*1000)+' mA。3.2 V 亮燈期間整機約 '+Math.round((.424/.85+b/1000+.015)/3.2*1000)+' mA，未計浪湧。'
+}
+for(let [id] of cfg)$(id).oninput=calc;preset(45)
+const steps=[['備料','選用鋁基覆銅板，從上至下為銅箔、導熱絕緣層及鋁基。核對原廠封裝尺寸與極性。'],['轉印','覆乾膜、曝光、顯影，保留焊墊和導線上方的抗蝕膜。'],['蝕刻','移除裸露銅，再去除抗蝕膜。檢查燈串與鋁基之間的絕緣。'],['阻焊','印製阻焊層，電極與熱墊開窗，焊墊表面處理後檢查平整度。'],['貼片','鋼網印錫膏，依極性放置燈珠。按 LED 與錫膏允許的回焊曲線焊接，檢查虛焊及熱墊空洞。'],['接線','另製驅動板，接上一組正負端與溫度線。先以假負載驗證恆流輸出和開蓋斷電。'],['散熱','鋁背面經導熱介面貼合散熱器，均勻鎖固並檢查翹曲。'],['裝配','將燈面朝下，固定到獨立支架，以量規確認燈距。裝妥遮光罩後檢查漏光、光譜、輻照度和溫升。']]
+$('steps').innerHTML=steps.map((s,i)=>'<button id="s'+i+'" onclick="step('+i+')">'+(i+1)+' '+s[0]+'</button>').join('')
+$('full').innerHTML=steps.map(s=>'<li><b>'+s[0]+'</b>　'+s[1]+'</li>').join('')
+function step(n){steps.forEach((s,i)=>$('s'+i).classList.toggle('on',i===n));$('desc').innerHTML='<h3>0'+(n+1)+'　'+steps[n][0]+'</h3>'+steps[n][1];let f=r(55,172,450,42,al)+r(55,159,450,12,'#adcbd0')+t(280,199,'鋁基板');if(n<2)f+=r(55,145,450,14,cu);for(let x of [145,280,415]){if(n===1)f+=r(x-54,132,108,13,uv);if(n>=2)f+=r(x-54,145,108,14,cu);if(n>=3)f+=r(x-54,136,24,9,g)+r(x+30,136,24,9,g);if(n>=4)f+=r(x-29,115,58,29,'#d9dcf2')+r(x-19,102,38,13,uv)}
+if(n>=5)f+=p('M91 152 H22 V80 H75',ink)+t(116,85,'驅動板')
+if(n>=6)f+=r(55,215,450,10,g)+r(55,225,450,32,'#9ba9b0')+t(280,248,'散熱器')
+if(n===7)f+=r(100,36,360,25,q)+t(280,54,'石英窗')
+$('fab').innerHTML=svg(f+t(280,290,'製程示意　／　焊接面朝上，裝機時翻轉'),305)}
+step(0)
+</script></html>

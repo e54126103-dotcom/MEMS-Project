@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TiO₂ 微流道 V2｜懸空石英蓋與分流尖</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#162c30;font:16px/1.75 "PingFang TC","Microsoft JhengHei",sans-serif}main{max-width:1220px;margin:auto;padding:26px 4% 70px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding-bottom:14px;border-bottom:1px solid #ced9d4}b,small,a{color:#006e60}small,header b{font: bold 13px/1.5 monospace;letter-spacing:1px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(26px,4vw,43px);letter-spacing:-1px;margin:24px 0 0}h2{line-height:1.35;font-size:26px}button{border:1px solid #ccd9d4;border-radius:8px;padding:8px 13px;background:white;color:inherit;font:inherit;cursor:pointer}button:hover{border-color:#006e60}button:disabled{opacity:.4;cursor:default}button.on,#next{background:#086457;color:white}nav{justify-content:flex-start;overflow:auto;margin:22px 0 12px;padding-bottom:5px;gap:6px}nav button{white-space:nowrap;font-size:14px;padding:8px 12px;flex:1}.grid{display:grid;grid-template-columns:1.85fr 1fr;background:white;border-radius:15px;border:1px solid #d5dfd9;overflow:hidden}figure{margin:0;padding:20px;align-self:center}aside{padding:26px;background:#e5f0eb}aside p{margin:12px 0 16px}aside small{display:block;margin-bottom:14px}aside div{border-top:1px solid #b4cec4;padding-top:12px;font-size:15px}svg{width:100%;display:block}svg text{font:600 18px sans-serif;fill:#233e46}figcaption{font-size:13px;display:flex;flex-wrap:wrap;gap:6px 15px}i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px}.control{margin:15px 0 34px}.control span{flex:1;text-align:center;font-size:14px}.control button{min-width:100px}section{border-top:1px solid #c2d2ca;padding:28px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}input{width:100%;accent-color:#006e60}summary{cursor:pointer;font-weight:bold}details{padding:10px 0}details p{margin-top:10px}a{overflow-wrap:anywhere}.note{font-size:14px;color:#51666a}#print{display:none}article{break-inside:avoid;margin-bottom:18px}article svg{max-width:470px}article h3{margin-top:14px}output{font-weight:bold;color:#006e60}
+@media(max-width:780px){.grid,.cols{grid-template-columns:1fr;gap:0}figure,aside{padding:16px}main{padding:16px}h2{font-size:22px}.control span{font-size:12px}header b{font-size:11px}.control button{min-width:80px;padding:7px}header button{font-size:13px}.cols>div{margin-bottom:18px}}
+@media print{main{padding:0}body{font-size:12px;background:white}button,nav,.grid,.control,input,#all{display:none!important}#print{display:block}article{border-top:1px solid #ccc;display:grid;grid-template-columns:1.2fr 1fr;gap:15px;align-items:center}section{break-inside:avoid}*{print-color-adjust:exact}}
+.flow{stroke-dasharray:6 14;animation:move 1.7s linear infinite;stroke-linecap:round}@keyframes move{to{stroke-dashoffset:-80}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}.hero{margin:22px 0 30px;border-radius:18px;padding:22px;background:white;border:1px solid #dae4df}.hero h2{margin-top:6px}.hero .cols{grid-template-columns:1.5fr 1fr;align-items:center}.stats{background:#e3f2ed;padding:12px 16px;border-radius:10px;margin:10px 0}#split{background:#f2f8fb;border-radius:12px}.hero button{font-size:14px;margin:4px 4px 4px 0}.hero a{display:inline-block;padding:4px}#process{scroll-margin-top:18px}@media(max-width:780px){.hero .cols{grid-template-columns:1fr}.hero{padding:13px}}@media print{.hero{break-inside:avoid}.flow{animation:none}}</style>
+<main><header><b>MEMS  /  MICROFABRICATION   ·   02</b><button onclick="print()">列印完整流程</button></header>
+<h1>TiO₂ 薄膜與 V 型氣體微流道</h1><p>先用微影定義槽口，利用矽晶面形成斜壁，再讓 TiO₂ 覆蓋槽壁。石英蓋由外框支撐，讓槽間平台也能接觸氣體。</p>
+<div class="hero"><small>V2　/　A–A′ 橫截面</small><h2>石英蓋抬高後，氣體可以跨槽流動</h2>
+<div class="cols"><div><div id="cross"></div><div class="note">金色為外框限高片，綠色為 TiO₂。藍色圓點表示沿長槽迎面流動的氣體。圖中間隙與膜厚放大。</div></div><div>
+<label for="gap">蓋板淨間隙 g　<output id="read"></output></label><input id="gap" type="range" min="0" max="60" value="20" step="5">
+<button onclick="setGap(0)">貼合對照</button><button onclick="setGap(20)">20 µm</button><button onclick="setGap(40)">40 µm</button>
+<div id="result" class="stats"></div><p class="note">固定槽深 40 µm、節距 160 µm。截面占比只描述空間大小，不能當作流量分配或除臭率。</p></div></div></div>
+<div class="hero"><small>V2　/　入口俯視圖</small><h2>在來流前端加入橋墩式分流尖</h2>
+<div class="cols"><div><div id="split"></div><div class="note">藍色虛線為預期氣路示意，動畫速度沒有物理意義。</div></div>
+<div><button id="nose" onclick="bridge(true)">圓鼻分流尖</button><button id="flat" onclick="bridge(false)">平頭對照</button><p id="change"></p>
+<p>先在反應區外把入口分成左右兩路，每路再分三支。中央設一個主尖，每側再設兩個小尖，共五個。分流尖與隔牆連成一體，避開受光區。</p>
+<a href="#process">看 14 步製程 ↓</a>　<a href="#route">看完整氣路 ↓</a></div></div></div><h2 id="process">從矽晶圓到懸空上蓋</h2><p class="note">封裝圖採用 g = 20 µm。第 13、14 步說明分流尖、間隔框與密封方式。</p><nav id="steps" aria-label="製程步驟"></nav><div class="grid"><figure><small id="label"></small><div id="drawing"></div><figcaption id="legend"></figcaption></figure><aside id="info" aria-live="polite"></aside></div>
+<div class="row control"><button id="prev">← 上一步</button><span id="counter"></span><button id="next">下一步 →</button></div>
+<div id="print"></div>
+<section class="cols"><div><small>01 / MASK DESIGN</small><h2>光罩開口決定 V 槽深度</h2><p>Si(100) 的慢蝕刻 {111} 面與表面夾角約 54.74°。兩側相交時，槽底夾角約 70.53°。槽深 d = W / √2，W 是矽表面的實際開口。</p>
+<label for="depth">調整目標深度　<output id="d"></output></label><input type="range" id="depth" min="25" max="100" value="40"><div id="numbers"></div><button onclick="document.getElementById('depth').value=40;calc()">回到 40 µm</button></div>
+<div><div id="shape"></div><p id="area"></p><p class="note">滑桿只改變此處的試算。固定節距為 160 µm，忽略圓角、側蝕及膜厚。綠線表示有鍍膜的斜壁與平台。</p></div></section>
+<section id="route"><small>02 / GAS PATH</small><h2>六支進氣，五支排氣</h2><div class="cols"><div id="plan"></div><div><p>分流區位於周邊的密封帶內。六個出口接上石英蓋下方的六條進氣支管，五條排氣支管在對側匯流。34 × 24 mm 區域內保留 150 條 V 槽。支管寬 0.36 mm，相鄰進排氣口之間約 3 mm。</p>
+<p>分流尖下方以外框的實心密封肋封底，氣體到達反應區才進入共用間隙。入口與出口總管需隔開，避免氣體沿邊緣直接排出。</p>
+<p><b>需驗證的問題</b>　外側兩支只供應單邊，內側四支供應雙邊。若希望十段流量相同，六支的目標比例為 1∶2∶2∶2∶2∶1。先保留外支縮口的調整空間。</p></div></div>
+<details open><summary>分流尖的尺寸與驗證方法</summary><p>第一版將局部分岔前的通道寬設為 B，尖端圓角半徑暫取 0.08 B，突出長度 0.6 B。例如 B = 1 mm 時，半徑 80 µm、長度 600 µm。各處按當地寬度調整。先檢查最窄通道，避免尖端擠壓流通面積。這些是試畫尺寸。</p>
+<p>固定槽深、間隙、支管最小截面及總流量，比較平頭與圓鼻版的總壓降、十段流量變異係數及槽底低速區。再掃描 10、20、40 µm 的蓋板間隙。分流尖可能導引轉彎，也可能增加阻力。尚未進行 CFD 或實測。</p>
+<p>舊版 1.69 kPa 只適用於封閉三角槽的理想模型。新設計有共用間隙，氣體可在上方通過，實際停留時間和壓降需重新求解。</p></details></section>
+<section><small>03 / DESIGN REVIEW</small><h2>為什麼原來的寬淺 V 槽要改尺寸？</h2>
+<p>原案開口 160 µm、深 40 µm，斜面只有 26.57°。若在 Si(100) 開同樣寬的窗口，KOH 蝕刻到 40 µm 時仍有約 103.4 µm 寬的平底。繼續蝕刻至尖底則深約 113.1 µm，且原節距沒有留下槽間平台。</p>
+<p><b>若必須保留寬淺斜面</b>，可用灰階微影製作有高度差的光阻，再以 RIE 將輪廓轉移到矽。需校正曝光劑量、光阻厚度與蝕刻選擇比，另留外框密封帶。此方案尚未驗證 40 µm 的轉印深度。</p>
+<p><b>若優先增加有效面積</b>，可在同一節距將深度提高到 80 µm，開口約 113.1 µm，平台剩 46.9 µm。加上可接觸氣體的平台，幾何面積約為原平面的 1.52 倍，仍需檢查光照、氣體傳質和接合品質。面積比無法直接換算成除臭率。</p></section>
+<details id="all"><summary>展開全部步驟與截面圖</summary><div id="list"></div></details>
+<section class="note"><h3>課堂依據與延伸查核</h3>劉浩志老師《Quick Review of CMOS Fabrication》PDF 第 4–7 頁，尤其圖 2-6 至 2-9。沿用矽晶圓、氧化層、氮化矽、光阻與圖案轉移順序。課堂的隔離溝槽後續會填入氧化物並平坦化，本設計保留空腔供氣體流通。晶向蝕刻、催化層與封裝屬於專題延伸。<p>
+<a href="https://ntrs.nasa.gov/api/citations/19800020656/downloads/19800020656.pdf#page=32">NASA｜矽 V 槽</a>　<a href="https://backend.orbit.dtu.dk/ws/portalfiles/portal/409819954/THESIS-105.pdf#page=62">DTU｜晶面與遮罩</a>　<a href="https://www.sciencedirect.com/science/article/abs/pii/S0920586114006920">TiO₂／Si 的 ALD 光催化研究</a>　<a href="https://patents.google.com/patent/WO2004042303A2/en">交錯歧管先例</a>　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11256748/">灰階微影與 RIE 轉印</a></p>製程設計草案，膜厚、溫度與封裝方式均需依設備驗證。尚未實作或量測除臭效果。</section></main>
+<script>
+const S=[
+['基板','選定矽晶向','清洗 Si(100) 晶圓，標示面內的 ⟨110⟩ 方向。將長槽的長邊沿這個方向排列，讓慢蝕刻面形成對稱側壁。','先用晶向測試圖形確認對準方向。矽片厚度暫定 500 µm。','講義 p.4'],
+['氧化','熱氧化形成墊層','在矽片兩面生長薄 SiO₂。它位於矽與下一層氮化矽之間，作為應力緩衝層。','檢查氧化層厚度與表面潔淨度。圖中省略背面膜層。','講義 pp.4–5'],
+['硬罩','沉積氮化矽硬遮罩','以 LPCVD 在兩面沉積 Si₃N₄，保護後續不希望被 KOH 蝕刻的矽。','確認硬罩無針孔，背面與邊緣保持完整。','講義 pp.4–5'],
+['光阻','旋塗正光阻','正面旋塗正光阻並軟烤。光阻接收光罩圖案，之後只需撐過硬遮罩的圖案轉移。','檢查膜厚、氣泡與邊緣堆膠。','講義 p.4'],
+['曝光','對準 M1 光罩並曝光','長條透光區對準 ⟨110⟩，以紫外光曝光。正光阻的受光區會在顯影時溶解。','槽口目標 56.6 µm，節距 160 µm。光罩尺寸需依顯影與蝕刻偏差補償。','講義 pp.4–5'],
+['顯影','打開光阻窗口','顯影後，受光的長條區露出氮化矽。截面中每個開口沿紙面前後延伸成一條槽。','量測線寬與間距，確認開口底部無殘膠。','講義 p.5'],
+['轉印','將圖案轉移到硬罩','用反應性離子蝕刻（RIE）依序打開 Si₃N₄ 和 SiO₂，露出矽。保留光阻覆蓋區下方的硬罩。','控制終點，避免過度蝕刻矽。檢查實際窗口寬度。','講義 p.6 圖 2-6 延伸'],
+['去光阻','移除剩餘光阻','去除正光阻並清潔開口。後續由氮化矽硬遮罩承受濕蝕刻。','確認遮罩完整且窗口露出乾淨的矽。','講義 pp.5–6 延伸'],
+['濕蝕刻','讓斜壁沿晶面形成','在核准的濕製程設備中進行 KOH 非等向性蝕刻。蝕刻較慢的 {111} 面逐漸露出，中間仍有平底。','圖示為中途截面。用測試片校正蝕刻時間，晶面不會完全停止蝕刻。','MEMS 延伸'],
+['成槽','讓兩側斜面相交','兩側 {111} 面在約 40 µm 深處相交，得到尖底 V 槽。結束蝕刻並沖洗乾燥。','檢查尖底、側蝕與端部形狀。槽的兩端需延伸到支管下方，外圍保留完整封邊。','MEMS 延伸'],
+['去罩','移除氮化矽與墊層','先移除 Si₃N₄，再移除 SiO₂，清潔並量測矽槽。保留空腔，不回填氧化物。','量測槽深、側壁角和平台平整度。必要時另製截面測試片。','與講義圖 2-8、2-9 分流'],
+['鍍膜','讓 TiO₂ 貼合兩側斜壁','以原子層沉積（ALD）形成連續的 TiO₂ 薄膜，初選 50–100 nm。可從 200–250 °C 的文獻條件評估銳鈦礦相。','量測膜厚並驗證晶相。平台也會鍍膜，須避免組裝時擦傷鍍膜。','催化層設計'],
+['上蓋','在石英蓋內側保留分流尖','M2 光罩畫出進排氣支管與分岔輪廓。用硬罩保護隔牆和圓鼻尖，乾蝕刻其周圍的石英，留下連續凸肋。M3 定位進出口通孔。','分流區設在反應區外。確認尖端圓角、支管深度與對位公差，分流肋須對準下框密封肋。','封裝設計'],
+['封裝','外框限高，保留共用氣隙','在反應區外放硬質限高片，控制石英蓋底面與鍍膜平台相距 20 µm。周邊另設密封槽，分流區以配合隔牆的密封肋阻止串流。','量測夾緊後的最小間隙。若蓋板撓度、翹曲與公差總和接近 20 µm，須提高間隙或加厚上蓋。','系統整合']];
+const $=s=>document.getElementById(s),C=['#8398ae','#80d4ec','#394575','#f3a14b','#008671','#b9e7ec','#1473b6'],names=['Si','SiO₂','Si₃N₄','正光阻','TiO₂','石英','氣流'];
+const R=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>',T=(x,y,s)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+s+'</text>',P=(d,c,w=2,f='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+f+'"/>',svg=(s,h=340)=>'<svg viewBox="0 0 720 '+h+'" role="img">'+s+'</svg>',X=[160,360,560],a=35.355;
+function draw(n){
+let z=n==8?25:n>=9?50:0, k=z/Math.SQRT2,top='M60 170'+X.map(x=>' H'+(x-a)+' l'+k+' '+z+' H'+(x+a-k)+' L'+(x+a)+' 170').join('')+' H660';
+let s=P(top+' V304 H60 Z',C[0],1,'#b6c5d3')+T(360,273,'Si (100)');
+function film(y,h,c,split){let r='',l=60;for(let x of X){if(split)r+=R(l,y,x-a-l,h,c);l=x+a}return split?r+R(l,y,660-l,h,c):R(60,y,600,h,c)}
+if(n>0&&n<10)s+=film(160,10,C[1],n>=6);
+if(n>1&&n<10)s+=film(145,15,C[2],n>=6);
+if(n>2&&n<7)s+=film(115,30,C[3],n>=5);
+if(n==4){s+=film(67,11,'#233b48',true);for(let x of X)s+=R(x-a,38,a*2,107,'#ffdd8288')+T(x,31,'UV ↓')}
+else if(n<8)s+=T(360,71,['⟨110⟩ 長槽方向垂直於截面','SiO₂  /  熱氧化','Si₃N₄  /  LPCVD','正光阻  /  Spin coating','','曝光區移除','蝕刻至矽表面','硬遮罩保留'][n]);
+if(n==8||n==9)for(let x of X)s+=T(x,80,'KOH')+T(x,115,'↓');
+if(n==10)s+=T(360,82,'{111}   /   54.74°')+P('M360 96 L337 185','#22575d');
+if(n>=11)s+=P(top,C[4],5);
+if(n==11)s+=T(360,95,'TiO₂   /   50–100 nm')+P('M360 105 L337 186',C[4]);
+if(n>=12){let y=n==12?40:100;s+=R(60,y,600,42,C[5])+T(360,y+28,'石英蓋');if(n==12)s+=T(360,125,'↓  對準外框  ↓');else{s+=R(60,142,38,26,'#c99240')+R(622,142,38,26,'#c99240')+T(360,55,'UV-A  ↓')+T(360,162,'g = 20 µm');for(let x of X)s+='<circle cx="'+x+'" cy="183" r="8" fill="white" stroke="#1473b6" stroke-width="2"/><circle cx="'+x+'" cy="183" r="3" fill="#1473b6"/>'}}
+return svg(s)}
+let idx=0;
+function show(n){idx=Math.max(0,Math.min(S.length-1,n));let [name,title,p,check,ref]=S[idx];$('drawing').innerHTML=draw(idx);$('info').innerHTML='<small>'+ref+'</small><h2>'+title+'</h2><p>'+p+'</p><div><b>確認重點</b><br>'+check+'</div>';$('label').textContent='A–A′  /  橫截面  ·  膜厚放大示意';$('counter').textContent=(idx+1)+' / 14　'+(idx===13?'圓點表示氣流迎面而來':'鍵盤 ← → 切換');$('prev').disabled=!idx;$('next').disabled=idx===13;let items=[0,idx>0&&idx<10,idx>1&&idx<10,idx>2&&idx<7,idx>=11,idx>=12,idx===13];$('legend').innerHTML=names.map((v,i)=>!i||items[i]?'<span><i style="background:'+C[i]+'"></i>'+v+'</span>':'').join('');[...$('steps').children].forEach((e,i)=>{e.classList.toggle('on',i===idx);e.setAttribute('aria-pressed',String(i===idx));if(i===idx)$('steps').scrollLeft=e.offsetLeft-$('steps').offsetLeft-$('steps').clientWidth/2+e.clientWidth/2})}
+$('steps').innerHTML=S.map((s,i)=>'<button onclick="show('+i+')">'+s[0]+'</button>').join('');$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);document.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)};show(0);
+$('list').innerHTML=$('print').innerHTML=S.map((s,i)=>'<article>'+draw(i)+'<div><h3>'+(i+1)+'　'+s[1]+'</h3>'+s[2]+'<p><b>確認</b>　'+s[3]+'</p></div></article>').join('');
+function calc(){let d=+$('depth').value,w=d*Math.SQRT2,b=w*1.5,h=d*3;$('d').textContent=d+' µm';$('numbers').textContent='開口 '+w.toFixed(1)+' µm　平台 '+(160-w).toFixed(1)+' µm';$('shape').innerHTML=svg(T(360,32,'←　160 µm　→')+P('M120 65 H'+(360-b)+' L360 '+(65+h)+' L'+(360+b)+' 65 H600 V390 H120Z','#a3b7c4',1,'#cdd9df')+P('M120 65 H'+(360-b)+' L360 '+(65+h)+' L'+(360+b)+' 65 H600',C[4],6)+T(360,58,w.toFixed(1)+' µm')+T(360,98,d+' µm'),400);$('area').textContent='懸空上蓋下，斜壁與平台的幾何面積合計為原平面的 '+((160-w+2*Math.hypot(w/2,d))/160*100).toFixed(1)+'%。光照與反應效率仍須另行評估。'}
+$('depth').oninput=calc;calc();
+function gapView(){
+let g=+$('gap').value,h=g*1.65,y=214-h,ar=160*g,v=40*40/Math.SQRT2;
+$('read').textContent=g+' µm';
+let profile='M45 217'+X.map(x=>' H'+(x-a)+' L'+x+' 267 L'+(x+a)+' 217').join('')+' H675';
+let s=R(45,y,630,64+h,'#e3f5fc')+P(profile+' V327 H45Z','#91adc2',1,'#bdccda')+P(profile,C[4],6)+T(360,306,'Si (100)')+R(45,y-47,630,47,C[5])+T(360,y-16,'石英蓋')+T(360,37,'UV-A    ↓    ↓    ↓');
+if(g>0)s+=R(45,y,37,h,'#cc9442')+R(638,y,37,h,'#cc9442');
+for(let x of [...X,...(g>=15?[260,460]:[])]){let cy=X.includes(x)?232:y+h/2;s+='<circle cx="'+x+'" cy="'+cy+'" r="8" fill="white" stroke="#1473b6" stroke-width="2"/><circle cx="'+x+'" cy="'+cy+'" r="3" fill="#1473b6"/>'}
+$('cross').innerHTML=svg(s);$('result').innerHTML='<b>每節距流通截面 '+Math.round(ar+v).toLocaleString()+' µm²</b><br>'+(g?'平台上方的共用間隙占 '+(100*ar/(ar+v)).toFixed(1)+'%。間隙越高，氣體越容易沿上方通過，槽底可能換氣不足。':'上蓋貼合平台時，各槽分開，平台表面被遮住。')+'<br>可接觸氣體的幾何面積約為平面的 '+(g?'125.9':'61.2')+'%。'}
+function setGap(v){$('gap').value=v;gapView()}$('gap').oninput=gapView;setGap(20)
+function stream(d){return '<path class="flow" d="'+d+'" fill="none" stroke="#0878a4" stroke-width="4"/>'}
+function bridge(on){
+$('nose').classList.toggle('on',on);$('flat').classList.toggle('on',!on);
+$('change').textContent=on?'尖端迎向來流，以小圓角銜接兩側斜面，引導氣體向左右轉彎。':'平頭隔牆保留相同出口，用來比對分流尖是否真的能改善流量分布。';
+let s=R(285,10,150,125,'#c4e6f4')+R(45,104,630,237,'#c4e6f4')+T(360,37,'進氣 ↓');
+function tip(x,y,w,h){return P('M'+(x-w)+' 341 V'+y+(on?' Q'+(x-w)+' '+(y-12)+' '+(x-5)+' '+(y-h)+' Q'+x+' '+(y-h-10)+' '+(x+5)+' '+(y-h)+' Q'+(x+w)+' '+(y-12)+' '+(x+w)+' '+y:' h'+2*w)+' V341 Z','#206a70',2,'#659b9d')}
+s+=tip(360,200,48,78);for(let x of [135,222,498,585])s+=tip(x,292,22,51);
+[79,179,275,445,541,641].forEach((x,i)=>{let q=i<3?-1:1,xx=360+q*(15+Math.abs(2.5-i)*13);s+=stream('M'+xx+' 50 V95 C'+xx+' 156 '+x+' 135 '+x+' 236 V331')+T(x,370,'IN '+(i+1))});
+$('split').innerHTML=svg(s,392)}
+bridge(true);
+let m=T(360,30,'分流區的六個出口');for(let y=100;y<292;y+=18)m+=R(50,y,620,11,'#e1efeb');
+m+=R(104,308,512,28,'#f9d7ae')+T(360,329,'排氣 ↓');
+for(let j=0;j<11;j++){let x=50+j*62;m+=R(x-8,j%2?93:68,16,j%2?215:225,j%2?'#cb6a28':'#217ea3');if(!(j%2))m+=T(x,62,'IN '+(1+j/2));if(j<10)for(let y of [126,198,270])m+=T(x+31,y,j%2?'←':'→')}
+$('plan').innerHTML=svg(m,355)+'<p class="note">俯視示意　藍色進氣，橙色排氣。水平線為 V 槽，僅畫出部分槽道。</p>'
+</script></html>

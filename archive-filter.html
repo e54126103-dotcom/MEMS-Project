@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="11/25 微奈米製程專題期中進度。鞋櫃前置濾網的 MEMS 壓差監測、商用品與成本對照。">
+<title>鞋櫃濾網什麼時候該洗？｜11/25 MEMS 期中報告</title>
+<style>
+/* Viewport foundation: nghiahsgs/skills-slides (MIT), https://github.com/nghiahsgs/skills-slides
+   Consulting Swiss / Arctic Frost adapted for Traditional Chinese and technical diagrams. */
+/* ==========================================================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   Include in EVERY presentation — this is the foundation that ensures
+   slides fill exactly one viewport height with no overflow or scrollbar.
+   ========================================================================== */
+
+/* --- Reset & Root --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    /* Prevent pull-to-refresh on mobile interfering with snap */
+    overscroll-behavior: none;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    /* Prevent FOUC on font load */
+    font-display: optional;
+}
+
+/* --- Core Slide Container --- */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;             /* dvh for mobile browser chrome awareness */
+    overflow: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;   /* Force stop on each slide (no accidental skip) */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* Prevent text selection during swipe */
+    user-select: none;
+}
+
+/* Allow text selection inside content areas */
+.slide-content, .slide-content * {
+    user-select: text;
+}
+
+/* --- Slide Content Wrapper --- */
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+    gap: var(--content-gap);
+    /* Prevent content from punching through slide bounds */
+    contain: layout style;
+}
+
+/* --- Design Token Scale --- */
+:root {
+    /* Typography: fluid scale from mobile to 4K */
+    --title-size:  clamp(1.5rem,  5vw,   4rem);
+    --h2-size:     clamp(1.25rem, 3.5vw, 2.5rem);
+    --h3-size:     clamp(1rem,    2.5vw, 1.75rem);
+    --body-size:   clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size:  clamp(0.65rem, 1vw,   0.875rem);
+    --label-size:  clamp(0.6rem,  0.9vw, 0.75rem);
+
+    /* Spacing: proportional to viewport */
+    --slide-padding:  clamp(1rem,   4vw,  4rem);
+    --content-gap:    clamp(0.5rem, 2vw,  2rem);
+    --element-gap:    clamp(0.25rem,1vw,  1rem);
+    --card-padding:   clamp(0.75rem,2vw,  2rem);
+
+    /* Radii */
+    --radius-sm:  clamp(4px,  0.5vw, 8px);
+    --radius-md:  clamp(8px,  1vw,   16px);
+    --radius-lg:  clamp(12px, 1.5vw, 24px);
+    --radius-xl:  clamp(16px, 2vw,   32px);
+
+    /* Borders */
+    --border-width: clamp(1px, 0.1vw, 2px);
+
+    /* Motion */
+    --transition-fast:   0.15s ease;
+    --transition-base:   0.3s ease;
+    --transition-slow:   0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- Typography Defaults (tokens applied) --- */
+h1, .title      { font-size: var(--title-size); line-height: 1.1; letter-spacing: -0.02em; }
+h2, .heading    { font-size: var(--h2-size);    line-height: 1.2; letter-spacing: -0.01em; }
+h3, .subheading { font-size: var(--h3-size);    line-height: 1.3; }
+p, li, .body    { font-size: var(--body-size);  line-height: 1.55; }
+small, .small   { font-size: var(--small-size); line-height: 1.4; }
+.label          { font-size: var(--label-size); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* --- Container Constraints --- */
+/* Prevent any card/box from overflowing its slide */
+.card,
+.container,
+.content-box,
+.panel {
+    max-width:  min(90vw, 1000px);
+    max-height: min(80vh, 700px);
+    overflow: hidden;
+}
+
+/* --- List Layouts --- */
+.feature-list,
+.bullet-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.4rem, 1vh, 1rem);
+    list-style: none;
+}
+
+.feature-list li,
+.bullet-list li {
+    font-size: var(--body-size);
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+}
+
+/* --- Grid System --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+    width: 100%;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* --- Image Handling --- */
+img,
+.image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+    display: block;
+}
+
+.image-fill img,
+.image-fill .image-container {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+
+/* Background image slides */
+.slide[data-bg-image] {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* --- Navigation UI --- */
+.nav-dots {
+    position: fixed;
+    right: clamp(0.75rem, 2vw, 1.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 100;
+}
+
+.nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.3;
+    cursor: pointer;
+    transition: var(--transition-base);
+    transition-property: opacity, transform;
+    border: none;
+    padding: 0;
+}
+
+.nav-dot.active,
+.nav-dot:hover {
+    opacity: 1;
+    transform: scale(1.3);
+}
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: currentColor;
+    transition: width var(--transition-base);
+    z-index: 101;
+    transform-origin: left;
+}
+
+.keyboard-hint {
+    position: fixed;
+    bottom: clamp(0.5rem, 1.5vh, 1rem);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--small-size);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 99;
+    white-space: nowrap;
+}
+
+/* --- Decorative / Pure-visual elements --- */
+.decorative {
+    pointer-events: none;
+    user-select: none;
+    aria-hidden: true;
+}
+
+/* --- Responsive Breakpoints --- */
+
+/* Short viewport (laptop with taskbar, projectors) */
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3vw,  2rem);
+        --content-gap:   clamp(0.4rem,  1.5vw, 1rem);
+        --title-size:    clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size:       clamp(1rem,    3vw,   1.75rem);
+    }
+}
+
+/* Very short (800×600 projectors, embedded iframes) */
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem,  2.5vw, 1.5rem);
+        --content-gap:   clamp(0.3rem,  1vw,   0.75rem);
+        --title-size:    clamp(1.1rem,  4vw,   2rem);
+        --body-size:     clamp(0.7rem,  1.2vw, 0.95rem);
+    }
+    /* Hide chrome UI to recover vertical space */
+    .nav-dots,
+    .keyboard-hint,
+    .decorative {
+        display: none;
+    }
+}
+
+/* Extremely short (landscape mobile) */
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2vw,   1rem);
+        --title-size:    clamp(1rem,   3.5vw, 1.5rem);
+        --h2-size:       clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size:     clamp(0.65rem,1vw,   0.85rem);
+    }
+}
+
+/* Narrow mobile */
+@media (max-width: 600px) {
+    :root {
+        --title-size: clamp(1.25rem, 7vw, 2.5rem);
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .two-col,
+    .three-col {
+        flex-direction: column;
+    }
+}
+
+/* High-DPI / Retina — ensure hairlines stay crisp */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .border-hairline { border-width: 0.5px; }
+}
+
+/* Reduced motion — MANDATORY accessibility support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration:        0.01ms !important;
+        animation-iteration-count: 1      !important;
+        transition-duration:       0.2s   !important;
+        scroll-behavior:           auto   !important;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+    /* Keep opacity transitions so entrance animations still work, just instantly */
+    .slide-enter { opacity: 1 !important; transform: none !important; }
+}
+
+/* Dark mode color-scheme hint */
+@media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; }
+}
+
+/* Print / PDF export */
+@media print {
+    html { scroll-snap-type: none; }
+    .slide {
+        height: 100vh;
+        page-break-after: always;
+        break-after: page;
+    }
+    .nav-dots,
+    .progress-bar,
+    .keyboard-hint {
+        display: none !important;
+    }
+}
+
+:root {
+  color-scheme: light;
+  --bg: #edf2f8;
+  --surface: #f9fbfe;
+  --text: #152744;
+  --text-muted: #415572;
+  --accent: #184ab6;
+  --accent-deep: #0d347f;
+  --accent-soft: #deebff;
+  --success: #12664e;
+  --green-soft: #dcefe8;
+  --warning: #813e16;
+  --warm: #f6e5d0;
+  --line: #a8b9d1;
+  --line-soft: #c9d5e5;
+  --navy: #0e2346;
+  --night-muted: #c1d3ee;
+  --night-line: #4a6288;
+  --ice: #a9ceff;
+  --white: #fff;
+  --shadow-color: #0e234623;
+  --grid-light: #3c608b0e;
+  --grid-night: #82b0f027;
+  --shadow-sm: 0 .2rem .7rem var(--shadow-color);
+  --shadow-md: 0 .7rem 1.8rem var(--shadow-color);
+  --shadow-lg: 0 1rem 3.2rem var(--shadow-color);
+  --font-display: "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  --font-body: "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  --font-mono: "SF Mono","Consolas",monospace;
+  --title-size: clamp(2.55rem,min(5.9vw,10vh),6.1rem);
+  --h2-size: clamp(1.7rem,min(4.5vw,8vh),4.2rem);
+  --h3-size: clamp(1.03rem,min(2.25vw,4vh),1.88rem);
+  --body-size: clamp(.92rem,min(1.82vw,3.25vh),1.48rem);
+  --small-size: clamp(.75rem,min(1.32vw,2.35vh),1.08rem);
+  --label-size: clamp(.7rem,min(1.18vw,2.1vh),.95rem);
+  --slide-padding: clamp(2.1rem,5.7vw,7.4rem);
+  --content-gap: clamp(.65rem,2.8vh,2rem);
+}
+html { scroll-snap-type:y mandatory; scroll-behavior:auto; }
+body { font-family:var(--font-body); color:var(--text); background:var(--bg); font-size:var(--body-size); }
+h1,h2,h3 { font-family:var(--font-display); overflow-wrap:normal; line-height:1.16; font-weight:810; letter-spacing:-.045em; text-wrap:balance; }
+p { line-height:1.55; }
+button { font:inherit; color:inherit; }
+a { color:var(--accent-deep); text-underline-offset:.2em; }
+button:focus-visible,a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.slide {
+  width:100%; min-height:100vh; min-height:100svh; height:auto; overflow:clip;
+  scroll-snap-align:start; scroll-snap-stop:always;
+  background:var(--bg);
+  --theme-grid:var(--grid-light);
+}
+.slide::before {
+  content:""; position:absolute; pointer-events:none; inset:0;
+  background:linear-gradient(var(--theme-grid) 1px, transparent 1px),linear-gradient(90deg,var(--theme-grid) 1px,transparent 1px);
+  background-size:clamp(1.45rem,3.1vw,3.25rem) clamp(1.45rem,3.1vw,3.25rem);
+  mask-image:linear-gradient(130deg,transparent 1%,transparent 35%,var(--navy) 93%);
+}
+.slide-content {
+  width:min(100%,100rem); min-height:100vh; min-height:100svh;
+  max-height:none; align-self:center; position:relative; z-index:1; overflow:visible; contain:none;
+  padding:clamp(2.3rem,6.5vh,6.2rem) var(--slide-padding) clamp(4.6rem,9.5vh,7rem);
+  gap:var(--content-gap);
+}
+.slide.dark { background:var(--navy); color:var(--white); --theme-grid:var(--grid-night); }
+.dark a {color:var(--ice);}
+.slide-heading { display:grid; gap:clamp(.18rem,.7vh,.6rem); }
+.slide-heading .lede { color:var(--text-muted); max-width:61ch; }
+.dark .lede { color:var(--night-muted); }
+.eyebrow { color:var(--accent-deep); font-size:var(--label-size); font-weight:750; letter-spacing:.065em; }
+.dark .eyebrow { color:var(--ice); }
+h1 {font-size:var(--title-size);}
+h2 {font-size:var(--h2-size);}
+h3 {font-size:var(--h3-size);}
+cite {font-style:normal;}
+.lede {font-size:var(--body-size);}
+.split {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1rem,4vw,4rem); align-items:center;}
+.split.cover-grid {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(.8rem,3vw,3rem);}
+.split.split-wide {grid-template-columns:minmax(0,1.38fr) minmax(0,1fr); gap:clamp(1rem,3vw,3rem);}
+.cover-copy {display:grid; gap:clamp(.8rem,2.8vh,2rem);}
+.cover-copy h1 {text-wrap:initial;}
+.cover-copy .lede {max-width:32ch;}
+.cover-copy .status {color:var(--night-muted);font-size:var(--small-size);}
+.figure {position:relative; margin:0; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow-sm);}
+.figure svg {width:100%;height:auto;display:block;}
+.cover-figure {border:1px solid var(--night-line); background:var(--navy); box-shadow:var(--shadow-md);}
+.cover-figure .flow { stroke-dasharray:11 12; }
+.slide.is-active .cover-figure .flow { animation:flow 1.5s linear infinite; }
+@keyframes flow { to { stroke-dashoffset:-23; } }
+.cap {font-size:var(--small-size);padding:clamp(.38rem,1.1vh,.72rem) clamp(.65rem,1.4vw,1.4rem);color:var(--text-muted);border-top:1px solid var(--line-soft);}
+.dark .cap {color:var(--night-muted);border-color:var(--night-line);}
+.body-block {display:grid;gap:clamp(.42rem,1.1vh,.95rem);}
+.body-block p {color:var(--text-muted);}
+.dark .body-block p {color:var(--night-muted);}
+.who {font-size:var(--small-size);font-weight:700;color:var(--accent-deep);}
+.datum {font-family:var(--font-mono);font-size:clamp(1.2rem,3.7vw,3.25rem);font-weight:750;letter-spacing:-.065em;white-space:nowrap;}
+.signal {background:var(--accent-soft); border-inline-start:.24rem solid var(--accent); padding:clamp(.5rem,1.3vh,.95rem) clamp(.7rem,1.7vw,1.45rem); color:var(--accent-deep); font-weight:750; font-size:var(--body-size);}
+.dark .signal {background:transparent; border-color:var(--ice); color:var(--ice);}
+.signal p {line-height:1.45;}
+.refs { color:var(--text-muted); font-size:var(--label-size); display:flex; flex-wrap:wrap; gap:.35rem 1.2rem; }
+.dark .refs { color:var(--night-muted); }
+.bands {border-top:1px solid var(--line); display:grid;}
+.band-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.72fr);gap:clamp(.75rem,2.2vw,2.4rem);padding:clamp(.68rem,2.25vh,1.55rem) 0;border-bottom:1px solid var(--line);align-items:center;}
+.band-row h3 {text-wrap:initial;}
+.band-row p {color:var(--text-muted);}
+.band-row .hint {display:block;color:var(--accent-deep);font-size:var(--small-size);font-weight:710;}
+.dark .band-row {border-color:var(--night-line);}
+.dark .bands {border-color:var(--night-line);}
+.dark .band-row p {color:var(--night-muted);}
+.case-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3.5vw,3.8rem);}
+.case-grid article {padding-top:clamp(.58rem,2vh,1.45rem);border-top:3px solid var(--accent);display:grid;gap:clamp(.38rem,1vh,.9rem);}
+.case-grid article:last-child {border-color:var(--success);}
+.case-grid article p {color:var(--text-muted);}
+.case-grid .key {font-weight:750;color:var(--text);}
+.product-table {width:100%;border-collapse:collapse;text-align:left;font-size:var(--body-size);}
+.product-table th,.product-table td {padding:clamp(.45rem,1.55vh,1.15rem) clamp(.35rem,1.2vw,1.3rem);vertical-align:top;border-bottom:1px solid var(--line);}
+.product-table thead th {background:var(--navy);color:var(--white);font-size:var(--small-size);}
+.product-table tbody tr:nth-child(odd) {background:var(--surface);}
+.product-table tbody th {width:30%;color:var(--accent-deep);}
+.product-table tbody td:nth-child(2) {width:40%;}
+.product-table td {line-height:1.45;}
+.product-model {display:block;font-weight:750;font-size:var(--small-size);color:var(--text-muted);}
+.price-card {margin:0;padding:clamp(.9rem,3vw,2.4rem);background:var(--navy);color:var(--white);box-shadow:var(--shadow-lg);display:grid;gap:clamp(.52rem,1.6vh,1rem);}
+.price-card figcaption {font-size:var(--small-size);color:var(--night-muted);}
+.price-row {display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;border-bottom:1px solid var(--night-line);padding-bottom:clamp(.44rem,1.1vh,.86rem);}
+.price-row small {font-size:var(--small-size);color:var(--night-muted);}
+.fig-text {font-family:var(--font-display);fill:var(--text);font-weight:730;}
+.fig-small {font-family:var(--font-body);fill:var(--text-muted);font-weight:650;}
+.fig-accent {fill:var(--accent-deep);}
+.fig-invert {fill:var(--night-muted);}
+.fig-line {stroke:var(--line);fill:none;}
+.dense {font-size:var(--small-size);}
+.description-list {display:grid;gap:clamp(.4rem,1.3vh,.86rem);margin:0;}
+.description-list > div {padding-bottom:clamp(.37rem,1.2vh,.8rem);border-bottom:1px solid var(--line);}
+.description-list dt {font-weight:770;color:var(--accent-deep);}
+.description-list dd {font-size:var(--small-size);color:var(--text-muted);}
+.big-formula {display:block;font-family:var(--font-mono);font-size:clamp(1.35rem,3.6vw,3rem);font-weight:750;color:var(--accent-deep);white-space:nowrap;}
+.note-stack {display:grid;gap:clamp(.55rem,1.5vh,1.2rem);}
+.process {list-style:none;counter-reset:stage;display:grid;border-top:1px solid var(--line);}
+.process li {counter-increment:stage;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.65fr);gap:clamp(.52rem,2vw,2rem);align-items:center;border-bottom:1px solid var(--line);padding:clamp(.57rem,1.9vh,1.27rem) 0;}
+.process li::before {content:counter(stage,decimal-leading-zero);font-family:var(--font-mono);font-size:var(--small-size);font-weight:750;color:var(--accent-deep);}
+.process p {color:var(--text-muted);}
+.handout {display:grid;gap:clamp(.6rem,1.1vh,.9rem);}
+.sources {list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.28rem,1vh,.75rem) clamp(1rem,3vw,3rem);}
+.sources li {padding:clamp(.3rem,.8vh,.6rem) 0;border-bottom:1px solid var(--line);font-size:var(--small-size);line-height:1.45;}
+.sources span {display:block;color:var(--text-muted);}
+.nav-shell {position:fixed;bottom:clamp(.65rem,2vh,1.35rem);right:clamp(.65rem,2vw,2.3rem);z-index:100;display:flex;align-items:center;gap:.27rem;padding:.3rem;border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:var(--shadow-md);border-radius:.48rem;}
+.nav-shell button,.dialog-head button {min-width:2.3rem;min-height:2.23rem;padding:.23rem .48rem;border:1px solid transparent;background:none;border-radius:.27rem;font-size:var(--label-size);font-weight:720;cursor:pointer;}
+.nav-shell button:hover,.dialog-head button:hover {border-color:var(--line);background:var(--accent-soft);}
+.nav-shell button:disabled {opacity:.36;cursor:default;}
+.counter {min-width:4.15rem;text-align:center;font-family:var(--font-mono);color:var(--text-muted);font-size:var(--label-size);}
+.progress-bar {background:var(--accent);width:0;z-index:110;}
+.skip {position:fixed;left:.5rem;top:.5rem;transform:translateY(-200%);background:var(--surface);padding:.5rem;z-index:150;}
+.skip:focus {transform:none;}
+.visually-hidden {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;}
+dialog {width:min(91vw,40rem);max-height:78svh;overflow:auto;margin:auto;padding:clamp(.9rem,3vw,2rem);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:.65rem;box-shadow:var(--shadow-lg);font-size:var(--small-size);overscroll-behavior:contain;}
+dialog::backdrop {background:var(--shadow-color);}
+.dialog-head {display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.8rem;}
+.dialog-head h2 {font-size:var(--h3-size);}
+#notesCopy {display:grid;gap:.55rem;}
+#overviewList {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;}
+#overviewList button {text-align:left;font-size:var(--small-size);min-height:2.65rem;padding:.3rem .55rem;background:var(--surface);border:1px solid var(--line-soft);border-radius:.28rem;cursor:pointer;}
+#overviewList button[aria-current="true"] {background:var(--accent-soft);color:var(--accent-deep);border-color:var(--accent);}
+.js .is-active .slide-heading,.js .is-active .cover-copy {animation:arrival .33s ease-out both;}
+@keyframes arrival {from {opacity:.74;transform:translateY(.42rem);}to {opacity:1;transform:translateY(0);}}
+@media (max-width:730px) and (orientation:portrait) {
+  :root {--slide-padding:clamp(1rem,5vw,2.2rem);--content-gap:clamp(.55rem,2.15vh,1.08rem);--body-size:clamp(.87rem,3.85vw,1.09rem);--h2-size:clamp(1.65rem,6.9vw,2.7rem);--title-size:clamp(2.1rem,10.3vw,3.9rem);--h3-size:clamp(1rem,4.75vw,1.4rem);}
+  .slide-content {padding-top:clamp(1.5rem,5.4vh,3rem);padding-bottom:clamp(4.15rem,8.8vh,5.2rem);}
+  .split,.split.cover-grid,.split.split-wide {grid-template-columns:minmax(0,1fr);gap:.75rem;}
+  .cover-figure {max-width:25rem;}
+  .case-grid {gap:.85rem;}
+  .band-row {gap:.55rem;padding-block:.73rem;grid-template-columns:minmax(0,.95fr) minmax(0,1.4fr);}
+  .product-table {font-size:var(--small-size);}
+  .product-table th,.product-table td {padding:.45rem .37rem;}
+  .process li {grid-template-columns:auto 1fr;gap:.3rem .55rem;padding:.53rem 0;}
+  .process li p {grid-column:2;}
+  .price-card {padding:.7rem .85rem;}
+  .price-row {padding-bottom:.31rem;}
+  .sources {grid-template-columns:minmax(0,1fr);gap:.2rem;}
+  .figure:not(.cover-figure) {max-width:36rem;}
+  .nav-shell button[data-action="fullscreen"] {display:none;}
+}
+@media (max-height:650px) and (orientation:landscape) {
+  :root {--slide-padding:clamp(1.15rem,5.1vw,4rem);}
+  .slide-content {padding-top:clamp(1.15rem,5.6vh,2.6rem);padding-bottom:clamp(3.2rem,8.85vh,4.3rem);}
+}
+@media (max-width:350px) {
+  .case-grid {grid-template-columns:minmax(0,1fr);}
+  #overviewList {grid-template-columns:minmax(0,1fr);}
+}
+@media (prefers-reduced-motion:reduce) {
+  .slide.is-active .cover-figure .flow,.js .is-active .slide-heading,.js .is-active .cover-copy {animation:none!important;}
+}
+@page { size:13.333in 7.5in; margin:0; }
+@media print {
+  :root {--slide-padding:.75in;}
+  html,body {height:auto;overflow:visible;scroll-snap-type:none;}
+  .slide {display:flex!important;width:13.333in;height:7.5in;min-height:0;overflow:hidden;break-after:page;page-break-after:always;}
+  .slide:last-child {break-after:auto;page-break-after:auto;}
+  .slide-content {min-height:0;height:100%;padding-top:.45in;padding-bottom:.5in;}
+  .nav-shell,.progress-bar,dialog,.skip {display:none!important;}
+  .slide,.slide::before {print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+}
+@media (min-width:731px), (orientation:landscape) {
+  .figure svg {max-height:min(46vh,28rem);}
+  .cover-figure svg {max-height:min(51vh,34rem);}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#slide-1">跳至簡報</a>
+<div class="progress-bar" id="progressBar" role="progressbar" aria-label="簡報進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+<main id="deck" aria-label="11/25 期中專題簡報">
+
+<section class="slide dark slide-title" id="slide-1" data-slide-index="0" aria-labelledby="title-1">
+  <div class="slide-content">
+    <div class="split cover-grid">
+      <div class="cover-copy">
+        <p class="eyebrow">成大 E531800　2026.11.25 期中進度</p>
+        <h1 id="title-1">鞋櫃濾網<br>什麼時候該洗？</h1>
+        <p class="lede">小型風道的 MEMS 壓差監測。以可清洗的前置濾網，比較自製模組與市售方案。</p>
+        <p class="status">候選題目，待組內確認</p>
+      </div>
+      <figure class="figure cover-figure">
+        <svg viewBox="0 0 480 316" role="img" aria-label="氣流通過濾網，濾網前後分別取壓">
+          <defs>
+            <pattern id="coverMesh" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M-4 4L4-4M-4 18L18-4M10 18L18 10" fill="none" stroke="var(--ice)" opacity=".64" stroke-width="2"/></pattern>
+            <marker id="coverArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7" fill="var(--ice)"/></marker>
+          </defs>
+          <path d="M30 82H450V196H30Z" fill="none" stroke="var(--night-line)" stroke-width="2"/>
+          <rect x="208" y="65" width="64" height="148" rx="3" fill="url(#coverMesh)" stroke="var(--ice)" stroke-width="2"/>
+          <path class="flow" d="M55 139H185M295 139H426" fill="none" stroke="var(--ice)" stroke-width="4" marker-end="url(#coverArrow)"/>
+          <path d="M140 196v57h63M340 196v57h-63" stroke="var(--ice)" stroke-width="2" fill="none"/>
+          <circle cx="140" cy="196" r="5" fill="var(--ice)"/><circle cx="340" cy="196" r="5" fill="var(--ice)"/>
+          <rect x="203" y="231" width="74" height="45" rx="3" fill="none" stroke="var(--ice)" stroke-width="2"/>
+          <g class="fig-text fig-invert" font-size="21" text-anchor="middle"><text x="140" y="226">P₁</text><text x="340" y="226">P₂</text><text x="240" y="260">ΔP</text></g>
+        </svg>
+        <figcaption class="cap">濾網兩側取壓的概念圖</figcaption>
+      </figure>
+    </div>
+  </div>
+  <template class="notes"><p><strong>0:25　累計 0:25</strong></p><p>開場用一個維護決策帶出題目：鞋櫃的風道如果變小，能不能在使用者看出風量變弱前，提醒他先清前置濾網？我們想做的是一顆薄膜壓差晶片與可重複使用的取壓模組。這次先提設計，並說明如何判斷它是否值得做。</p></template>
+</section>
+
+<section class="slide" id="slide-2" data-slide-index="1" aria-labelledby="title-2">
+  <div class="slide-content">
+    <header class="slide-heading">
+      <h2 id="title-2">積灰和吸附飽和，要分開看</h2>
+      <p class="lede">同一個小型風道，前置濾網先攔粉塵，後段活性碳處理部分氣味。</p>
+    </header>
+    <div class="case-grid">
+      <article><p class="who">前置粒子濾網</p><h3>積灰後，風路可能更難通過</h3><p>比較相同流量下的壓差，判斷是否該清洗前置濾網。</p><p class="key">這是本元件的量測任務。</p></article>
+      <article><p class="who">活性碳層</p><h3>吸附能力會隨使用下降</h3><p>比較目標氣體的入口與出口濃度，才能評估去除率與穿透。</p><p class="key">碳層壽命需要獨立的判斷。</p></article>
+    </div>
+    <div class="signal"><p>先確認鞋櫃前置濾網有沒有足夠常見、值得提醒的積灰問題。</p></div>
+    <p class="refs"><a href="https://www.epa.gov/air-emissions-monitoring-knowledge-base/monitoring-control-technique-activated-carbon-adsorber">US EPA 活性碳監測</a><a href="https://sensirion.com/products/applications/hvac/filter-monitoring">Sensirion 濾網監測</a></p>
+  </div>
+  <template class="notes"><p><strong>0:55　累計 1:20</strong></p><p>「除臭濾材堵了」其實會混淆兩個問題。本提案把濾材拆成前置粒子網和活性碳。前置網積灰主要影響風阻，所以可用固定流量的壓差做訊號。活性碳飽和則關乎污染物穿透，需要量氣體濃度。這能給兩種不同的維護動作。鞋櫃是概念驗證場景。若正常使用中幾乎不堵、清洗又很簡單，便要重新評估提醒的價值。</p></template>
+</section>
+
+<section class="slide" id="slide-3" data-slide-index="2" aria-labelledby="title-3">
+  <div class="slide-content">
+    <header class="slide-heading"><h2 id="title-3">市面上已經有三種做法</h2><p class="lede">先比較它們觀察到的訊號，以及使用者最後得到什麼。</p></header>
+    <table class="product-table">
+      <thead><tr><th scope="col">產品／方式</th><th scope="col">怎麼做</th><th scope="col">輸出</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">週期提醒<span class="product-model">Blueair Blue Pure 511</span></th><td>手冊寫約運轉六個月亮紅燈，換濾網後手動重設。</td><td>更換提醒。</td></tr>
+        <tr><th scope="row">機械壓差開關<span class="product-model">Siemens QBM81-3</span></th><td>彈簧膜片受壓推動接點，門檻可設在 20–300 Pa。</td><td>到門檻時切換接點。</td></tr>
+        <tr><th scope="row">數位壓差感測<span class="product-model">Sensirion SDP3x</span></th><td>以微熱式感測讀取兩端壓差，已有濾網監測應用。</td><td>數位壓差值，可設定提醒。</td></tr>
+      </tbody>
+    </table>
+    <div class="signal"><p>若只需要一盞定期提醒燈，先用計時器當最低複雜度基準。</p></div>
+    <p class="refs"><a href="https://www.blueair.com/on/demandware.static/-/Library-Sites-blueair-us-content-library/default/dw48f494a0/Manuals/Blue%20Pure%20511%20User%20Manual%20-%20English%20%2807.30.24%29.pdf">Blueair 手冊</a><a href="https://hit.sbt.siemens.com/RWD/AssetsByProduct.aspx?RC=WW&amp;asset_type=Data+Sheet+for+Product&amp;lang=en&amp;prodId=BPZ%3AQBM81-5">Siemens 資料表</a><a href="https://sensirion.com/products/applications/hvac/filter-monitoring">Sensirion 應用頁</a></p>
+  </div>
+  <template class="notes"><p><strong>1:15　累計 2:35</strong></p><p>Blueair 手冊說提醒通常在運轉約六個月出現，換後可重設，沒有公開內部的完整演算法。我們因此用簡單計時自行做第一組基準。機械型 Siemens 已用膜片判斷差壓，達值只輸出接點狀態。Sensirion 則直接提供壓差數字，能做歷史趨勢，濾網監測正是它的官方應用。現有裝置已解決一般堵塞提醒，我們要提出具體可比較的差異。</p></template>
+</section>
+
+<section class="slide" id="slide-4" data-slide-index="3" aria-labelledby="title-4">
+  <div class="slide-content">
+    <header class="slide-heading"><h2 id="title-4">直接對手是小型數位壓差模組</h2><p class="lede">感測晶片小，整個裝好後也要小。風量與解析度先由實測決定。</p></header>
+    <div class="case-grid">
+      <article><p class="who">商用可採購基準</p><h3>Sensirion SDP31／SDP32</h3><p class="key">量程分別為 ±500 Pa／±125 Pa。</p><p>SDP31 約 8.5 × 5.5 × 5.15 mm，提供 I²C、出廠校正與溫度補償。</p></article>
+      <article><p class="who">我們要驗證的設計</p><h3>雙腔膜片＋機身整合取壓</h3><p class="key">兩腔由矽膜片隔開，穩態時無需跨腔取樣氣流。</p><p>比較滿足相同警報表現時的整體體積、裝配工時和漂移。</p></article>
+    </div>
+    <div class="signal"><p>商用感測器也可整合短流道。要和採用同等取壓整合的商用模組比較。</p></div>
+    <p class="refs"><a href="https://sensirion.com/products/catalog/SDP31">SDP31 規格</a><a href="https://sensirion.com/products/catalog/SDP32">SDP32 規格</a><a href="https://sensirion.com/media/documents/FEAE3023/667EC183/DP_AN_Signal_Compensation_V1.0_1.pdf">微熱式原理</a></p>
+  </div>
+  <template class="notes"><p><strong>1:00　累計 3:35</strong></p><p>SDP31 已是很小的 I²C 元件，型錄規格表列 8.5 × 5.5 × 5.15 mm。若實測在低壓差且不超量程，可評估 SDP32。微熱式以小量氣流通過感測元件，兩個溫度感測點讀出熱量分布。本提案用隔膜變形做差壓，保留獨立壓力腔。這可能改變粒子運輸或零點表現，也可能有冷凝和取壓口堵塞，因此只列為測試對象。如果仍要用相同零件和時間裝好，換一種測量原理未必帶來產品價值。</p></template>
+</section>
+
+<section class="slide" id="slide-5" data-slide-index="4" aria-labelledby="title-5">
+  <div class="slide-content">
+    <header class="slide-heading"><h2 id="title-5">取壓流道做在風道座</h2><p class="lede">拔出前置濾網清洗，感測模組和電路留在機身。</p></header>
+    <figure class="figure">
+      <svg viewBox="0 0 960 296" role="img" aria-labelledby="ductTitle">
+        <title id="ductTitle">風道俯視圖。兩個取壓口只跨前置濾網。下游另設活性碳與風扇。</title>
+        <defs><marker id="ductArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="var(--accent)"/></marker></defs>
+        <rect x="36" y="66" width="888" height="112" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+        <rect x="278" y="66" width="193" height="112" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <rect x="601" y="66" width="142" height="112" fill="var(--warm)" stroke="var(--warning)" stroke-width="2"/>
+        <path d="M88 121H220M506 121H574M783 121H874" stroke="var(--accent)" stroke-width="4" marker-end="url(#ductArrow)" fill="none"/>
+        <g class="fig-text" text-anchor="middle" font-size="22">
+          <text x="94" y="47">入口</text><text x="374" y="129">前置濾網</text><text x="672" y="129">活性碳</text><text x="871" y="47">風扇／出口</text>
+        </g>
+        <path d="M241 179v52h62M518 179v52h-63" stroke="var(--accent)" stroke-width="4" fill="none"/>
+        <circle cx="241" cy="178" r="6" fill="var(--accent)"/><circle cx="518" cy="178" r="6" fill="var(--accent)"/>
+        <rect x="303" y="204" width="152" height="55" rx="3" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+        <g class="fig-text fig-accent" text-anchor="middle" font-size="20"><text x="216" y="216">P₁</text><text x="543" y="216">P₂</text><text x="379" y="239">ΔP 晶片</text></g>
+        <text x="640" y="241" class="fig-small" font-size="19">機身側短流道＋密封座</text>
+      </svg>
+      <figcaption class="cap">俯視配置草案。P₁、P₂ 分別接上游與下游靜壓，取壓口只跨前置濾網。</figcaption>
+    </figure>
+    <div class="signal"><p>整合目標是省掉外接軟管裝配，仍須驗證換網後的氣密與讀值重複性。</p></div>
+  </div>
+  <template class="notes"><p><strong>1:10　累計 4:45</strong></p><p>主要氣流從左通過前置網、活性碳和風扇。壓力孔在前置網的兩側，設於機身風道壁，短通道接到可重複使用的感測模組。取壓口位置應避開風扇與狹窄彎道的擾流。設計目標是不用手工剪管與接管，且不用更換電子元件。固定式機身歧管是否難製造、拆裝後是否漏氣、清潔是否方便，都要拿來和同等整合的市售作法比較。</p></template>
+</section>
+
+<section class="slide" id="slide-6" data-slide-index="5" aria-labelledby="title-6">
+  <div class="slide-content">
+    <header class="slide-heading"><h2 id="title-6">矽膜片把兩側壓差轉成電容</h2></header>
+    <div class="split split-wide">
+      <figure class="figure">
+        <svg viewBox="0 0 660 296" role="img" aria-labelledby="dieTitle">
+          <title id="dieTitle">導電矽膜與固定電極剖面。上腔接上游，下腔接下游。上游高壓將膜片推向固定電極。</title>
+          <path d="M45 114h115v93h357v-44h56v86H45Z" fill="var(--accent-soft)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="45" y="84" width="115" height="30" fill="var(--navy)"/>
+          <rect x="493" y="84" width="80" height="30" fill="var(--navy)"/>
+          <rect x="45" y="49" width="45" height="35" fill="var(--line-soft)"/>
+          <rect x="528" y="49" width="45" height="35" fill="var(--line-soft)"/>
+          <path d="M160 101H493" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M155 102C227 102 253 133 324 133S435 102 495 102" fill="none" stroke="var(--accent)" stroke-width="9"/>
+          <rect x="216" y="195" width="223" height="12" fill="var(--warning)"/>
+          <path d="M487 153h61v96" fill="none" stroke="var(--surface)" stroke-width="18"/>
+          <g class="fig-text" text-anchor="middle" font-size="20">
+            <text x="323" y="66">P₁ 上腔</text><text x="326" y="97" class="fig-accent">↓</text>
+            <text x="323" y="174" class="fig-small">氣隙</text><text x="326" y="234" class="fig-small">玻璃固定基板</text>
+            <text x="547" y="276" class="fig-accent">P₂ 取壓孔</text>
+          </g>
+        </svg>
+        <figcaption class="cap">受壓剖面示意。圖中間隙與膜片變形經放大。</figcaption>
+      </figure>
+      <div class="note-stack">
+        <div class="body-block">
+          <p class="big-formula">C ≈ εA / g</p>
+          <p>上游壓力較高，導電膜片靠向固定電極。等效間距 g 變小，電容增加。</p>
+        </div>
+        <dl class="description-list">
+          <div><dt>可動電極</dt><dd>微製程導電矽膜片。</dd></div>
+          <div><dt>固定電極</dt><dd>玻璃上的金屬薄膜接電容讀出。</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="refs"><a href="https://doi.org/10.3390/mi13050738">矽膜片與玻璃鍵合實例</a><span>雙壓力腔與取壓配置為本提案概念。</span></p>
+  </div>
+  <template class="notes"><p><strong>1:05　累計 5:50</strong></p><p>上游與下游各接到膜片一面。當上游壓力較高，膜片往固定金屬電極偏轉。圖上的平行板模型用等效間隙簡化，真實位移需對整片膜積分。這是課程要求的微製程轉換器。若風道只產生很小壓差，膜片要有足夠撓度與可解析電容變化，但仍不能在過壓碰觸固定電極。文獻的 Si–glass 結構用來參考鍵合與導出，不能直接當本案尺寸或量程。</p></template>
+</section>
+
+<section class="slide" id="slide-7" data-slide-index="6" aria-labelledby="title-7">
+  <div class="slide-content">
+    <header class="slide-heading"><h2 id="title-7">雙腔晶片的製程草案</h2><p class="lede">先從風道實測回推壓力量程，才定膜片跨度、厚度與氣隙。</p></header>
+    <ol class="process">
+      <li><h3>SOI 膜片</h3><p>背面光刻與深反應離子蝕刻，局部移除埋氧層釋放導電矽膜。</p></li>
+      <li><h3>玻璃腔與電極</h3><p>製作淺腔、下腔通孔及固定電極，預留金屬導出路徑。</p></li>
+      <li><h3>鍵合與封裝</h3><p>對準矽與玻璃後鍵合，上、下腔各接一路，檢漏並校正。</p></li>
+    </ol>
+    <div class="signal"><p>製程疑點集中在金屬引出如何跨過密封區，以及薄膜的零點漂移。</p></div>
+  </div>
+  <template class="notes"><p><strong>1:00　累計 6:50</strong></p><p>SOI 的元件層定義膜厚，背面蝕刻停在埋氧。玻璃端做電容氣隙、下腔取壓孔，沉積固定電極。鍵合可先評估 Si–glass 陽極鍵合，關鍵是金屬引出、玻璃開孔與鍵合面的漏氣。期末須畫逐步剖面，列材料、設備、參數與替代選項。現在先用商用壓差計量風路，減少選錯膜厚或量程導致重做。</p></template>
+</section>
+
+<section class="slide" id="slide-8" data-slide-index="7" aria-labelledby="title-8">
+  <div class="slide-content">
+    <header class="slide-heading"><h2 id="title-8">成本以整個可用模組計算</h2></header>
+    <div class="split">
+      <figure class="price-card">
+        <h3>SDP31 通路單價</h3>
+        <p class="price-row"><small>買 1 顆</small><span class="datum">NT$1,241</span></p>
+        <p class="price-row"><small>買 100 顆</small><span class="datum">NT$958</span></p>
+        <figcaption>Mouser 台灣，2026.11.22 查詢。四捨五入至元，供採購估算。</figcaption>
+      </figure>
+      <div class="body-block">
+        <h3>自製端要算進去的項目</h3>
+        <p>晶片製程、良率、封裝、讀出電路、取壓結構、裝配及校正。</p>
+        <p>如果量產還要加流量感測器或補償，也要列入。</p>
+        <p class="who">目前沒有自製報價或良率資料。</p>
+      </div>
+    </div>
+    <div class="signal"><p>用同批量、同警報性能比整體成本。通路單價只提供商用端的採購基準。</p></div>
+    <p class="refs"><a href="https://www.mouser.tw/zh/ProductDetail/Sensirion/SDP31-500Pa-TR-250pcs?qs=2BBkhzTa%2F3A1N6CFtitv8g%3D%3D">Mouser 台灣價格階梯</a></p>
+  </div>
+  <template class="notes"><p><strong>1:00　累計 7:50</strong></p><p>查到單顆 1,241.49 元，100 顆每顆 957.91 元，這是通路單一料號，不包含整個模組，也不等同於原廠大量議價。自製端要納入試產開發攤提、良率折損、氣密封裝和校正。取壓結構用掉的材料與裝配工時也要量。若只發提醒，還要問使用者願不願意為少洗一次或提早發現風量不足多付這筆錢。</p></template>
+</section>
+
+<section class="slide" id="slide-9" data-slide-index="8" aria-labelledby="title-9">
+  <div class="slide-content">
+    <header class="slide-heading"><h2 id="title-9">有哪些結果才值得自製？</h2><p class="lede">同一組風道對照定期提醒、商用壓差模組與自製設計。</p></header>
+    <div class="bands">
+      <div class="band-row"><h3>先證明有需求</h3><p>不同流量下量乾淨與積灰濾網。用最低可接受風量定義需要清洗的狀態。</p></div>
+      <div class="band-row"><h3>確認警報夠準</h3><p>比較誤報、漏報與換網後的零點。固定轉速時也要另外核對實際流量。</p></div>
+      <div class="band-row"><h3>確認省在哪裡</h3><p>同等警報表現下，量模組體積、裝配分鐘與單件成本。至少一項有可重複的改善。</p></div>
+    </div>
+    <div class="signal"><p>若積灰難以辨識，或商用模組已達到同樣效益，就重新評估自製的理由。</p></div>
+  </div>
+  <template class="notes"><p><strong>1:20　累計 9:10</strong></p><p>第一步用參考流量計和壓差計，量乾淨濾網的 ΔP–Q 曲線，再加入可重複的受阻條件，最後用實際積灰濾網驗證。把使用端最低可接受風量當作獨立的判定基準，才能算誤報和漏報。固定風扇轉速不保證流量固定。若產品必須加流量估測或感測，將其誤差和成本一併比較。</p><p>兩套壓差系統用等效短流道、同一風道及警報規則。測重裝、潮濕前後漂移、裝配及取壓漏氣。效益要看組裝時間、全部成本、體積或維護結果是否真有改善。在此之前沒有任何自製優勢是量測結論。</p></template>
+</section>
+
+<section class="slide dark" id="slide-10" data-slide-index="9" aria-labelledby="title-10">
+  <div class="slide-content">
+    <header class="slide-heading"><p class="eyebrow">11/25 期中進度</p><h2 id="title-10">先用商用品量風路，再決定要不要做晶片</h2></header>
+    <div class="bands">
+      <div class="band-row"><h3>已完成</h3><p>收斂用途、核對市售做法，提出取壓配置、膜片剖面與製程草案。</p></div>
+      <div class="band-row"><h3>第一個實驗</h3><p>量乾淨與積灰前置濾網的流量和壓差。判斷有沒有必要監測。</p></div>
+      <div class="band-row"><h3>想請老師確認</h3><p>以雙腔膜片及可重複使用的取壓封裝作為課程設計，範圍是否適當？</p></div>
+    </div>
+  </div>
+  <template class="notes"><p><strong>0:50　累計 10:00</strong></p><p>結尾直接交代目前的進度、下一個工作和要請教的問題。MEMS 專題可以有自己的薄膜轉換器設計，而產品論證要先接受現成競品的對照。先實測使用需求後再決定自製目標。課程當天報進度，另繳 10 分鐘影片及 PowerPoint／Word 文件，這套主講是影片排練用。</p></template>
+</section>
+
+<section class="slide" id="slide-11" data-slide-index="10" aria-labelledby="title-11">
+  <div class="slide-content">
+    <header class="slide-heading"><p class="eyebrow">附錄 A</p><h2 id="title-11">比較模組成本時要填的資料</h2></header>
+    <div class="bands">
+      <div class="band-row"><h3>商用端</h3><p>同一批量的感測器採購、封裝或歧管、組裝、共同的控制板與流量補償成本。</p></div>
+      <div class="band-row"><h3>自製端</h3><p>開發費除以批量，加上按良率攤入的製程與封裝成本，再加讀出、測試與校正。</p></div>
+      <div class="band-row"><h3>使用端</h3><p>同一使用週期內的清洗或更換次數、維護時間、誤報和漏報。若常被忽略，記錄風量損失。</p></div>
+    </div>
+    <div class="signal"><p>先比較同一台風道與同等警報效果。共用零件可相抵，新增零件及工時要保留。</p></div>
+  </div>
+  <template class="notes"><p>成本工作表可先用 N = 1、100 與有報價的預估量產批量做情境。報價來以前任何自製金額都保留空白。將芯片一次性成本與每個合格模組的變動成本分開。濾網清洗成本與停機影響應分別記錄。</p></template>
+</section>
+
+<section class="slide" id="slide-12" data-slide-index="11" aria-labelledby="title-12">
+  <div class="slide-content">
+    <header class="slide-heading"><p class="eyebrow">附錄 B</p><h2 id="title-12">課程交付與其他發想</h2></header>
+    <div class="bands">
+      <div class="band-row"><h3>期中 11/25</h3><p>課堂報告進度，另繳 10 分鐘影片及 PowerPoint／Word 檔。課程文件未另列口頭時長。</p></div>
+      <div class="band-row"><h3>期末 12/23 或 12/30</h3><p>依課程安排上台，12/31 午夜前交電子檔、影片與紙本。補工程圖、製程圖、對照與組員貢獻。</p></div>
+      <div class="band-row"><h3>其他發想</h3><p>氣體感測、除臭材料、姿態與受力。已否決的 Pt 溫度計與微熱電製冷保留為支線資料。</p></div>
+    </div>
+    <p class="refs"><span>課程來源：MEMS_team-project_2026.pdf，p. 1</span><a href="https://mems-tec-team-guide.eschool-tw.chatgpt.site/">V1–V8 組員導覽</a></p>
+  </div>
+  <template class="notes"><p>主要脈絡來自共編簡報 404_ideas 和《除臭、壓力偵測技術總整理》pp. 13–15。此版本聚焦粒子前置網，活性碳保留在應用情境。已否決的溫度計與製冷方向只放在備查。</p></template>
+</section>
+
+<section class="slide" id="slide-13" data-slide-index="12" aria-labelledby="title-13">
+  <div class="slide-content">
+    <header class="slide-heading"><p class="eyebrow">附錄 C</p><h2 id="title-13">資料來源</h2></header>
+    <ul class="sources">
+      <li><a href="https://www.blueair.com/on/demandware.static/-/Library-Sites-blueair-us-content-library/default/dw48f494a0/Manuals/Blue%20Pure%20511%20User%20Manual%20-%20English%20%2807.30.24%29.pdf">Blueair Blue Pure 511 手冊</a><span>更換提示與重設方式。</span></li>
+      <li><a href="https://hit.sbt.siemens.com/RWD/AssetsByProduct.aspx?RC=WW&amp;asset_type=Data+Sheet+for+Product&amp;lang=en&amp;prodId=BPZ%3AQBM81-5">Siemens QBM81 資料表</a><span>彈簧膜片、接點與設定壓差。</span></li>
+      <li><a href="https://sensirion.com/products/catalog/SDP31">Sensirion SDP31</a>、<a href="https://sensirion.com/products/catalog/SDP32">SDP32</a>、<a href="https://sensirion.com/products/applications/hvac/filter-monitoring">濾網監測</a><span>量程、封裝尺寸與既有應用。</span></li>
+      <li><a href="https://www.mouser.tw/zh/ProductDetail/Sensirion/SDP31-500Pa-TR-250pcs?qs=2BBkhzTa%2F3A1N6CFtitv8g%3D%3D">Mouser 台灣 SDP31</a><span>2026.11.22 台幣通路單價。</span></li>
+      <li><a href="https://www.epa.gov/air-emissions-monitoring-knowledge-base/monitoring-control-technique-activated-carbon-adsorber">US EPA 活性碳監測</a><span>出口濃度與吸附床監測。</span></li>
+      <li><a href="https://doi.org/10.3390/mi13050738">Micromachines 13, 738 (2022)</a><span>電容壓力感測器與矽玻璃鍵合。</span></li>
+      <li><a href="https://docs.google.com/presentation/d/1SKHlNdQV59_zkoJLmTi0QDmj4zGocJCou7qltKy1Gu0/edit?usp=sharing">組內共編簡報 404_ideas</a><span>組內技術整理 PDF，pp. 13–15。</span></li>
+      <li><a href="https://github.com/nghiahsgs/skills-slides">nghiahsgs / skills-slides</a><span>HTML 編排與呈現規格。</span></li>
+    </ul>
+  </div>
+  <template class="notes"><p>此份市場查核為初步對照，已核對列出的產品規格。無自製實測、成本報價、良率或市場需求數據。產品價格隨交期與採購條件變動。</p></template>
+</section>
+
+</main>
+<nav class="nav-shell" aria-label="投影片控制">
+  <button type="button" data-action="previous" aria-label="上一頁" title="上一頁 ←">←</button>
+  <output class="counter" id="slideCounter" aria-label="頁碼">01 / 13</output>
+  <button type="button" data-action="next" aria-label="下一頁" title="下一頁 →">→</button>
+  <button type="button" data-action="overview" aria-haspopup="dialog" title="目錄 O">目錄</button>
+  <button type="button" data-action="notes" aria-haspopup="dialog" title="講者備忘 N">備忘</button>
+  <button type="button" data-action="fullscreen" title="全螢幕 F">全螢幕</button>
+</nav>
+<dialog id="notesDialog" aria-labelledby="notesTitle">
+  <header class="dialog-head"><h2 id="notesTitle">講者備忘</h2><form method="dialog"><button type="submit">關閉</button></form></header>
+  <div id="notesCopy"></div>
+</dialog>
+<dialog id="overviewDialog" aria-labelledby="overviewTitle">
+  <header class="dialog-head"><h2 id="overviewTitle">投影片目錄</h2><form method="dialog"><button type="submit">關閉</button></form></header>
+  <div id="overviewList"></div>
+</dialog>
+<div class="visually-hidden" id="announcement" aria-live="polite"></div>
+<script>
+class SlidePresentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('#deck > .slide')];
+    this.nav = document.querySelector('.nav-shell');
+    this.counter = document.querySelector('#slideCounter');
+    this.progress = document.querySelector('#progressBar');
+    this.announcement = document.querySelector('#announcement');
+    this.notes = document.querySelector('#notesDialog');
+    this.overview = document.querySelector('#overviewDialog');
+    this.current = -1;
+    this.buildOverview();
+    this.bindControls();
+    document.documentElement.classList.add('js');
+    this.goTo(this.getInitialSlide());
+  }
+
+  getInitialSlide() {
+    const index = this.slides.findIndex(slide => '#' + slide.id === location.hash);
+    return Math.max(0, index);
+  }
+
+  buildOverview() {
+    const list = document.querySelector('#overviewList');
+    this.overviewButtons = this.slides.map((slide, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = this.pageNumber(index + 1) + '　' + this.title(slide);
+      button.addEventListener('click', () => {
+        this.overview.close();
+        this.goTo(index);
+      });
+      list.append(button);
+      return button;
+    });
+  }
+
+  title(slide) {
+    return slide.querySelector('h1,h2').innerText.replace(/\s+/g, ' ').trim();
+  }
+
+  pageNumber(index) {
+    return String(index).padStart(2, '0');
+  }
+
+  bindControls() {
+    const actions = {
+      previous: () => this.goTo(this.current - 1),
+      next: () => this.goTo(this.current + 1),
+      notes: () => this.toggleNotes(),
+      overview: () => this.toggleOverview(),
+      fullscreen: () => this.toggleFullscreen(),
+    };
+    this.nav.addEventListener('click', event => {
+      const button = event.target.closest('button[data-action]');
+      if (button) actions[button.dataset.action]();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey || event.isComposing ||
+          event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+      const key = event.key.toLowerCase();
+      if (this.overview.open) {
+        if (key === 'o') this.overview.close();
+        return;
+      }
+      if ((key === ' ' || key === 'enter') && event.target.closest?.('button,a')) return;
+      const shortcuts = {
+        arrowleft: actions.previous, arrowup: actions.previous, pageup: actions.previous,
+        arrowright: actions.next, arrowdown: actions.next, pagedown: actions.next, ' ': actions.next,
+        home: () => this.goTo(0), end: () => this.goTo(this.slides.length - 1),
+        o: actions.overview, n: actions.notes, f: actions.fullscreen,
+      };
+      if (key === 'escape' && !this.notes.open && !document.fullscreenElement) {
+        event.preventDefault();
+        this.toggleOverview();
+      } else if (shortcuts[key]) {
+        event.preventDefault();
+        shortcuts[key]();
+      }
+    });
+    let scheduled = false;
+    window.addEventListener('scroll', () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        this.updateFromScroll();
+      });
+    }, {passive: true});
+    window.addEventListener('hashchange', () => this.goTo(this.getInitialSlide()));
+  }
+
+  updateFromScroll() {
+    const marker = Math.min(window.innerHeight * .3, 220);
+    const index = this.slides.findIndex(slide => {
+      const position = slide.getBoundingClientRect();
+      return position.top <= marker && position.bottom > marker;
+    });
+    if (index >= 0) this.setCurrent(index);
+  }
+
+  goTo(index) {
+    const target = Math.max(0, Math.min(this.slides.length - 1, index));
+    this.slides[target].scrollIntoView({ behavior: 'instant', block: 'start' });
+    this.setCurrent(target);
+  }
+
+  setCurrent(index) {
+    if (this.current === index) return;
+    this.slides[this.current]?.classList.remove('is-active');
+    this.overviewButtons[this.current]?.removeAttribute('aria-current');
+    this.current = index;
+    const slide = this.slides[index];
+    slide.classList.add('is-active');
+    this.overviewButtons[index].setAttribute('aria-current', 'true');
+    this.counter.textContent = this.pageNumber(index + 1) + ' / ' + this.pageNumber(this.slides.length);
+    this.nav.querySelector('[data-action="previous"]').disabled = index === 0;
+    this.nav.querySelector('[data-action="next"]').disabled = index === this.slides.length - 1;
+    const percent = Math.round((index + 1) / this.slides.length * 100);
+    this.progress.style.width = percent + '%';
+    this.progress.setAttribute('aria-valuenow', String(percent));
+    this.announcement.textContent = '第 ' + (index + 1) + ' 頁，' + this.title(slide);
+    if (location.hash !== '#' + slide.id) history.replaceState(null, '', '#' + slide.id);
+    if (this.notes.open) this.fillNotes();
+  }
+
+  fillNotes() {
+    const slide = this.slides[this.current];
+    document.querySelector('#notesTitle').textContent = '講者備忘　' + this.pageNumber(this.current + 1);
+    document.querySelector('#notesCopy').replaceChildren(slide.querySelector('template.notes').content.cloneNode(true));
+  }
+
+  toggleNotes() {
+    if (this.notes.open) {
+      this.notes.close();
+      return;
+    }
+    this.fillNotes();
+    this.notes.showModal();
+  }
+
+  toggleOverview() {
+    if (this.overview.open) {
+      this.overview.close();
+      return;
+    }
+    if (this.notes.open) this.notes.close();
+    this.overview.showModal();
+    this.overviewButtons[this.current].focus({preventScroll:true});
+  }
+
+  async toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    } catch {
+      this.announcement.textContent = '瀏覽器未允許切換全螢幕。';
+    }
+    this.goTo(this.current);
+  }
+}
+
+window.presentation = new SlidePresentation();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>光催化循環設計｜垃圾桶與鞋櫃</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#193538;margin:auto;max-width:1220px;padding:24px;font:16px/1.72 system-ui,"PingFang TC",sans-serif}header,nav,.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav{justify-content:flex-start}header{border-bottom:1px solid #bdd0c8;padding-bottom:16px}small{font:700 13px monospace;letter-spacing:1px;color:#167363}h1{font-size:clamp(28px,4vw,46px);line-height:1.24;margin:22px 0 10px}h2,p{margin:6px 0 12px}button{padding:8px 14px;border:1px solid #c0d1ce;border-radius:9px;background:#fff;color:#143939;font:inherit;cursor:pointer}button.on{background:#16594e;color:white}article,section{background:white;border-radius:18px;padding:22px;margin-top:18px}article{background:#112e35;color:white}article button{font-size:14px}article .on{background:#b4f3dc;color:#123a36}article small{color:#9ae5d8}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:center}.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}svg{width:100%;display:block}svg text{font:600 16px system-ui;fill:currentColor}#key{padding:14px;background:#1c3c43;border-radius:14px}#key p{font-size:14px;color:#c7dedf;padding-left:32px}#key b{color:#b7f8e6}i{display:inline-grid;place-items:center;border-radius:100%;background:#b7f8e6;color:#112e35;width:24px;height:24px;font:700 14px monospace;margin-right:8px}.note{font-size:14px;color:#526e70}article .note{color:#bad5d8}#status{color:#b7f8e6}input{width:100%;accent-color:#1a7c67}a{color:#116653}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.stats div{padding:12px;background:#e8f3ed;border-radius:10px;font-size:14px}.stats b{display:block;font-size:22px}.flow{stroke-dasharray:4 12;animation:flow 1.5s infinite linear}.rot{animation:rot 2s linear infinite;transform-box:fill-box;transform-origin:center}.halt .flow,.halt .uv{display:none}.halt .rot{animation:none}.halt #status{color:#ffca94}@keyframes flow{to{stroke-dashoffset:-80}}@keyframes rot{to{transform:rotate(360deg)}}iframe{width:100%;height:80vh;border:0}summary{cursor:pointer;font-weight:bold}.scroll{overflow:auto}
+@media(max-width:820px){body{padding:12px}.grid,.pair{grid-template-columns:1fr;gap:10px}article,section{padding:12px}button{padding:6px 9px;font-size:14px}.stats b{font-size:16px}.stats div{padding:7px}.scroll svg{min-width:500px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media print{*{print-color-adjust:exact}button,input,details{display:none}article,section{break-inside:avoid}}
+</style>
+<header><small>MEMS　/　V3　·　HOME SERIES</small><nav><button id="bin" onclick="selectProduct(0)">01　垃圾桶</button><button id="cab" onclick="selectProduct(1)">02　鞋櫃</button><button onclick="print()">列印此款</button></nav></header>
+<h1 id="title"></h1><p id="intro"></p>
+<article id="demo"><div class="row"><small>01　/　透視與風路</small><nav><button id="see" onclick="mode(0)">剖視</button><button id="apart" onclick="mode(1)">拆解</button><button id="shell" onclick="mode(2)">外觀</button><button id="door" onclick="doorToggle()">開蓋測試</button></nav></div>
+<div class="grid"><div><div id="iso"></div><label>旋轉視角 <output id="angle"></output><input id="turn" type="range" min="12" max="67" value="31"></label></div><div id="key"></div></div>
+<div class="row"><b id="status"></b><span class="note">橙色為吸入，青色為回送，紫色為封閉光源。風路為示意。</span></div></article>
+<section><small>02　/　A–A′　中央縱剖</small><h2 id="sectionTitle"></h2><div class="pair"><div id="side"></div><div id="explain"></div></div></section>
+<section><small>03　/　光催化匣剖面</small><h2>讓風穿過受光面，光源留在乾側</h2><div class="scroll" id="core"></div><div class="pair"><p>保留 V3 的下沉式 TiO₂、石英窗與上置 UV-A LED。將原有 20 µm 氣隙改為約 1 mm 的全寬通道，兩端設擴散與集氣腔。40 µm 深的 V 槽用作表面紋理。原版交錯歧管僅在下方參考頁保留。</p><p id="module"></p></div>
+<p class="note">這是放大風量的改版提案。增大氣隙可降低流阻，也可能使氣體沿槽頂通過。以相同風量比較平面與 V 槽的出口濃度、壓降和副產物，才能判斷微結構是否值得保留。</p></section>
+<section><small>04　/　風量與電力試算</small><h2>風扇要選多大？</h2><div class="pair"><div><label>有效氣體體積　<output id="vo"></output><input id="vol" type="range" min="10" max="400" step="5"></label><label>裝機後實際流量　<output id="qo"></output><input id="q" type="range" min="1" max="80"></label><label>假設單次去除率　<output id="eo"></output><input id="eta" type="range" min="0" max="50" value="10"></label></div><div><div id="stats" class="stats"></div><p id="model"></p><p class="note">理想完全混合、沒有持續釋放時，濃度減半時間 = 0.693 V / (Qη)。真實垃圾與鞋子會持續釋出氣體。單次去除率尚未量測，滑桿固定效率只供敏感度分析。</p></div></div><p class="note">以 1 mm 平行板近似，空氣黏度 1.85 × 10⁻⁵ Pa·s，預設流量時單片直段壓降約 16 Pa。總壓降另含濾網、轉彎、歧管與格柵。選用可調速離心風扇，依裝機阻力曲線與風扇 P–Q 曲線交點確認流量，不能直接用自由風量。</p><p id="power"></p><p>採外置隔離式 12 V DC 供電，分支供給風扇、LED 恆流驅動與控制板。每片暫用 6 顆 UV-A，兩串各三顆、每串獨立 20 mA，採升降壓恆流以涵蓋正向壓降變化。電源容量另計啟動、線損與溫度降額。</p></section>
+<section><small>05　/　控制與安全</small><h2>關閉後先確認風扇，再允許照光</h2><p>關閉感測 → 風扇起轉 → 確認轉速與壓差 → 啟動 UV-A。開門、取出匣體、過溫、失去風量或感測故障時，以獨立硬體切斷 LED。開門演示同時停風，重新關閉僅模擬檢查通過。</p>
+<p>反應匣本身採不透光殼與錯位風口。即使門蓋關閉仍要檢查外部漏光、材料老化與溫升。光催化可能產生甲醛、乙醛等中間產物，必須量測出口與開門瞬間的濃度。未驗證前只作概念演示，不宣稱殺菌或安全除臭。</p>
+<p class="note"><a href="https://www.epa.gov/sites/default/files/2018-07/documents/residential_air_cleaners_-_a_technical_summary_3rd_edition.pdf">EPA 空氣淨化技術與副產物</a>　<a href="https://www.fda.gov/radiation-emitting-products/tanning/ultraviolet-uv-radiation">FDA 紫外線風險</a>　<a href="https://www.mouser.com/datasheet/2/427/vlmu1610-365-135-1767484.pdf">Vishay LED 規格</a></p></section>
+<style>#bin,#cab{display:none}</style><script>
+const $=id=>document.getElementById(id),blue='#52ead5',gold='#ffb378',uv='#c19bff',dark='#12343c',green='#1a867e'
+let shoe=0,m=0,isOpen=false
+const text=(x,y,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+s+'</text>',svg=(w,h,s)=>'<svg viewBox="0 0 '+w+' '+h+'">'+s+'</svg>',box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+c+'"/>',path=(d,c,w=3,f='none',cl='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+f+'" stroke-linecap="round" stroke-linejoin="round" class="'+cl+'"/>',flow=(d,c)=>path(d,c,9,'none','flow')
+function fan(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="23" fill="#142833" stroke="#aac9cd" stroke-width="2"/><g class="rot">'+[0,90,180,270].map(a=>'<path transform="rotate('+a+')" d="M0 0 Q-20 -14 0 -19 Q10 -17 0 0" fill="#88dfdf"/>').join('')+'</g><circle r="4" fill="white"/></g>'}
+function draw(){
+let a=+$('turn').value*Math.PI/180,c=Math.cos(a),s=Math.sin(a),W=shoe?315:240,D=shoe?168:215,H=shoe?370:320,E=m===1?54:0,z=H+E,S=''
+$('angle').value=$('turn').value+'°'
+function pt(x,y,h){return [330+(x-W/2)*c+(y-D/2)*s,505+(x-W/2)*s*.36-(y-D/2)*c*.36-h*.88]}
+function line(v){return 'M'+v.map(u=>pt(...u).join(' ')).join(' L')}
+function face(v,col,o=1){S+='<g opacity="'+o+'">'+path(line(v)+'Z','#b1d7d9',1,col)+'</g>'}
+function block(x,y,h,w,d,b,col,o=1){let A=[x,y,h],B=[x+w,y,h],C=[x+w,y+d,h],F=[x,y,h+b],G=[x+w,y,h+b],J=[x+w,y+d,h+b];face([A,B,G,F],col,o);face([B,C,J,G],col,o*.85);face([F,G,J,[x,y+d,h+b]],col,o)}
+function tag(x,y,h,n,dx,dy){let [u,v]=pt(x,y,h);S+=path('M'+u+' '+v+'l'+dx+' '+dy,'#e2f9ff',1.5)+'<circle cx="'+(u+dx)+'" cy="'+(v+dy)+'" r="14" fill="#154b53" stroke="#a1f5e4"/>'+text(u+dx,v+dy+5,n)}
+block(0,0,0,W,D,10,'#446471');block(0,D-8,10,W,8,H-10,'#34535e');block(0,0,10,8,D,H-10,'#395760')
+if(shoe){
+block(12,D-33,12,W-24,23,H-14,'#147977')
+for(let j=0;j<3;j++){let h=14+j*117;block(7,0,h,W-14,D-36,7,'#b2c4bd');for(let i=0;i<4;i++){let x=26+i*70;block(x,16,h+8,49,104,12,'#ece6cc');face([[x,16,h+20],[x+49,16,h+20],[x+49,57,h+35],[x+49,109,h+55],[x,109,h+55],[x,57,h+35]],i%2?'#8fa3cc':'#bc9982');block(x,84,h+35,49,32,22,'#536c75')}}
+}else{block(16,15,13,W-32,D-30,205,'#496477',.66);block(23,21,215,W-46,D-42,10,'#b8b7ad');block(24,23,225,W-48,D-46,3,'#494849');block(W-26,10,186,19,23,H-186,'#198a86')}
+block(W-7,0,8,7,D,H-8,'#6c8b91',m==2?1:.19)
+let lift=!shoe&&isOpen?50:0;z+=lift
+block(0,0,z,W,D,10,'#819c9f',.58)
+block(19,20,z+11,49,D-40,22,'#be8963');block(74,20,z+11,W-148,D-40,22,'#356579')
+for(let i=0;i<(shoe?5:2);i++)block(80+i*(W-157)/(shoe?5:2),28,z+34,(W-157)/(shoe?5:2)-5,D-56,5,isOpen?'#677881':uv)
+block(W-70,20,z+10,55,D-40,30,'#284552');S+=fan(...pt(W-42,D/2,z+42))
+if(m===2&&!isOpen)block(0,0,6,W,8,H-6,'#648088')
+else if(shoe&&isOpen)face([[0,0,0],[0,0,H],[-32,-36,H],[-32,-36,0]],'#79999e',.5)
+if(m!==2||isOpen){
+if(!E&&!isOpen){
+if(shoe){for(let j=0;j<3;j++){let h=92+j*117;S+=flow(line([[W-40,D-20,h],[W-40,68,h],[42,10,h]]),blue)}S+=flow(line([[W-40,30,H],[W-40,D-20,H],[W-40,D-20,85]]),blue)+flow(line([[42,10,92],[42,10,H-55]]),gold)}
+else S+=flow(line([[W-16,30,H],[W-16,30,246],[116,18,243]]),blue)+flow(line([[116,18,243],[44,30,H-55]]),gold)
+S+=flow(line([[44,30,H-55],[44,30,H+42],[W/2,30,H+42]]),gold)+flow(line([[W/2,30,H+42],[W-40,30,H+42],[W-40,30,H]]),blue)}
+tag(38,33,z+32,1,-50,-24);tag(W/2,D/2,z+38,2,0,-47);tag(W-30,D/2,z+34,3,58,-13);tag(W-10,shoe?D-15:18,shoe?126:203,4,45,17)
+}else{block(0,0,z+44,W,D,8,'#b0c5bf');block(W*.35,0,H-30,W*.3,6,8,'#243e42')}
+$('iso').innerHTML=svg(660,610,S);$('demo').classList.toggle('halt',isOpen||m===1);$('status').textContent=isOpen?'已開啟 · 斷光停風':E?'拆解狀態 · 電源隔離':'閉合運轉示意 · 風扇與 UV-A 開啟';$('door').textContent=(isOpen?'關':'開')+(shoe?'門':'蓋')+'測試'
+}
+function mode(n){m=n;['see','apart','shell'].forEach((k,i)=>$(k).classList.toggle('on',n===i));draw()}
+function doorToggle(){isOpen=!isOpen;mode(0);side()}
+function side(){
+let s=box(60,70,350,330,'#dbe6e4')+box(78,83,314,296,'#f7faf6')+box(60,30,350,59,dark)+box(96,44,55,29,gold)+box(169,44,123,29,isOpen?'#8e969f':uv)+fan(350,60)+'<g style="color:white">'+text(123,65,'前濾')+text(230,65,'反應匣')+'</g>'+text(59,22,'A')+text(410,22,'A′')
+if(shoe){s+=box(345,87,34,287,'#b3ded7');for(let i=0;i<3;i++){let y=167+100*i;s+=box(121,y,224,9,'#91aaa6')+box(163,y-32,128,32,'#d8b697')+text(227,y-10,'第 '+(i+1)+' 層');if(!isOpen)s+=flow('M358 '+(y-60)+'H183L103 '+(y-48),green)}
+if(!isOpen)s+=flow('M355 90V320',green)+flow('M101 336V83','#d07e32')
+}else{s+=box(95,227,253,145,'#c4d0cc')+text(219,284,'可提式內桶')+text(219,326,'垃圾袋固定環')+box(340,90,34,112,'#b5dcd8')+path('M80 208 H339','#9c7560',2)+text(207,200,'最高裝填線');if(!isOpen)s+=flow('M354 93 V172 H213',green)+flow('M204 172 H113 V84','#cd752d')}
+return $('side').innerHTML=svg(465,430,s+text(230,425,isOpen?'開啟時停止循環，剖面保留關閉位置':'吸入 → 前濾 → 光催化 → 風扇 → 回送'))}
+function calc(){let v=+$('vol').value,q=+$('q').value,e=+$('eta').value,n=shoe?10:2;$('vo').value=v+' L';$('qo').value=q+' L/min';$('eo').value=e+'%';$('stats').innerHTML=['循環一個腔體','單片流量','單次停留'].map((x,i)=>'<div>'+x+'<b>'+[(v/q).toFixed(1)+' min',(q/n).toFixed(1)+' L/min',(48.96*n/q).toFixed(1)+' ms'][i]+'</b></div>').join('');$('model').textContent=e?'假設濃度減半需 '+(69.315*v/q/e).toFixed(1)+' 分鐘。一次循環不等於完全去除。':'單次去除率為零時，循環只能混合空氣。'}
+function selectProduct(n){
+shoe=n;isOpen=false;$('bin').classList.toggle('on',!n);$('cab').classList.toggle('on',!!n)
+$('title').textContent=n?'鞋櫃｜讓每層鞋子都有回風路徑':'垃圾桶｜在桶蓋內循環處理異味'
+$('intro').textContent=n?'以三層鞋櫃為例，頂部集中處理空氣，背板沿各層送風，門內側留回風縫。':'把電路、反應匣及風扇整合到可拆上蓋。只處理桶內上方氣體，內桶與垃圾袋可以單獨取出。'
+let data=n?[['頂部回風口','門側回風縫接可洗除塵網，避開鞋底泥沙。'],['雙排反應匣','每排五片並聯，燈板朝下。拆匣前先切斷供電。'],['離心風扇','從反應匣抽氣，再壓入背板風道。馬達以軟墊減振。'],['背板分風道','三層各有出風縫，近端縮口、遠端可調，避免上層搶風。']]:[['防濺進氣口','向下開口加折流片與可拆粗網，攔截碎屑和飛沫。'],['遮光反應匣','兩片並聯，催化面朝上。電路位於石英上方的乾側。'],['離心風扇','置於反應匣下游抽氣。風扇與電子板分艙，預留清潔口。'],['短回送管','沿桶壁向下，出口朝向桶中央。保留裝填線以上的通道。']]
+$('key').innerHTML=data.map(([a,b],i)=>'<b><i>'+(i+1)+'</i>'+a+'</b><p>'+b+'</p>').join('')
+$('sectionTitle').textContent=n?'背面分層送風，前面集中回收':'進氣和回送錯開，避免原地打轉'
+$('explain').innerHTML=n?'<h3>三層共用一組風扇</h3><p>櫃內暫定 600 × 400 × 1000 mm，空櫃約 240 L。背板留 25 mm 風道，層板前緣留 20 mm 回風縫。每層目標約 10 L/min，裝鞋後再量各層風量。</p><p>出風朝鞋口，避免鞋盒堵住風道。密閉循環無法把水蒸氣帶出櫃外，潮濕時需另設換氣或除濕。不可宣稱烘鞋。</p>':'<h3>反應匣跟著桶蓋抬起</h3><p>以內徑約 280 mm、深 490 mm 的 30 L 桶為例。上蓋設備層暫留 55 mm，回送管伸入約 50 mm，最高裝填線低於蓋面 80 mm。電源線在鉸鏈旁留彎折餘量與拉力固定。</p><p>冷凝水沿斜面回滴桶內，避免流向電子艙。優先用於一般生活垃圾，排除易燃溶劑及化學廢棄物。積水或濾網堵塞時停止運作。</p>'
+$('module').textContent='每片反應面 34 × 24 mm，流向長 34 mm。'+(n?'兩組各五片，合計 10 片並聯，總面積 81.6 cm²。':'兩片並聯，總面積 16.32 cm²。')+' 預設每片 3 L/min，平均流速約 2.08 m/s，單次約 16 ms。短接觸能否達到需要的去除量仍待量測。'
+$('power').textContent=n?'試配 12 V／1 A 變壓器。60 顆 LED 典型電功率共 4.2 W，驅動效率假設 85%，加上 3 W 風扇與 0.3 W 控制，約 8.24 W。':'試配 12 V／0.5 A 變壓器。12 顆 LED 典型電功率共 0.84 W，驅動效率假設 85%，加上 1 W 風扇與 0.2 W 控制，約 2.19 W。'
+$('vol').value=n?240:30;$('q').value=n?30:6;$('eta').value=10;mode(0);side();calc()}
+$('core').innerHTML=svg(840,255,box(80,40,680,171,dark)+box(162,54,516,20,'#849eab')+box(144,113,552,18,'#a5e1ef')+box(115,135,610,41,'#22525f')+box(140,177,560,7,blue)+box(140,185,560,14,'#8ea4a9')+[205,290,375,460,545,630].map(x=>box(x-14,75,28,11,uv)+path('M'+x+' 86 l-42 89 h84Z','none',0,'#bd90ff55','uv')).join('')+flow('M32 154 H410',gold)+flow('M410 154 H808',blue)+text(420,24,'散熱背板與 UV-A 陣列')+text(420,239,'下沉式 TiO₂ ／ 矽基板')+text(46,129,'進氣')+text(792,129,'回送')+text(420,127,'石英窗'))
+$('turn').oninput=draw;for(let id of ['vol','q','eta'])$(id).oninput=calc;selectProduct(0)
+</script></html>
